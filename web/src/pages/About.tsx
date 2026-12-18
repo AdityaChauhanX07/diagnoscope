@@ -2,22 +2,22 @@ const STEPS = [
   {
     who: "Code",
     title: "Group by behavior",
-    text: "Run every buggy attempt on the course's tests. Attempts that return the same thing on every test form one group.",
+    text: "Run every failing submission on the course's tests. Submissions that return the same thing on every test form one group.",
   },
   {
     who: "AI",
     title: "Propose inputs",
-    text: "A model reads a few attempts from each large group and suggests inputs that might tell them apart. Random and mutated inputs join the pool.",
+    text: "A model reads a few submissions from each large group and suggests inputs that might tell them apart. Random and mutated inputs join the pool.",
   },
   {
     who: "Code",
     title: "Verify",
-    text: "Each input runs on the reference solution and on every correct attempt, in a sandbox with no network. Inputs they disagree on are dropped or flagged.",
+    text: "Each input runs on the reference solution and on every passing submission, in a sandbox with no network. Inputs they disagree on are dropped or flagged.",
   },
   {
     who: "Code",
     title: "Select",
-    text: "Keep the input that splits the most pairs of same-behaving attempts, rerun, and repeat, up to five tests.",
+    text: "Keep the input that splits the most pairs of same-behaving submissions, rerun, and repeat, up to five tests.",
   },
   {
     who: "Teacher",
@@ -34,7 +34,7 @@ export function About() {
         <h1>AI proposes. Code execution verifies. Teachers decide.</h1>
         <p className="lede">
           Large programming courses grade with tests, and a failed test says little about why. Two
-          attempts can fail the same tests for unrelated reasons, and one feedback message then
+          submissions can fail the same tests for unrelated reasons, and one feedback message then
           misses at least one of them. Diagnoscope adds the few tests that tell those reasons apart.
         </p>
       </header>
@@ -56,7 +56,7 @@ export function About() {
         <ul>
           <li>
             The model never decides a grouping. It only proposes inputs, and an input counts only
-            after it has been run on the reference and on every attempt.
+            after it has been run on the reference and on every submission.
           </li>
           <li>
             Every summary has to name a test as evidence. The page shows whether that test was
@@ -71,9 +71,9 @@ export function About() {
             model used here is Gemini on Google's free tier.
           </li>
           <li>
-            An input that some correct attempts disagree with is flagged, not hidden. Those attempts
-            may be wrong, or the task may be ambiguous; the Needs a look page leaves that to the
-            teacher.
+            An input that some passing submissions disagree with is flagged, not hidden. Those
+            submissions may be wrong, or the task may be ambiguous; the Needs a look page leaves
+            that to the teacher.
           </li>
         </ul>
       </section>
@@ -82,7 +82,7 @@ export function About() {
         <h2 id="limits">Limitations</h2>
         <ul>
           <li>
-            Some different bugs can't be told apart by any input. Two attempts that both return
+            Some different bugs can't be told apart by any input. Two submissions that both return
             their input unchanged look the same however they got there.
           </li>
           <li>

@@ -38,11 +38,11 @@ function fill(seg: Segment) {
 
 function describeSegment(seg: Segment) {
   if (seg.rare) {
-    return `${plural(seg.nodes.length, "small group")}, ${plural(seg.size, "attempt")} in all`;
+    return `${plural(seg.nodes.length, "small group")}, ${plural(seg.size, "submission")} in all`;
   }
   const last = seg.nodes[0].signature.at(-1);
   const out = last ? parseBehavior(last).text : "";
-  return `${plural(seg.size, "attempt")}${seg.round > 0 ? `, output ${out}` : ""}`;
+  return `${plural(seg.size, "submission")}${seg.round > 0 ? `, output ${out}` : ""}`;
 }
 
 export function Icicle({ rows, rowLabels, step, selected, onSelect }: Props) {
@@ -61,7 +61,7 @@ export function Icicle({ rows, rowLabels, step, selected, onSelect }: Props) {
         width={width}
         height={height}
         role="group"
-        aria-label="Groups of buggy attempts after each added test"
+        aria-label="Groups of failing submissions after each added test"
       >
         {rows.map((row, r) => {
           const y = r * (labelHeight + ROW + GAP);
@@ -133,7 +133,7 @@ export function Icicle({ rows, rowLabels, step, selected, onSelect }: Props) {
       </svg>
       {tip && (
         <div className="tooltip" style={{ left: tip.x + 14, top: tip.y + 14 }}>
-          <strong>{plural(tip.segment.size, "attempt")}</strong>
+          <strong>{plural(tip.segment.size, "submission")}</strong>
           <div className="muted">
             {tip.segment.rare
               ? `${plural(tip.segment.nodes.length, "group")} of 1 or 2 attempts`

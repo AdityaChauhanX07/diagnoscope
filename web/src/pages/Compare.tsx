@@ -35,21 +35,21 @@ export function Compare() {
         <p className="eyebrow">{assignmentLabel(data.question)} · Compare</p>
         <h1>Same failed tests, different mistakes</h1>
         <p className="lede">
-          Pick two attempts to see what each returns on every test. Attempts that fail the course's
-          tests in exactly the same way get the same autograder feedback, even when their bugs
-          differ.
+          Pick two submissions to see what each returns on every test. Submissions that fail the
+          course's tests in exactly the same way get the same autograder feedback, even when their
+          bugs differ.
         </p>
       </header>
 
       <div className="card compare-pickers">
         <Picker
-          label="Attempt A"
+          label="Submission A"
           value={a}
           groups={data.patterns}
           onChange={(id) => choose("a", id)}
         />
         <Picker
-          label="Attempt B"
+          label="Submission B"
           value={b}
           groups={data.patterns}
           onChange={(id) => choose("b", id)}
@@ -101,7 +101,7 @@ function Picker({
         {[...groups]
           .sort((x, y) => y.size - x.size || x.group - y.group)
           .map((g) => (
-            <optgroup key={g.group} label={`Group ${g.group} · ${plural(g.size, "attempt")}`}>
+            <optgroup key={g.group} label={`Group ${g.group} · ${plural(g.size, "submission")}`}>
               {g.members.map((m) => (
                 <option key={m} value={m}>
                   {m}
@@ -130,7 +130,7 @@ function Verdicts({
   const original = data.counts.originalTests;
   const first = sigA.findIndex((x, i) => x !== sigB[i]);
   let summary;
-  if (a === b) summary = "That's the same attempt twice. Pick another for B.";
+  if (a === b) summary = "That's the same submission twice. Pick another for B.";
   else if (first < 0)
     summary =
       "These two behave the same on every test, including the added ones, so they share a group.";
@@ -211,7 +211,7 @@ function Side({
   group: Pattern;
 }) {
   return (
-    <section className="card" aria-label={`Attempt ${label}`}>
+    <section className="card" aria-label={`Submission ${label}`}>
       <div className="card-head">
         <h2 className="mono">
           {label} · {id}
@@ -222,7 +222,7 @@ function Side({
           ) : (
             `Group ${group.group}`
           )}{" "}
-          · {plural(group.size, "attempt")}
+          · {plural(group.size, "submission")}
         </span>
       </div>
       <Code source={data.sources[id]} />

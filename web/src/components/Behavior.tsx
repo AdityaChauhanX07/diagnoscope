@@ -20,15 +20,15 @@ export function Verdict({ match }: { match: boolean }) {
   );
 }
 
-/** How an added test fared when run on the attempts filed as correct. */
+/** How an added test fared when run on the submissions filed as correct. */
 export function TestStatus({ test }: { test: AddedTest }) {
   return test.status === "ok" ? (
     <span className="badge good">
-      <Check /> all correct attempts agree
+      <Check /> all passing submissions agree
     </span>
   ) : (
     <span className="badge warning">
-      <Warn /> {plural(test.disagree, "correct attempt")} disagree
+      <Warn /> {plural(test.disagree, "passing submission")} disagree
     </span>
   );
 }

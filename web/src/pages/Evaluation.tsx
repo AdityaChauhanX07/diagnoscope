@@ -52,10 +52,10 @@ const FATES = [
   ["spec", "Outside the rules", "breaks the task's input rules"],
   ["duplicate", "Duplicate", "already tried"],
   ["reference", "Reference failed", "the reference raised or timed out"],
-  ["ambiguous", "Correct attempts split", "too many correct attempts disagree"],
+  ["ambiguous", "Passing submissions split", "too many passing submissions disagree"],
   ["redundant", "Split nothing", "valid, but every group stays whole"],
-  ["flagged", "Flagged", "kept; a few correct attempts disagree"],
-  ["ok", "Kept", "every correct attempt agrees with the reference"],
+  ["flagged", "Flagged", "kept; a few passing submissions disagree"],
+  ["ok", "Kept", "every passing submission agrees with the reference"],
 ] as const;
 
 const resolvedCount = (s: Scores) => (Array.isArray(s.resolved) ? s.resolved.length : s.resolved);
@@ -104,7 +104,7 @@ export function Evaluation() {
           <p className="eyebrow">{assignmentLabel(data.question)} · Accuracy</p>
           <h1>How good are the drafts, and what does a run cost?</h1>
           <p className="lede">
-            This assignment's attempts weren't labeled by hand, so its groups aren't scored here.
+            This assignment's submissions weren't labeled by hand, so its groups aren't scored here.
           </p>
         </header>
         {extras}
@@ -136,9 +136,10 @@ export function Evaluation() {
         <p className="eyebrow">{assignmentLabel(data.question)} · Accuracy</p>
         <h1>Do the groups match what's actually wrong?</h1>
         <p className="lede">
-          {plural(evaluation.labeled[scheme], "buggy attempt")} were labeled by hand, without seeing
-          any grouping. Each method's groups are scored on pairs of labeled attempts: two attempts
-          with the same label should share a group, and two with different labels shouldn't.
+          {plural(evaluation.labeled[scheme], "failing submission")} were labeled by hand, without
+          seeing any grouping. Each method's groups are scored on pairs of labeled submissions: two
+          submissions with the same label should share a group, and two with different labels
+          shouldn't.
         </p>
       </header>
 
@@ -384,8 +385,8 @@ function HintRatings({
             {ratings.length === drafted
               ? "Every drafted group."
               : `The ${ratings.length} largest of ${drafted} drafted groups.`}{" "}
-            One rater read each drafted cause and hint next to two of the group's attempts and their
-            hand labels.
+            One rater read each drafted cause and hint next to two of the group's submissions and
+            their hand labels.
           </p>
         </div>
       </div>
@@ -396,7 +397,7 @@ function HintRatings({
           note={`${rated("partly").length} partly right, ${rated("wrong").length} wrong`}
         />
         <Stat
-          label="Attempts under a correct hint"
+          label="Submissions under a correct hint"
           value={`${attempts(correct)} of ${attempts(ratings)}`}
           note="in the rated groups"
         />
@@ -408,7 +409,7 @@ function HintRatings({
             <li key={r.group}>
               <div className="toolbar">
                 <Link to={paths.mistake(question, r.group)}>Group {r.group}</Link>
-                <span className="badge">{plural(r.size, "attempt")}</span>
+                <span className="badge">{plural(r.size, "submission")}</span>
                 <span className={`badge ${RATINGS[r.rating].tone}`}>{RATINGS[r.rating].text}</span>
               </div>
               {cause && (

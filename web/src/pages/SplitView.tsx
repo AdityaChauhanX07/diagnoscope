@@ -62,14 +62,14 @@ export function SplitView() {
 
       <div className="stats">
         <Stat
-          label="Buggy attempts"
+          label="Failing submissions"
           value={counts.grouped}
           note={`of ${counts.attempts} submitted`}
         />
         <Stat
           label="Groups, original tests"
           value={counts.baselineGroups}
-          note="attempts that fail identically"
+          note="submissions that fail identically"
         />
         <Stat
           label="Groups, with Diagnoscope"
@@ -77,7 +77,7 @@ export function SplitView() {
           note={`after ${plural(counts.testsAdded, "added test")}`}
         />
         <Stat
-          label="Correct attempts flagged"
+          label="Passing submissions flagged"
           value={data.flags.length}
           note="disagree with the reference"
         />
@@ -89,8 +89,8 @@ export function SplitView() {
             <div>
               <h2 id="splits">How each added test splits the groups</h2>
               <p className="muted small">
-                Each bar is a group of attempts that behave the same on every test so far. Width is
-                the number of attempts.
+                Each bar is a group of submissions that behave the same on every test so far. Width
+                is the number of submissions.
               </p>
             </div>
             <button
@@ -137,7 +137,7 @@ export function SplitView() {
             </span>
             <span>
               <i className="swatch" style={{ background: "var(--rare-fill)" }} /> Groups of 1 or 2
-              attempts, bundled
+              submissions, bundled
             </span>
           </div>
           <details className="disclosure">
@@ -180,7 +180,7 @@ function GroupPanel({
       <div className="panel-empty">
         <h3>Pick a group</h3>
         <p className="muted small">
-          Click or tab to any bar to see what its attempts return on each test, next to what the
+          Click or tab to any bar to see what its submissions return on each test, next to what the
           reference returns.
         </p>
       </div>
@@ -191,8 +191,8 @@ function GroupPanel({
       <div className="panel-body">
         <h3>{plural(segment.nodes.length, "small group")}</h3>
         <p className="muted small">
-          {plural(segment.size, "attempt")} in groups of one or two. They are too small to summarize
-          and are listed as{" "}
+          {plural(segment.size, "submission")} in groups of one or two. They are too small to
+          summarize and are listed as{" "}
           <Link to={`${paths.mistakes(data.question)}#rare`}>one-off submissions</Link>.
         </p>
       </div>
@@ -205,7 +205,7 @@ function GroupPanel({
   return (
     <div className="panel-body">
       <div>
-        <h3>{plural(node.size, "attempt")}</h3>
+        <h3>{plural(node.size, "submission")}</h3>
         <p className="muted small">
           {node.round === 0 ? "Grouped by the original tests" : `After test ${node.round}`}
         </p>
@@ -264,7 +264,7 @@ function GroupTable({
       <thead>
         <tr>
           <th>Group</th>
-          <th className="num">Attempts</th>
+          <th className="num">Submissions</th>
           <th>{round === 0 ? "Fails" : <>Returns on {newest.call}</>}</th>
         </tr>
       </thead>
@@ -303,7 +303,7 @@ function TestsTable({ data }: { data: QuestionData }) {
           <h2 id="tests">Tests</h2>
           <p className="muted small">
             The course's {original.length} tests, then the ones Diagnoscope added, in the order it
-            picked them. Pairs separated counts pairs of attempts that shared a group before the
+            picked them. Pairs separated counts pairs of submissions that shared a group before the
             test and don't after it.
           </p>
         </div>
@@ -316,7 +316,7 @@ function TestsTable({ data }: { data: QuestionData }) {
               <th>Reference returns</th>
               <th>Proposed by</th>
               <th className="num">Pairs separated</th>
-              <th>Checked against correct attempts</th>
+              <th>Checked against passing submissions</th>
             </tr>
           </thead>
           <tbody>

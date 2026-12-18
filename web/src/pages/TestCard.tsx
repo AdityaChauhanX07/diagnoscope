@@ -49,7 +49,7 @@ export function TestCard() {
         <h1 className="mono test-title">{test.call}</h1>
         <p className="lede">
           The reference returns <Behavior value={expected} />. Of the inputs that passed validation
-          in round {round}, this one scored highest: it separates the most pairs of attempts that
+          in round {round}, this one scored highest: it separates the most pairs of submissions that
           still shared a group, less a penalty for leaving groups of one or two.
         </p>
       </header>
@@ -99,7 +99,7 @@ export function TestCard() {
             <li>
               <Check />
               <span>
-                All {data.counts.correct.toLocaleString()} attempts marked correct agree with the
+                All {data.counts.correct.toLocaleString()} submissions marked correct agree with the
                 reference.
               </span>
             </li>
@@ -107,8 +107,8 @@ export function TestCard() {
             <li className="warn">
               <Warn />
               <span>
-                {test.disagree} of {data.counts.correct.toLocaleString()} attempts marked correct
-                disagree with the reference. The test is kept, and those attempts are{" "}
+                {test.disagree} of {data.counts.correct.toLocaleString()} submissions marked correct
+                disagree with the reference. The test is kept, and those submissions are{" "}
                 <Link to={paths.check(data.question)}>flagged for a second look</Link>.
               </span>
             </li>
@@ -128,7 +128,7 @@ export function TestCard() {
           {splits.map(({ parent, children }) => (
             <div key={parent.id} className="card">
               <div className="card-head">
-                <h3>{plural(parent.size, "attempt")} that had behaved the same</h3>
+                <h3>{plural(parent.size, "submission")} that had behaved the same</h3>
                 <span className="muted small">
                   {plural(children.length, "group")} now ·{" "}
                   <Link
@@ -141,7 +141,7 @@ export function TestCard() {
               <table className="table">
                 <thead>
                   <tr>
-                    <th className="num">Attempts</th>
+                    <th className="num">Submissions</th>
                     <th>Returns on this test</th>
                     <th>Against the reference</th>
                   </tr>
