@@ -15,6 +15,9 @@ export interface Counts {
   finalGroups: number;
   originalTests: number;
   testsAdded: number;
+  // Groups with a drafted cause and hint, and correct attempts flagged.
+  mistakes: number;
+  flagged: number;
 }
 
 export interface QuestionSummary extends Counts {

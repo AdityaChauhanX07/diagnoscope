@@ -11,7 +11,9 @@
   "baselineGroups": 69,
   "finalGroups": 90,
   "originalTests": 4,
-  "testsAdded": 3
+  "testsAdded": 3,
+  "mistakes": 12,
+  "flagged": 23
  },
  {
   "question": 4,
@@ -25,7 +27,9 @@
   "baselineGroups": 104,
   "finalGroups": 109,
   "originalTests": 6,
-  "testsAdded": 1
+  "testsAdded": 1,
+  "mistakes": 12,
+  "flagged": 1
  },
  {
   "question": 5,
@@ -39,6 +43,8 @@
   "baselineGroups": 55,
   "finalGroups": 65,
   "originalTests": 5,
-  "testsAdded": 2
+  "testsAdded": 2,
+  "mistakes": 11,
+  "flagged": 30
  }
 ]

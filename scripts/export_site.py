@@ -211,6 +211,8 @@ for number in args.questions:
         )
 
     eval_path = RESULTS / "eval" / f"q{number}.json"
+    patterns = patterns_for(folder, buggy.set_index("program_id").source, load_repairs(number))
+    flags = flags_for(question, cands, correct)
     data = {
         "question": number,
         "title": question.title,
@@ -230,6 +232,8 @@ for number in args.questions:
             "finalGroups": int(snaps[snaps["round"] == last].group.nunique()),
             "originalTests": len(originals),
             "testsAdded": len(tests),
+            "mistakes": sum(1 for p in patterns if not p["rare"] and p.get("likely_cause")),
+            "flagged": len(flags),
         },
         "tests": [
             {"call": c, "expected": e, "original": i < len(originals)}
@@ -241,10 +245,8 @@ for number in args.questions:
         .unstack(fill_value=0)
         .to_dict(orient="index"),
         "nodes": split_tree(snaps, keys, len(originals)),
-        "patterns": patterns_for(
-            folder, buggy.set_index("program_id").source, load_repairs(number)
-        ),
-        "flags": flags_for(question, cands, correct),
+        "patterns": patterns,
+        "flags": flags,
         "banned": banned_for(number, programs),
         "sources": dict(zip(buggy.program_id, buggy.source, strict=True)),
         "evaluation": json.loads(eval_path.read_text()) if eval_path.exists() else None,
