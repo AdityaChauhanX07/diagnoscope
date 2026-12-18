@@ -87,8 +87,10 @@ def run(
     origin = {}  # usable call -> its candidate row
     candidates, picks, snapshots, hyps = [], [], [], []
     log = [f"{len(passing)} attempts pass every original test and are left out"]
-    # Group key -> True/False once the LLM has said whether it sees more than
-    # one cause, None when it was asked and failed (or wasn't asked at all).
+    # Group members -> True/False once the LLM has said whether it sees more
+    # than one cause, None when it was asked and failed (or wasn't asked at
+    # all). Keyed by membership because a signature grows with every added
+    # test even when the group it names stays the same.
     mixed = {}
     stop = "budget"
 
@@ -99,12 +101,12 @@ def run(
         members = defaultdict(list)
         for pid, key in keys.items():
             members[key].append(pid)
-        large = [
-            k
+        large = {
+            k: frozenset(ids)
             for k, ids in members.items()
             if len(ids) >= settings.min_group and set(k) != {"LOADERR"}
-        ]
-        fresh = [k for k in large if k not in mixed]
+        }
+        fresh = [k for k, ids in large.items() if ids not in mixed]
         new = (
             mutation_candidates(question)
             if round_no == 1 and "mutation" in settings.sources
@@ -121,12 +123,13 @@ def run(
                 jobs.append((results, len(members[k]), {pid: sources[pid] for pid in ids}))
             with ThreadPoolExecutor(settings.llm_workers) as ex:
                 replies = list(ex.map(lambda job: _ask(question, *job), jobs))
+            failed = []
             for k, reply in zip(fresh, replies, strict=True):
                 if isinstance(reply, LLMError):
-                    log.append(f"round {round_no}: no hypotheses for group {group_of[k]}: {reply}")
+                    failed.append((group_of[k], reply))
                     continue
                 answer, llm_cands = reply
-                mixed[k] = sum(1 for h in answer.hypotheses if h.program_ids) > 1
+                mixed[large[k]] = sum(1 for h in answer.hypotheses if h.program_ids) > 1
                 hyps += [
                     {
                         "round": round_no,
@@ -137,6 +140,9 @@ def run(
                     for h in answer.hypotheses
                 ]
                 new += llm_cands
+            if failed:
+                which = ", ".join(str(g) for g, _ in failed)
+                log.append(f"round {round_no}: no hypotheses for groups {which}: {failed[0][1]}")
 
         if "random" in settings.sources:
             # One batch per newly seen group, matching the LLM's share; one batch
@@ -146,9 +152,13 @@ def run(
                 seed = settings.seed * 10_000 + round_no * 100 + i
                 new += random_candidates(question, settings.random_per_group, seed)
         for k in fresh:
-            mixed.setdefault(k, None)
+            mixed.setdefault(large[k], None)
 
-        if "llm" in settings.sources and large and all(mixed[k] is False for k in large):
+        if (
+            "llm" in settings.sources
+            and large
+            and all(mixed[ids] is False for ids in large.values())
+        ):
             stop = "no large group is mixed"
             break
 

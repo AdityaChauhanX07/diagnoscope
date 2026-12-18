@@ -121,3 +121,18 @@ def test_attempts_that_pass_every_test_are_left_out():
     result = engine.run(QUESTION, pd.concat([BUGGY, extra]), CORRECT, SETTINGS)
     assert result.passing == ["wrong_ok"]
     assert "wrong_ok" not in set(result.groups.program_id)
+
+
+def test_a_group_the_new_test_leaves_whole_is_not_asked_again(monkeypatch):
+    empty = "def remove_extras(lst):\n    return []{}\n"
+    asked = []
+
+    def counting(question, results, size, sample):
+        asked.append(len(results))
+        return fake_propose(question, results, size, sample)
+
+    monkeypatch.setattr(hypotheses, "propose", counting)
+    engine.run(QUESTION, programs([SET_ORDER, SORTED, empty]), CORRECT, SETTINGS)
+    # Round one asks about both groups; round two only about the two halves
+    # of the split one, not the always-empty group.
+    assert sorted(asked) == [3, 3, 4, 4]
