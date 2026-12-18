@@ -1,0 +1,32 @@
+# Diagnoscope
+
+See the mistake behind the failed test.
+
+Autograders tell a student *that* their program failed. Diagnoscope helps an
+instructor see *why*: it groups buggy submissions by how they behave, then
+generates and selects new diagnostic tests that pull apart different mistakes
+hiding behind the same failed tests.
+
+AI proposes. Code execution verifies. Teachers decide.
+
+Work in progress for SLAY HACKS 2026.
+
+## Setup
+
+```bash
+uv venv && source .venv/bin/activate
+uv pip install -e ".[dev]"
+python scripts/download_data.py
+pytest
+```
+
+## Data
+
+Diagnoscope is developed and evaluated on the public
+[Refactory dataset](https://github.com/githubhuyang/refactory): 1,783 buggy and
+2,442 correct Python attempts at 5 intro programming assignments. The data is
+LGPL-3.0 and is not redistributed here; `scripts/download_data.py` fetches it.
+
+> Yang Hu, Umair Z. Ahmed, Sergey Mechtaev, Ben Leong, Abhik Roychoudhury.
+> Re-factoring based Program Repair applied to Programming Assignments.
+> ASE 2019.

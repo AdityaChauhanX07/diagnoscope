@@ -1,0 +1,18 @@
+# Refactory dataset, fetched by scripts/download_data.py
+data/
+
+# run caches; results/ holds the outputs the app reads and is committed
+cache/
+
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+.env
+.streamlit/secrets.toml
+.DS_Store
