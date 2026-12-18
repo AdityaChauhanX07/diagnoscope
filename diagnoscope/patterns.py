@@ -16,8 +16,9 @@ from pydantic import BaseModel, field_validator
 from diagnoscope.dataset import Question
 from diagnoscope.hypotheses import describe_results, strip_comments
 from diagnoscope.llm import LLMError, ask
+from diagnoscope.runner import run_program, run_question
 from diagnoscope.selection import TINY
-from diagnoscope.signatures import farthest_point_sample, feature_matrix
+from diagnoscope.signatures import farthest_point_sample, feature_matrix, signatures
 
 SAMPLE_SIZE = 3
 # Gemini's free quota is per model, so summaries run on a lighter model and
@@ -33,7 +34,7 @@ These {size} student programs behave identically on every test below,
 including diagnostic tests added to tell groups of programs apart:
 {results}
 
-Three of them, each followed by the lines an automatic repair tool changed:
+Three of them{repairs}
 {samples}
 
 1. In one plain sentence starting with "The code", give the most likely cause.
@@ -72,16 +73,23 @@ def repair_lines(buggy, repair, limit=12) -> str:
 
 
 def build_prompt(question: Question, results, size: int, samples) -> str:
-    """samples: (source, repair diff) for each program shown."""
-    shown = "\n\n".join(
-        f"P{i}:\n```python\n{strip_comments(src)}\n```\nRepair:\n```diff\n{diff}\n```"
-        for i, (src, diff) in enumerate(samples, 1)
-    )
+    """samples: (source, repair diff) for each program shown; the diff is None
+    when there is no repair tool's output, as for a teacher's own class."""
+    blocks = []
+    for i, (src, diff) in enumerate(samples, 1):
+        block = f"P{i}:\n```python\n{strip_comments(src)}\n```"
+        if diff is not None:
+            block += f"\nRepair:\n```diff\n{diff}\n```"
+        blocks.append(block)
+    repaired = any(diff is not None for _, diff in samples)
     return PROMPT.format(
         description=question.description,
         size=size,
         results=describe_results(results),
-        samples=shown,
+        repairs=", each followed by the lines an automatic repair tool changed:"
+        if repaired
+        else ":",
+        samples="\n\n".join(blocks),
     )
 
 
@@ -92,7 +100,7 @@ def summarize(
     calls: list[str],
     expected: dict,
     sources: pd.Series,
-    repairs: pd.DataFrame,
+    repairs: pd.DataFrame | None,
     limit: int,
     model: str = MODEL,
     seed: int = 42,
@@ -121,7 +129,10 @@ def summarize(
     for i, row in asked.iterrows():
         results = [(c, expected[c], b) for c, b in zip(calls, row.signature, strict=True)]
         samples = [
-            (sources[pid], repair_lines(*repairs.loc[pid, ["buggy", "repair"]]))
+            (
+                sources[pid],
+                None if repairs is None else repair_lines(*repairs.loc[pid, ["buggy", "repair"]]),
+            )
             for pid in row["sample"]
         ]
         try:
@@ -139,3 +150,39 @@ def summarize(
         if flag in table:
             table[flag] = table[flag].astype("boolean")
     return table.reset_index(drop=True)
+
+
+def summarize_run(
+    question: Question,
+    programs: pd.DataFrame,
+    folder,
+    repairs: pd.DataFrame | None,
+    limit: int,
+    model: str = MODEL,
+) -> pd.DataFrame:
+    """summarize() for the groups an engine run saved in folder ends with."""
+    snaps = pd.read_parquet(folder / "groups.parquet")
+    final = snaps[snaps["round"] == snaps["round"].max()].set_index("program_id").group
+    buggy = programs[programs.program_id.isin(final.index)]
+
+    added = pd.read_csv(folder / "tests.csv")
+    calls = [t.call for t in question.distinct_tests] + list(added.call)
+    expected = dict(
+        zip(calls, run_program(question.prelude, question.reference, calls), strict=True)
+    )
+    keys = signatures(run_question(question, buggy, calls), calls)
+
+    table = summarize(
+        question,
+        final,
+        keys,
+        calls,
+        expected,
+        buggy.set_index("program_id").source,
+        repairs,
+        limit=limit,
+        model=model,
+    )
+    table["members"] = table.group.map(final.index.groupby(final)).map(list)
+    table["model"] = model
+    return table

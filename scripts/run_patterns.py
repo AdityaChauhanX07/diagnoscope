@@ -12,12 +12,8 @@ import argparse
 import os
 from pathlib import Path
 
-import pandas as pd
-
 from diagnoscope import patterns
 from diagnoscope.dataset import load_programs, load_question, load_repairs
-from diagnoscope.runner import run_program, run_question
-from diagnoscope.signatures import signatures
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 
@@ -38,30 +34,9 @@ for number in args.questions:
     folder = RESULTS / f"q{number}" / args.run
     question = load_question(number)
     programs = load_programs([number])
-    snaps = pd.read_parquet(folder / "groups.parquet")
-    final = snaps[snaps["round"] == snaps["round"].max()].set_index("program_id").group
-    buggy = programs[programs.program_id.isin(final.index)]
-
-    added = pd.read_csv(folder / "tests.csv")
-    calls = [t.call for t in question.distinct_tests] + list(added.call)
-    expected = dict(
-        zip(calls, run_program(question.prelude, question.reference, calls), strict=True)
+    table = patterns.summarize_run(
+        question, programs, folder, load_repairs(number), args.limit, args.model
     )
-    keys = signatures(run_question(question, buggy, calls), calls)
-
-    table = patterns.summarize(
-        question,
-        final,
-        keys,
-        calls,
-        expected,
-        buggy.set_index("program_id").source,
-        load_repairs(number),
-        limit=args.limit,
-        model=args.model,
-    )
-    table["members"] = table.group.map(final.index.groupby(final)).map(list)
-    table["model"] = args.model
     table.to_json(folder / "patterns.json", orient="records", indent=1)
 
     sent = int((table.likely_cause.notna() & (table.likely_cause != patterns.NOT_LOADING)).sum())

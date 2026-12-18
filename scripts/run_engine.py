@@ -8,12 +8,10 @@ needs GEMINI_API_KEY, except for replies already in cache/llm/.
 """
 
 import argparse
-import json
 import os
-from dataclasses import asdict
 from pathlib import Path
 
-from diagnoscope import engine, llm
+from diagnoscope import engine
 from diagnoscope.dataset import load_programs, load_question
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
@@ -46,20 +44,7 @@ for number in args.questions:
     correct = programs[programs.kind == "correct"]
     result = engine.run(question, buggy, correct, settings)
 
-    out = RESULTS / f"q{number}" / args.name
-    out.mkdir(parents=True, exist_ok=True)
-    result.tests.to_csv(out / "tests.csv", index=False)
-    result.candidates.to_parquet(out / "candidates.parquet", index=False)
-    result.groups.to_parquet(out / "groups.parquet", index=False)
-    result.hypotheses.to_json(out / "hypotheses.json", orient="records", indent=1)
-    meta = {
-        "question": number,
-        "model": llm.MODEL,
-        "settings": asdict(settings),
-        "stop_reason": result.stop_reason,
-        "log": result.log,
-    }
-    (out / "run.json").write_text(json.dumps(meta, indent=1) + "\n")
+    engine.save(result, RESULTS / f"q{number}" / args.name, question, settings)
 
     print(f"q{number}: {len(result.tests)} tests added, stopped: {result.stop_reason}")
     for line in result.log:

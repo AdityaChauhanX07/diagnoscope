@@ -13,13 +13,15 @@ The loop stops at the test budget, when the best candidate separates less than
 1% of the pairs still unresolved, or when the LLM finds no large group mixed.
 """
 
+import json
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
 
 import pandas as pd
 
-from diagnoscope import hypotheses
+from diagnoscope import hypotheses, llm
 from diagnoscope.candidates import mutation_candidates, random_candidates
 from diagnoscope.dataset import Question
 from diagnoscope.llm import LLMError
@@ -212,3 +214,19 @@ def run(
         log=log,
         passing=passing,
     )
+
+
+def save(result: Result, folder: Path, question: Question, settings: Settings) -> None:
+    folder.mkdir(parents=True, exist_ok=True)
+    result.tests.to_csv(folder / "tests.csv", index=False)
+    result.candidates.to_parquet(folder / "candidates.parquet", index=False)
+    result.groups.to_parquet(folder / "groups.parquet", index=False)
+    result.hypotheses.to_json(folder / "hypotheses.json", orient="records", indent=1)
+    meta = {
+        "question": question.number,
+        "model": llm.MODEL,
+        "settings": asdict(settings),
+        "stop_reason": result.stop_reason,
+        "log": result.log,
+    }
+    (folder / "run.json").write_text(json.dumps(meta, indent=1) + "\n")
