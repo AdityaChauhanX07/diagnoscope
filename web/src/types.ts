@@ -10,6 +10,7 @@ export interface Counts {
   buggy: number;
   passing: number;
   grouped: number;
+  correct: number;
   baselineGroups: number;
   finalGroups: number;
   originalTests: number;
@@ -124,5 +125,7 @@ export interface QuestionData {
   nodes: SplitNode[];
   patterns: Pattern[];
   flags: Flag[];
+  // Source of every grouped attempt, by id.
+  sources: Record<string, string>;
   evaluation: Evaluation | null;
 }

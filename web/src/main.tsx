@@ -10,6 +10,7 @@ import { createRoot } from "react-dom/client";
 import { BrowserRouter, Route, Routes } from "react-router";
 import { Shell } from "./components/Shell";
 import { About } from "./pages/About";
+import { Compare } from "./pages/Compare";
 import { Evaluation } from "./pages/Evaluation";
 import { Flags } from "./pages/Flags";
 import { Home } from "./pages/Home";
@@ -28,6 +29,7 @@ createRoot(document.getElementById("root")!).render(
           <Route path="q/:n" element={<QuestionLayout />}>
             <Route index element={<SplitView />} />
             <Route path="tests/:round" element={<TestCard />} />
+            <Route path="compare" element={<Compare />} />
             <Route path="patterns" element={<Patterns />} />
             <Route path="flags" element={<Flags />} />
             <Route path="evaluation" element={<Evaluation />} />

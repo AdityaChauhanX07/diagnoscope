@@ -1,4 +1,5 @@
 import { Link, useParams } from "react-router";
+import { nodeMembers } from "../attempts";
 import { Behavior, TestStatus, Verdict } from "../components/Behavior";
 import { plural, SOURCE_NAMES } from "../format";
 import { useData } from "./QuestionLayout";
@@ -89,7 +90,14 @@ export function TestCard() {
             <div key={parent.id} className="card">
               <div className="card-head">
                 <h3>{plural(parent.size, "attempt")} that had behaved the same</h3>
-                <span className="muted small">{plural(children.length, "group")} now</span>
+                <span className="muted small">
+                  {plural(children.length, "group")} now ·{" "}
+                  <Link
+                    to={`/q/${data.question}/compare?a=${nodeMembers(data, children[0])[0]}&b=${nodeMembers(data, children[1])[0]}`}
+                  >
+                    compare two
+                  </Link>
+                </span>
               </div>
               <table className="table">
                 <thead>

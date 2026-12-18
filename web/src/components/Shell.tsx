@@ -24,6 +24,7 @@ function useTheme(): [Theme, () => void] {
 
 const PAGES = [
   { path: "", label: "Split view" },
+  { path: "compare", label: "Compare" },
   { path: "patterns", label: "Error patterns" },
   { path: "flags", label: "Flags" },
   { path: "evaluation", label: "Evaluation" },
