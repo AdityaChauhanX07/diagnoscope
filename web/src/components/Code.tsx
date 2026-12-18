@@ -12,13 +12,19 @@ const THEME: PrismTheme = {
   ],
 };
 
-export function Code({ source }: { source: string }) {
+/** Python source, with the lines in changed marked. */
+export function Code({ source, changed }: { source: string; changed?: Set<number> }) {
   return (
     <Highlight code={source.replace(/\s+$/, "")} language="python" theme={THEME}>
       {({ tokens, getLineProps, getTokenProps }) => (
         <pre className="code">
           {tokens.map((line, i) => (
-            <span key={i} {...getLineProps({ line })} className="code-line">
+            <span
+              key={i}
+              {...getLineProps({ line })}
+              className={`code-line ${changed?.has(i) ? "changed" : ""}`}
+            >
+              {changed?.has(i) && <span className="sr-only">changed by the repair: </span>}
               {line.map((token, j) => (
                 <span key={j} {...getTokenProps({ token })} />
               ))}
