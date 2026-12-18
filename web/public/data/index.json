@@ -1,0 +1,15 @@
+[
+ {
+  "question": 3,
+  "title": "Duplicate elimination",
+  "function": "remove_extras",
+  "attempts": 854,
+  "buggy": 308,
+  "passing": 2,
+  "grouped": 306,
+  "baselineGroups": 69,
+  "finalGroups": 89,
+  "originalTests": 4,
+  "testsAdded": 2
+ }
+]
