@@ -1,0 +1,5 @@
+{
+ "model": "gemini-3.5-flash",
+ "schema": "HypothesisReply",
+ "reply": "{\n  \"hypotheses\": [\n    {\n      \"id\": \"correct-implementation\",\n      \"description\": \"The program correctly sorts the list of (gender, age) tuples by age in descending order.\",\n      \"program_ids\": [\n        \"P1\",\n        \"P2\",\n        \"P3\",\n        \"P4\",\n        \"P5\",\n        \"P6\"\n      ],\n      \"evidence\": \"All six programs correctly sort the tuples in descending order of age. Because the problem guarantees that all ages are distinct, variations in sorting strategies (such as tuple reversing in P4 or manual searching in P2/P5/P6) produce identical, correct outputs for all valid inputs.\"\n    }\n  ],\n  \"candidates\": []\n}"
+}

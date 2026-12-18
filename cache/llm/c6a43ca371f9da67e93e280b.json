@@ -1,0 +1,5 @@
+{
+ "model": "gemini-3.5-flash",
+ "schema": "HypothesisReply",
+ "reply": "{\n  \"hypotheses\": [\n    {\n      \"id\": \"ascending_order\",\n      \"description\": \"The function sorts the list of tuples in ascending order of age (youngest to oldest) instead of descending order (oldest to youngest).\",\n      \"program_ids\": [\n        \"P1\",\n        \"P2\",\n        \"P3\",\n        \"P4\",\n        \"P5\",\n        \"P6\"\n      ],\n      \"evidence\": \"On all non-trivial test cases, all six programs return the list sorted from smallest age to largest age. P1, P4, and P6 repeatedly find and append the minimum age; P2 uses Python's default ascending sort(); P3 and P5 swap or shift elements rightward when lst[i][1] > lst[i+1][1].\"\n    }\n  ],\n  \"candidates\": []\n}"
+}

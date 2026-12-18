@@ -1,0 +1,5 @@
+{
+ "model": "gemini-3.5-flash",
+ "schema": "HypothesisReply",
+ "reply": "{\"hypotheses\":[{\"id\":\"lsst_and_a_undefined\",\"description\":\"Using undefined variable names 'lsst' and 'a' instead of the input parameter 'lst'\",\"program_ids\":[\"P1\"],\"evidence\":\"P1 references 'while lsst:' and 'biggest = a[0]', raising NameError as neither 'lsst' nor 'a' is defined.\"},{\"id\":\"boolean_literal_typo\",\"description\":\"Using 'T' instead of the standard boolean literal 'True'\",\"program_ids\":[\"P2\"],\"evidence\":\"P2 passes 'reverse=T' to lst.sort(), raising NameError because 'T' is not a defined variable.\"},{\"id\":\"output_list_name_mismatch\",\"description\":\"Referencing an uninitialized or misspelled variable name for the output list\",\"program_ids\":[\"P3\",\"P4\",\"P5\",\"P6\"],\"evidence\":\"P3 appends to undefined 'sort'; P4 and P5 initialize 'people' but append to undefined 'final'; P6 appends to 'sortt' but returns undefined 'sort'.\"}],\"candidates\":[]}"
+}

@@ -1,0 +1,5 @@
+{
+ "model": "gemini-3.5-flash",
+ "schema": "HypothesisReply",
+ "reply": "{\n  \"hypotheses\": [\n    {\n      \"id\": \"H1\",\n      \"description\": \"The program finds the max or min element in a loop, but outside the loop it uses the loop variable 'i' (which holds the last index or last element of 'lst') to remove and append. This causes the last element of 'lst' to be popped on each iteration of the outer loop, reversing the input list instead of sorting it.\",\n      \"program_ids\": [\"P1\", \"P2\", \"P3\", \"P4\", \"P5\"],\n      \"evidence\": \"In all test cases (for example, sort_age([('M', 23), ('F', 19), ('M', 30)])), all 5 programs return [('M', 30), ('F', 19), ('M', 23)], which is the exact reverse of the input list. In P1, 'i' equals len(lst)-1 after the for loop, popping the last element. In P2-P5, 'i' equals lst[-1] after the for loop, removing the last element.\"\n    }\n  ],\n  \"candidates\": []\n}"
+}

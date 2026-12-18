@@ -1,0 +1,5 @@
+{
+ "model": "gemini-3.5-flash",
+ "schema": "HypothesisReply",
+ "reply": "{\"hypotheses\":[{\"id\":\"H1\",\"description\":\"Undefined list variable 'a' used instead of parameter 'lst'\",\"program_ids\":[\"P1\",\"P4\",\"P6\"],\"evidence\":\"P1 and P4 call a.remove(...) and P6 accesses a[0], but 'a' is not defined in the scope.\"},{\"id\":\"H2\",\"description\":\"Typo in variable names causing NameError\",\"program_ids\":[\"P2\",\"P5\"],\"evidence\":\"P2 references undefined variable 'age' in ages.remove(age), and P5 references misspelled 'larget' instead of 'largest'.\"},{\"id\":\"H3\",\"description\":\"Incorrect expression using undefined variable 'old' and calling list as a function\",\"program_ids\":[\"P3\"],\"evidence\":\"P3 attempts to iterate over range(lst(old)), referencing undefined variable 'old'.\"}],\"candidates\":[{\"call\":\"sort_age([(\\\"M\\\", 30), (\\\"F\\\", 20)])\",\"separates\":[],\"rationale\":\"All programs raise NameError on non-empty inputs due to undefined variables, so no input separates their behavior at runtime.\"}]}"
+}
