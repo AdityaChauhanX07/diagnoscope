@@ -1,0 +1,1633 @@
+{
+ "question": 4,
+ "distinct_tests": 6,
+ "buggy": 298,
+ "groups": 104,
+ "large_groups": 8,
+ "mixed_large_groups": 0,
+ "gate_1": false,
+ "correct_disagreeing": [],
+ "wrong_but_passing": [
+  "wrong_4_014",
+  "wrong_4_017",
+  "wrong_4_035",
+  "wrong_4_038",
+  "wrong_4_041",
+  "wrong_4_044",
+  "wrong_4_058",
+  "wrong_4_059",
+  "wrong_4_061",
+  "wrong_4_064",
+  "wrong_4_068",
+  "wrong_4_074",
+  "wrong_4_075",
+  "wrong_4_076",
+  "wrong_4_077",
+  "wrong_4_078",
+  "wrong_4_080",
+  "wrong_4_086",
+  "wrong_4_094",
+  "wrong_4_097",
+  "wrong_4_108",
+  "wrong_4_112",
+  "wrong_4_116",
+  "wrong_4_132",
+  "wrong_4_161",
+  "wrong_4_162",
+  "wrong_4_172",
+  "wrong_4_176",
+  "wrong_4_177",
+  "wrong_4_178",
+  "wrong_4_189",
+  "wrong_4_193",
+  "wrong_4_200",
+  "wrong_4_213",
+  "wrong_4_215",
+  "wrong_4_217",
+  "wrong_4_221",
+  "wrong_4_232",
+  "wrong_4_237",
+  "wrong_4_240",
+  "wrong_4_254",
+  "wrong_4_259",
+  "wrong_4_261",
+  "wrong_4_264",
+  "wrong_4_268",
+  "wrong_4_269",
+  "wrong_4_275",
+  "wrong_4_277",
+  "wrong_4_280",
+  "wrong_4_287",
+  "wrong_4_313",
+  "wrong_4_315",
+  "wrong_4_319",
+  "wrong_4_320",
+  "wrong_4_322",
+  "wrong_4_342",
+  "wrong_4_350",
+  "wrong_4_352",
+  "wrong_4_354"
+ ],
+ "summary": [
+  {
+   "group": 0,
+   "size": 49,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:None",
+    "V:None",
+    "V:None",
+    "V:None",
+    "V:None",
+    "V:None"
+   ]
+  },
+  {
+   "group": 1,
+   "size": 20,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('M', 17), ('F', 18), ('F', 19), ('M', 23), ('M', 30), ('M', 35)]",
+    "V:[('M', 17), ('F', 18), ('F', 19), ('M', 23), ('M', 30)]",
+    "V:[('F', 18), ('F', 19), ('M', 23), ('M', 30)]",
+    "V:[('F', 19), ('M', 23), ('M', 30)]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 2,
+   "size": 15,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('M', 35), ('M', 30), ('M', 23), ('M', 17), ('F', 19), ('F', 18)]",
+    "V:[('M', 30), ('M', 23), ('M', 17), ('F', 19), ('F', 18)]",
+    "V:[('M', 30), ('M', 23), ('F', 19), ('F', 18)]",
+    "V:[('M', 30), ('M', 23), ('F', 19)]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 3,
+   "size": 14,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 4,
+   "size": 12,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('M', 17), ('M', 30), ('F', 19), ('M', 23), ('F', 18), ('M', 35)]",
+    "V:[('M', 17), ('M', 30), ('F', 19), ('M', 23), ('F', 18)]",
+    "V:[('M', 30), ('F', 19), ('M', 23), ('F', 18)]",
+    "V:[('M', 30), ('F', 19), ('M', 23)]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 5,
+   "size": 12,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 6,
+   "size": 10,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError"
+   ]
+  },
+  {
+   "group": 7,
+   "size": 9,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "V:None"
+   ]
+  },
+  {
+   "group": 8,
+   "size": 7,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('M', 35), ('M', 30), ('M', 23), ('F', 19), ('F', 18), ('M', 17)]",
+    "V:[('M', 30), ('M', 23), ('F', 19), ('F', 18), ('M', 17)]",
+    "V:[('M', 30), ('M', 23), ('F', 19), ('F', 18)]",
+    "V:[('M', 30), ('M', 23), ('F', 19)]",
+    "E:IndexError"
+   ]
+  },
+  {
+   "group": 9,
+   "size": 7,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 10,
+   "size": 6,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 11,
+   "size": 6,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError"
+   ]
+  },
+  {
+   "group": 12,
+   "size": 5,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "TIMEOUT",
+    "TIMEOUT",
+    "TIMEOUT",
+    "TIMEOUT",
+    "TIMEOUT",
+    "E:UnboundLocalError"
+   ]
+  },
+  {
+   "group": 13,
+   "size": 4,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 14,
+   "size": 4,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 15,
+   "size": 3,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('M', 35), ('F', 18), ('M', 23), ('F', 19), ('M', 30), ('M', 17)]",
+    "V:[('F', 18), ('M', 23), ('F', 19), ('M', 30), ('M', 17)]",
+    "V:[('F', 18), ('M', 23), ('F', 19), ('M', 30)]",
+    "V:[('M', 23), ('F', 19), ('M', 30)]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 16,
+   "size": 3,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('M', 35), ('M', 23), ('F', 18), ('M', 30), ('F', 19), ('M', 17)]",
+    "V:[('M', 30), ('M', 23), ('F', 18), ('F', 19), ('M', 17)]",
+    "V:[('M', 30), ('M', 23), ('F', 18), ('F', 19)]",
+    "V:[('M', 30), ('M', 23), ('F', 19)]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 17,
+   "size": 3,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('M', 35), ('M', 30), ('M', 30), ('M', 30), ('M', 30), ('M', 17)]",
+    "V:[('M', 30), ('M', 30), ('M', 30), ('M', 30), ('M', 17)]",
+    "V:[('M', 30), ('M', 30), ('M', 30), ('M', 30)]",
+    "V:[('M', 30), ('M', 30), ('M', 30)]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 18,
+   "size": 3,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('M', 35)]",
+    "V:[('F', 18)]",
+    "V:[('F', 18)]",
+    "V:[('M', 23)]",
+    "E:IndexError"
+   ]
+  },
+  {
+   "group": 19,
+   "size": 3,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "E:ValueError",
+    "E:ValueError",
+    "V:[('F', 18), ('F', 19), ('M', 23), ('M', 30)]",
+    "V:[('M', 23), ('M', 30), ('F', 19)]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 20,
+   "size": 3,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:IndexError"
+   ]
+  },
+  {
+   "group": 21,
+   "size": 3,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "TIMEOUT",
+    "TIMEOUT",
+    "TIMEOUT",
+    "TIMEOUT",
+    "TIMEOUT",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 22,
+   "size": 2,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:('F', 19)",
+    "V:('M', 35)",
+    "V:('F', 18, 'M', 23, 'M', 30)",
+    "V:('F', 18, 'M', 23, 'M', 30)",
+    "V:('M', 23, 'M', 30)",
+    "V:()"
+   ]
+  },
+  {
+   "group": 23,
+   "size": 2,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('F', 18), ('F', 19), ('M', 17), ('M', 23), ('M', 30), ('M', 35)]",
+    "V:[('F', 18), ('F', 19), ('M', 17), ('M', 23), ('M', 30)]",
+    "V:[('F', 18), ('F', 19), ('M', 23), ('M', 30)]",
+    "V:[('F', 19), ('M', 23), ('M', 30)]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 24,
+   "size": 2,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('M', 17)]",
+    "V:[('M', 17)]",
+    "V:[('F', 18)]",
+    "V:[('F', 19)]",
+    "E:IndexError"
+   ]
+  },
+  {
+   "group": 25,
+   "size": 2,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('M', 35), ('M', 23), ('F', 18), ('M', 17), ('F', 19), ('M', 30)]",
+    "V:[('M', 30), ('F', 19), ('M', 17), ('F', 18), ('M', 23)]",
+    "V:[('M', 30), ('F', 19), ('F', 18), ('M', 23)]",
+    "V:[('M', 30), ('F', 19), ('M', 23)]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 26,
+   "size": 2,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('M', 35), ('M', 23), ('M', 30), ('F', 19), ('F', 18), ('M', 17)]",
+    "V:[('M', 23), ('M', 30), ('F', 19), ('F', 18), ('M', 17)]",
+    "V:[('M', 23), ('M', 30), ('F', 19), ('F', 18)]",
+    "V:[('M', 23), ('M', 30), ('F', 19)]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 27,
+   "size": 2,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('M', 35)]",
+    "V:[('M', 30)]",
+    "V:[('M', 30)]",
+    "V:[('M', 30)]",
+    "V:None"
+   ]
+  },
+  {
+   "group": 28,
+   "size": 2,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 29,
+   "size": 2,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:ValueError",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 30,
+   "size": 2,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "E:AttributeError",
+    "E:AttributeError",
+    "E:AttributeError",
+    "E:AttributeError",
+    "E:AttributeError",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 31,
+   "size": 2,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:UnboundLocalError"
+   ]
+  },
+  {
+   "group": 32,
+   "size": 2,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "V:None"
+   ]
+  },
+  {
+   "group": 33,
+   "size": 2,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:None",
+    "E:AttributeError",
+    "E:AttributeError",
+    "E:AttributeError",
+    "E:AttributeError",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 34,
+   "size": 2,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:None",
+    "V:None",
+    "V:None",
+    "V:None",
+    "V:None",
+    "E:IndexError"
+   ]
+  },
+  {
+   "group": 35,
+   "size": 2,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[]",
+    "V:[]",
+    "V:[('M', 23), ('F', 19), ('M', 30)]",
+    "V:[('M', 23), ('F', 19), ('M', 30)]",
+    "V:[('M', 30)]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 36,
+   "size": 2,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[]",
+    "V:[]",
+    "V:[]",
+    "V:[]",
+    "V:[]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 37,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:('F', 19)",
+    "V:('M', 17)",
+    "V:('M', 17)",
+    "V:('F', 18)",
+    "V:('F', 19)",
+    "E:IndexError"
+   ]
+  },
+  {
+   "group": 38,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:('F', 19)",
+    "V:('M', 17, 'M', 30, 'F', 19, 'M', 23, 'F', 18, 'M', 35)",
+    "V:('M', 17, 'F', 19, 'F', 18, 'M', 23, 'M', 30)",
+    "V:('F', 19, 'F', 18, 'M', 23, 'M', 30)",
+    "V:('F', 19, 'M', 23, 'M', 30)",
+    "V:()"
+   ]
+  },
+  {
+   "group": 39,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:(('F', 19),)",
+    "V:(('M', 17), ('M', 30), ('F', 19), ('M', 23), ('F', 18), ('M', 35))",
+    "V:(('M', 17), ('F', 18), ('M', 23), ('F', 19), ('M', 30))",
+    "V:(('F', 18), ('M', 23), ('F', 19), ('M', 30))",
+    "V:(('F', 19), ('M', 23), ('M', 30))",
+    "E:IndexError"
+   ]
+  },
+  {
+   "group": 40,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:(('F', 19),)",
+    "V:(('M', 35), ('F', 18), ('M', 23), ('F', 19), ('M', 30), ('M', 17))",
+    "V:(('M', 30), ('F', 19), ('M', 23), ('F', 18), ('M', 17))",
+    "V:(('M', 30), ('F', 19), ('M', 23), ('F', 18))",
+    "V:(('M', 30), ('M', 23), ('F', 19))",
+    "E:IndexError"
+   ]
+  },
+  {
+   "group": 41,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:['F', 19]",
+    "V:['M', 17, 'F', 18, 'F', 19, 'M', 23, 'M', 30, 'M', 35]",
+    "V:['M', 17, 'F', 18, 'F', 19, 'M', 23, 'M', 30]",
+    "V:['F', 18, 'F', 19, 'M', 23, 'M', 30]",
+    "V:['F', 19, 'M', 23, 'M', 30]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 42,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:['F', 19]",
+    "V:['M', 17, 'M', 30, 'F', 19, 'M', 23, 'F', 18, 'M', 35]",
+    "V:['M', 17, 'F', 19, 'F', 18, 'M', 23, 'M', 30]",
+    "V:['F', 19, 'F', 18, 'M', 23, 'M', 30]",
+    "V:['F', 19, 'M', 23, 'M', 30]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 43,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:['F', 19]",
+    "V:['M', 17]",
+    "V:['M', 17]",
+    "V:['F', 18]",
+    "V:['F', 19]",
+    "E:IndexError"
+   ]
+  },
+  {
+   "group": 44,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19), ('F', 19)]",
+    "V:[('M', 35), ('M', 30), ('M', 23), ('F', 19), ('F', 18), ('M', 17), ('M', 17)]",
+    "V:[('M', 30), ('M', 23), ('F', 19), ('F', 18), ('M', 17), ('M', 17)]",
+    "V:[('M', 30), ('M', 23), ('F', 19), ('F', 18), ('F', 18)]",
+    "V:[('M', 30), ('M', 23), ('F', 19), ('F', 19)]",
+    "E:UnboundLocalError"
+   ]
+  },
+  {
+   "group": 45,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('F', 18), ('M', 23), ('F', 19), ('M', 30), ('M', 17), ('M', 35)]",
+    "V:[('F', 18), ('F', 19), ('M', 23), ('M', 17), ('M', 30)]",
+    "V:[('F', 18), ('F', 19), ('M', 23), ('M', 30)]",
+    "V:[('F', 19), ('M', 23), ('M', 30)]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 46,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('F', 18), ('M', 23), ('M', 35), ('M', 17), ('M', 30), ('F', 19)]",
+    "V:[('F', 18), ('M', 23), ('M', 17), ('M', 30), ('F', 19)]",
+    "V:[('F', 19), ('M', 30), ('M', 23), ('F', 18)]",
+    "V:[('F', 19), ('M', 30), ('M', 23)]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 47,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('F', 19), ('F', 18), ('M', 17), ('M', 30), ('M', 23), ('M', 35)]",
+    "V:[('F', 19), ('F', 18), ('M', 17), ('M', 30), ('M', 23)]",
+    "V:[('F', 19), ('F', 18), ('M', 30), ('M', 23)]",
+    "V:[('F', 19), ('M', 30), ('M', 23)]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 48,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('M', 17), ('F', 18), ('F', 19), ('M', 23), ('M', 30), ('M', 35)]",
+    "E:UnboundLocalError",
+    "E:UnboundLocalError",
+    "E:UnboundLocalError",
+    "E:IndexError"
+   ]
+  },
+  {
+   "group": 49,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('M', 17), ('F', 18), ('M', 35), ('M', 23), ('F', 19), ('M', 30)]",
+    "V:[('M', 17), ('F', 18), ('M', 23), ('F', 19), ('M', 30)]",
+    "V:[('F', 18), ('M', 23), ('F', 19), ('M', 30)]",
+    "V:[('F', 19), ('M', 23), ('M', 30)]",
+    "E:IndexError"
+   ]
+  },
+  {
+   "group": 50,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('M', 17), ('M', 30), ('F', 19), ('M', 35), ('F', 18), ('M', 23)]",
+    "V:[('M', 23), ('F', 18), ('F', 19), ('M', 30), ('M', 17)]",
+    "V:[('M', 23), ('F', 18), ('F', 19), ('M', 30)]",
+    "V:[('M', 30), ('F', 19), ('M', 23)]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 51,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('M', 17, 'M', 30, 'F', 19, 'M', 23, 'F', 18, 'M', 35)]",
+    "V:[('M', 17, 'F', 19, 'F', 18, 'M', 23, 'M', 30)]",
+    "V:[('F', 19, 'F', 18, 'M', 23, 'M', 30)]",
+    "V:[('F', 19, 'M', 23, 'M', 30)]",
+    "V:[()]"
+   ]
+  },
+  {
+   "group": 52,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('M', 30), ('M', 23), ('F', 19), ('M', 35), ('F', 18), ('M', 17)]",
+    "V:[('M', 30), ('F', 19), ('M', 23), ('F', 18), ('M', 17)]",
+    "V:[('M', 30), ('F', 19), ('M', 23), ('F', 18)]",
+    "V:[('M', 30), ('M', 23), ('F', 19)]",
+    "E:IndexError"
+   ]
+  },
+  {
+   "group": 53,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('M', 30), ('M', 30), ('M', 30), ('M', 30), ('M', 30), ('M', 30), ('M', 30), ('M', 30), ('M', 23), ('M', 23), ('F', 19), ('F', 19), ('F', 18), ('F', 19), ('F', 19), ('M', 17), ('M', 17), ('M', 17), ('M', 17), ('M', 17), ('M', 17), ('M', 17), ('M', 17), ('M', 17), ('M', 17), ('M', 17), ('M', 17), ('M', 17), ('M', 17), ('M', 17), ('M', 35)]",
+    "V:[('M', 30), ('M', 30), ('M', 30), ('M', 23), ('F', 19), ('M', 17), ('M', 17), ('M', 17), ('M', 17), ('M', 17), ('F', 18)]",
+    "V:[('M', 30), ('M', 30), ('M', 30), ('M', 23), ('F', 19), ('F', 18)]",
+    "V:[('M', 30), ('M', 30), ('F', 19), ('M', 23)]",
+    "E:IndexError"
+   ]
+  },
+  {
+   "group": 54,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('M', 35), ('F', 18), ('M', 23), ('F', 19), ('M', 30), ('M', 17)]",
+    "V:[('F', 18), ('M', 23), ('F', 19), ('M', 30), ('M', 17)]",
+    "V:[('F', 18), ('M', 23), ('F', 19), ('M', 30)]",
+    "V:[('M', 23), ('F', 19), ('M', 30)]",
+    "E:IndexError"
+   ]
+  },
+  {
+   "group": 55,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('M', 35), ('F', 18), ('M', 23), ('F', 19), ('M', 30), ('M', 17)]",
+    "V:[('F', 18), ('M', 23), ('F', 19), ('M', 30), ('M', 17)]",
+    "V:[('M', 30), ('F', 19), ('M', 23), ('F', 18)]",
+    "V:[('M', 30), ('M', 23), ('F', 19)]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 56,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('M', 35), ('F', 18), ('M', 23), ('F', 19), ('M', 30), ('M', 17)]",
+    "V:[('M', 30), ('F', 19), ('M', 23), ('F', 18), ('M', 17)]",
+    "V:[('M', 30), ('F', 19), ('M', 23), ('F', 18)]",
+    "V:[('M', 30), ('M', 23), ('F', 19)]",
+    "E:IndexError"
+   ]
+  },
+  {
+   "group": 57,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('M', 35), ('F', 18), ('M', 23), ('F', 19), ('M', 30), ('M', 17)]",
+    "V:[('M', 30), ('M', 23), ('F', 18), ('F', 19), ('M', 17)]",
+    "V:[('M', 30), ('M', 23), ('F', 18), ('F', 19)]",
+    "V:[('M', 30), ('M', 23), ('F', 19)]",
+    "E:IndexError"
+   ]
+  },
+  {
+   "group": 58,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('M', 35), ('F', 18), ('M', 23), ('F', 19), ('M', 30), ('M', 17)]",
+    "V:[('M', 30), ('M', 23), ('F', 18), ('F', 19), ('M', 17)]",
+    "V:[('M', 30), ('M', 23), ('F', 18), ('F', 19)]",
+    "V:[('M', 30), ('M', 23), ('F', 19)]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 59,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('M', 35), ('F', 18), ('M', 23), ('F', 19), ('M', 30), ('M', 17)]",
+    "V:[('M', 30), ('M', 23), ('F', 19), ('F', 18), ('M', 17)]",
+    "V:[('M', 30), ('M', 23), ('F', 19), ('F', 18)]",
+    "V:[('M', 30), ('M', 23), ('F', 19)]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 60,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('M', 35), ('F', 18), ('M', 23), ('F', 19), ('M', 30), ('M', 17)]",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:IndexError"
+   ]
+  },
+  {
+   "group": 61,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('M', 35), ('F', 18), ('M', 23), ('M', 30), ('M', 17), ('F', 19)]",
+    "V:[('M', 23), ('F', 18), ('M', 30), ('M', 17), ('F', 19)]",
+    "V:[('M', 23), ('F', 18), ('F', 19), ('M', 30)]",
+    "V:[('M', 30), ('F', 19), ('M', 23)]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 62,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('M', 35), ('M', 23), ('F', 19), ('M', 30), ('F', 18), ('M', 17)]",
+    "V:[('M', 23), ('F', 19), ('M', 30), ('F', 18), ('M', 17)]",
+    "V:[('M', 23), ('F', 19), ('M', 30), ('F', 18)]",
+    "V:[('M', 23), ('M', 30), ('F', 19)]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 63,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('M', 35), ('M', 23), ('M', 30), ('F', 18), ('F', 19), ('M', 17)]",
+    "V:[('M', 23), ('M', 30), ('F', 18), ('F', 19), ('M', 17)]",
+    "V:[('M', 23), ('M', 30), ('F', 18), ('F', 19)]",
+    "V:[('M', 30), ('M', 23), ('F', 19)]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 64,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('M', 35), ('M', 30), ('M', 23), ('F', 18), ('M', 17)]",
+    "V:[('M', 30), ('M', 23), ('F', 19), ('F', 18), ('M', 17)]",
+    "V:[('M', 30), ('M', 23), ('F', 19), ('F', 18)]",
+    "V:[('M', 30), ('M', 23), ('F', 19)]",
+    "E:IndexError"
+   ]
+  },
+  {
+   "group": 65,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('M', 35), ('M', 30), ('M', 23), ('F', 19), ('F', 18), ('M', 17)]",
+    "V:[('M', 23), ('M', 30), ('F', 19), ('F', 18), ('M', 17)]",
+    "V:[('M', 30), ('M', 23), ('F', 19), ('F', 18)]",
+    "V:[('M', 30), ('M', 23), ('F', 19)]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 66,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('M', 35), ('M', 30), ('M', 23), ('F', 19), ('F', 18), ('M', 17)]",
+    "V:[('M', 30), ('M', 23), ('F', 19), ('F', 18), ('M', 17)]",
+    "V:[('M', 30), ('M', 23), ('F', 19), ('F', 18)]",
+    "V:[('M', 30), ('M', 23), ('F', 19)]",
+    "E:UnboundLocalError"
+   ]
+  },
+  {
+   "group": 67,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('M', 35), ('M', 30), ('M', 23), ('M', 17), ('F', 19), ('F', 18)]",
+    "V:[('M', 30), ('M', 23), ('M', 17), ('F', 19), ('F', 18)]",
+    "V:[('M', 30), ('M', 23), ('F', 19), ('F', 18)]",
+    "V:[('M', 30), ('M', 23), ('F', 19)]",
+    "E:IndexError"
+   ]
+  },
+  {
+   "group": 68,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('M', 35), ('M', 30), ('M', 23)]",
+    "V:[('M', 30), ('M', 23), ('F', 19)]",
+    "V:[('M', 30), ('M', 23)]",
+    "V:[('M', 30), ('M', 23)]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 69,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('M', 35), ('M', 30)]",
+    "V:[('M', 30)]",
+    "V:[('M', 30)]",
+    "V:[('M', 30)]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 70,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('M', 35), ('M', 35), ('M', 35), ('M', 35), ('M', 35), ('M', 35)]",
+    "V:[('F', 18), ('F', 18), ('F', 18), ('F', 18), ('F', 18)]",
+    "V:[('F', 18), ('F', 18), ('F', 18), ('F', 18)]",
+    "V:[('M', 23), ('M', 23), ('M', 23)]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 71,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('M', 35), ('M', 35), ('M', 35), ('M', 35), ('M', 35), ('M', 35)]",
+    "V:[('M', 23), ('F', 19), ('F', 19), ('F', 19), ('F', 19)]",
+    "V:[('M', 30), ('M', 30), ('M', 30), ('M', 30)]",
+    "V:[('M', 30), ('M', 30), ('M', 30)]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 72,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('M', 35), ('M', 35), ('M', 35), ('M', 35), ('M', 35), ('M', 35)]",
+    "V:[('M', 30), ('M', 30)]",
+    "V:[('M', 30), ('M', 23), ('M', 23)]",
+    "V:[('M', 30), ('M', 23), ('M', 23)]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 73,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('M', 35), [('M', 30), [('M', 30), [('M', 30), [('M', 30), [('M', 17)]]]]]]",
+    "V:[('M', 30), [('M', 30), [('M', 30), [('M', 30), [('M', 17)]]]]]",
+    "V:[('M', 30), [('M', 30), [('M', 30), [('M', 30)]]]]",
+    "V:[('M', 30), [('M', 30), [('M', 30)]]]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 74,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "V:[('M', 35)]",
+    "V:[('M', 30)]",
+    "V:[('M', 30)]",
+    "V:[('M', 30)]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 75,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "E:IndexError",
+    "E:IndexError",
+    "V:[('M', 30), ('M', 23), ('M', 30), ('F', 19)]",
+    "E:IndexError",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 76,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "V:[('M', 30), ('M', 23), ('F', 19)]",
+    "E:IndexError"
+   ]
+  },
+  {
+   "group": 77,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "E:TypeError",
+    "E:TypeError",
+    "V:[('F', 18), ('M', 23), ('F', 19), ('M', 30)]",
+    "E:TypeError",
+    "E:IndexError"
+   ]
+  },
+  {
+   "group": 78,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[('F', 19)]",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 79,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[[('F', 19)]]",
+    "V:[[('F', 19), ('M', 30), ('F', 18), ('M', 17), ('M', 23), ('M', 35)]]",
+    "V:[[('F', 19), ('M', 30), ('F', 18), ('M', 17), ('M', 23)]]",
+    "V:[[('M', 30), ('F', 18), ('F', 19), ('M', 23)]]",
+    "V:[[('M', 30), ('F', 19), ('M', 23)]]",
+    "V:[[]]"
+   ]
+  },
+  {
+   "group": 80,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "E:AttributeError",
+    "E:AttributeError",
+    "E:AttributeError",
+    "E:AttributeError",
+    "E:AttributeError",
+    "E:AttributeError"
+   ]
+  },
+  {
+   "group": 81,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError"
+   ]
+  },
+  {
+   "group": 82,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "E:IndexError",
+    "E:IndexError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:IndexError",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 83,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "E:RecursionError",
+    "E:RecursionError",
+    "E:RecursionError",
+    "E:RecursionError",
+    "E:RecursionError",
+    "E:RecursionError"
+   ]
+  },
+  {
+   "group": 84,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:IndexError"
+   ]
+  },
+  {
+   "group": 85,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "V:None"
+   ]
+  },
+  {
+   "group": 86,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "E:UnboundLocalError",
+    "E:UnboundLocalError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 87,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "E:ValueError",
+    "E:TypeError",
+    "E:NameError",
+    "E:ValueError",
+    "E:TypeError",
+    "V:None"
+   ]
+  },
+  {
+   "group": 88,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "E:ValueError",
+    "E:TypeError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:TypeError",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 89,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "E:ValueError",
+    "E:ValueError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:IndexError"
+   ]
+  },
+  {
+   "group": 90,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "E:ValueError",
+    "E:ValueError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:ValueError",
+    "V:None"
+   ]
+  },
+  {
+   "group": 91,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:IndexError"
+   ]
+  },
+  {
+   "group": 92,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "LOADERR",
+    "LOADERR",
+    "LOADERR",
+    "LOADERR",
+    "LOADERR",
+    "LOADERR"
+   ]
+  },
+  {
+   "group": 93,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:()",
+    "V:()",
+    "V:()",
+    "V:()",
+    "V:()",
+    "V:()"
+   ]
+  },
+  {
+   "group": 94,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:<built-in method reverse of list object at 0x7f7a82603b40>",
+    "V:<built-in method reverse of list object at 0x7f7a8265d780>",
+    "V:<built-in method reverse of list object at 0x7f7a82603b40>",
+    "V:<built-in method reverse of list object at 0x7f7a8265d780>",
+    "V:<built-in method reverse of list object at 0x7f7a82603b40>",
+    "V:<built-in method reverse of list object at 0x7f7a8265d780>"
+   ]
+  },
+  {
+   "group": 95,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:<built-in method reverse of list object at 0x7f96b6eefb40>",
+    "V:<built-in method reverse of list object at 0x7f96b6f45780>",
+    "V:<built-in method reverse of list object at 0x7f96b6eefb40>",
+    "V:<built-in method reverse of list object at 0x7f96b6f45780>",
+    "V:<built-in method reverse of list object at 0x7f96b6eefb40>",
+    "V:<built-in method reverse of list object at 0x7f96b6f45780>"
+   ]
+  },
+  {
+   "group": 96,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:<built-in method reverse of list object at 0x7fc80ab73b40>",
+    "V:<built-in method reverse of list object at 0x7fc80abcd780>",
+    "V:<built-in method reverse of list object at 0x7fc80ab73b40>",
+    "V:<built-in method reverse of list object at 0x7fc80abcd780>",
+    "V:<built-in method reverse of list object at 0x7fc80ab73b40>",
+    "V:<built-in method reverse of list object at 0x7fc80abcd780>"
+   ]
+  },
+  {
+   "group": 97,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:None",
+    "E:IndexError",
+    "E:IndexError",
+    "V:None",
+    "V:None",
+    "V:None"
+   ]
+  },
+  {
+   "group": 98,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:None",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "V:None"
+   ]
+  },
+  {
+   "group": 99,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[]",
+    "V:(('M', 17), ('M', 35))",
+    "V:(('M', 17), ('F', 18))",
+    "V:(('F', 18), ('M', 30))",
+    "V:(('M', 23), ('M', 30))",
+    "E:IndexError"
+   ]
+  },
+  {
+   "group": 100,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[]",
+    "V:[('F', 18), ('F', 18), ('F', 18), ('F', 18), ('F', 18)]",
+    "V:[('F', 18), ('F', 18), ('F', 18), ('F', 18)]",
+    "V:[('F', 18), ('F', 18), ('F', 18)]",
+    "V:[('F', 19), ('F', 19)]",
+    "E:IndexError"
+   ]
+  },
+  {
+   "group": 101,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[]",
+    "V:[('F', 18), ('F', 18), ('F', 18), ('F', 18), ('M', 17)]",
+    "V:[('F', 18), ('F', 18), ('F', 18), ('M', 17)]",
+    "V:[('F', 18), ('F', 18), ('F', 18)]",
+    "V:[('F', 19), ('F', 19)]",
+    "E:IndexError"
+   ]
+  },
+  {
+   "group": 102,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[]",
+    "V:(17, 35)",
+    "V:(17, 18)",
+    "V:(18, 30)",
+    "V:(23, 30)",
+    "E:IndexError"
+   ]
+  },
+  {
+   "group": 103,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "mixed": false,
+   "signature": [
+    "V:[]",
+    "V:[]",
+    "V:[]",
+    "V:[]",
+    "V:[]",
+    "V:None"
+   ]
+  }
+ ]
+}
