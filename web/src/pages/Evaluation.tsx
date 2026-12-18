@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import { BarChart, LineChart, type Series } from "../components/Charts";
-import { plural, score, SOURCE_NAMES } from "../format";
+import { Ticked } from "../components/Title";
+import { mistakeTitle, plural, score, SOURCE_NAMES } from "../format";
 import {
   METHODS,
   type Cost,
@@ -101,7 +102,7 @@ export function Evaluation() {
     return (
       <div className="page">
         <header className="page-head">
-          <p className="eyebrow">{assignmentLabel(data.question)} · Accuracy</p>
+          <p className="eyebrow">{assignmentLabel(data.question)} · Evaluation</p>
           <h1>How good are the drafts, and what does a run cost?</h1>
           <p className="lede">
             This assignment's submissions weren't labeled by hand, so its groups aren't scored here.
@@ -133,13 +134,11 @@ export function Evaluation() {
   return (
     <div className="page">
       <header className="page-head">
-        <p className="eyebrow">{assignmentLabel(data.question)} · Accuracy</p>
+        <p className="eyebrow">{assignmentLabel(data.question)} · Evaluation</p>
         <h1>Do the groups match what's actually wrong?</h1>
         <p className="lede">
           {plural(evaluation.labeled[scheme], "failing submission")} were labeled by hand, without
-          seeing any grouping. Each method's groups are scored on pairs of labeled submissions: two
-          submissions with the same label should share a group, and two with different labels
-          shouldn't.
+          seeing any grouping, and each method's groups are scored against those labels.
         </p>
       </header>
 
@@ -164,31 +163,14 @@ export function Evaluation() {
       </div>
 
       {engine && baseline && (
-        <div className="stats">
-          <Stat
-            label="Pairwise F1, original tests"
-            value={score(baseline.scores.f1)}
-            note={`${baseline.result.groups} groups`}
-          />
-          <Stat
-            label={`Pairwise F1, ${METHOD_INFO[engine.id].name}`}
-            value={score(engine.scores.f1)}
-            note={`${engine.result.groups} groups, ${plural(engine.result.tests_added, "test")} added`}
-          />
-          <Stat
-            label="Mixed groups resolved"
-            value={
-              baseline.scores.mixed.length
-                ? `${count(resolvedCount(engine.scores))} of ${baseline.scores.mixed.length}`
-                : "None to resolve"
-            }
-            note={
-              baseline.scores.mixed.length
-                ? "large groups holding more than one label"
-                : "no large group holds more than one label"
-            }
-          />
-        </div>
+        <Findings
+          base={baseline.scores}
+          engine={engine.scores}
+          random={methods.find((m) => m.id === "M3")?.scores}
+          added={engine.result.tests_added}
+          labeled={evaluation.labeled[scheme]}
+          failing={data.counts.grouped}
+        />
       )}
 
       <section className="card" aria-labelledby="f1">
@@ -246,6 +228,75 @@ export function Evaluation() {
 
       {extras}
     </div>
+  );
+}
+
+const moved = (name: string, from: number, to: number) =>
+  Math.abs(to - from) < 0.02
+    ? `${name} holds at ${score(to)}`
+    : `${name} goes from ${score(from)} to ${score(to)}`;
+
+/** The evaluation in a few sentences, worded from the scores so that a loss
+ * reads as plainly as a gain. */
+function Findings({
+  base,
+  engine,
+  random,
+  added,
+  labeled,
+  failing,
+}: {
+  base: Scores;
+  engine: Scores;
+  random?: Scores;
+  added: number;
+  labeled: number;
+  failing: number;
+}) {
+  const purer = engine.precision - base.precision >= 0.02;
+  const spread = base.recall - engine.recall >= 0.02;
+  let reading = "";
+  if (purer && spread) {
+    reading =
+      "The added tests separate different mistakes, but they also split submissions the labels count as one, and here that costs more than it gains.";
+  } else if (purer) {
+    reading = "The added tests mostly split groups that held different mistakes.";
+  } else if (spread) {
+    reading = "The added tests mostly split submissions the labels count as one mistake.";
+  }
+  const mixed = base.mixed.length;
+  const pairs = (labeled * (labeled - 1)) / 2;
+  return (
+    <section className="findings" aria-labelledby="findings">
+      <h2 id="findings" className="cause-label">
+        What this shows
+      </h2>
+      <p>
+        With the course's tests alone, the groups score <strong>{score(base.f1)}</strong> pairwise
+        F1. With Diagnoscope's {plural(added, "added test")} they score{" "}
+        <strong>{score(engine.f1)}</strong>. {moved("Precision", base.precision, engine.precision)}{" "}
+        and {moved("recall", base.recall, engine.recall)}. {reading}
+      </p>
+      <p>
+        {mixed > 0
+          ? `Of the ${plural(mixed, "large group")} that held more than one label, ${count(resolvedCount(engine))} ${resolvedCount(engine) === 1 ? "is" : "are"} now split by label. `
+          : "No large group held more than one label to begin with. "}
+        {random &&
+          `Five random tests score ${score(random.f1)}${random.f1_range ? ` (${score(random.f1_range[0])} to ${score(random.f1_range[1])} across seeds)` : ""}. `}
+        These come from {labeled} of {failing.toLocaleString()} failing submissions, labeled by one
+        person, so treat gaps of a few hundredths as noise.
+      </p>
+      <details className="explain">
+        <summary>How pairwise F1 works</summary>
+        <p>
+          The {labeled} labeled submissions make {pairs.toLocaleString()} pairs. Precision is the
+          share of pairs a method puts in one group that also share a label. Recall is the share of
+          pairs sharing a label that the method puts in one group. F1 is their harmonic mean: 1
+          means the groups match the labels exactly. ARI, in the table below, is a similar score
+          corrected for chance, where 0 is what a random grouping gets.
+        </p>
+      </details>
+    </section>
   );
 }
 
@@ -372,7 +423,7 @@ function HintRatings({
   patterns: Pattern[];
   question: number;
 }) {
-  const causes = new Map(patterns.map((p) => [p.group, p.likely_cause]));
+  const byGroup = new Map(patterns.map((p) => [p.group, p]));
   const drafted = patterns.filter((p) => p.likely_cause).length;
   const rated = (rating: HintRating["rating"]) => ratings.filter((r) => r.rating === rating);
   const correct = rated("correct");
@@ -404,11 +455,14 @@ function HintRatings({
       </div>
       <ul className="ratings">
         {ratings.map((r) => {
-          const cause = causes.get(r.group);
+          const pattern = byGroup.get(r.group);
+          const cause = pattern?.likely_cause;
           return (
             <li key={r.group}>
               <div className="toolbar">
-                <Link to={paths.mistake(question, r.group)}>Group {r.group}</Link>
+                <Link to={paths.mistake(question, r.group)}>
+                  {pattern ? <Ticked text={mistakeTitle(pattern)} /> : `Group ${r.group}`}
+                </Link>
                 <span className="badge">{plural(r.size, "submission")}</span>
                 <span className={`badge ${RATINGS[r.rating].tone}`}>{RATINGS[r.rating].text}</span>
               </div>

@@ -2906,3 +2906,19 @@ mark.diff-key {
   margin: 2px 0 0;
   font-weight: 500;
 }
+
+.findings {
+  display: grid;
+  gap: 10px;
+  max-width: 820px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.findings p {
+  margin: 0;
+  line-height: 1.6;
+}
