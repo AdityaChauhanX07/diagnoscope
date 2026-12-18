@@ -141,6 +141,37 @@ def banned_for(question, programs):
     return {"names": list(names), "attempts": attempts, "lookalikes": lookalikes}
 
 
+def hint_ratings_for(question):
+    path = ROOT / "eval" / "hint_ratings.csv"
+    if not path.exists():
+        return None
+    rated = pd.read_csv(path, keep_default_na=False)
+    return rated[rated.question == question].drop(columns="question").to_dict("records") or None
+
+
+def cost_for(question):
+    """Cost and wall time from scripts/measure_costs.py: the uncached run when
+    there is one, otherwise the estimate from a cached run's reply sizes."""
+    path = RESULTS / "costs.json"
+    if not path.exists():
+        return None
+    costs = json.loads(path.read_text())
+    runs = {r["cold"]: r for r in costs["runs"] if r["question"] == question and r["complete"]}
+    if not runs:
+        return None
+    cold, warm = runs.get(True), runs.get(False)
+    run = cold or warm
+    return {
+        "usd": run["usd"] if cold else run["usd_estimated"],
+        "estimated": cold is None,
+        "calls": {model: m["calls"] for model, m in run["models"].items()},
+        "seconds": cold["seconds"] if cold else None,
+        "cachedSeconds": warm["seconds"] if warm else None,
+        "prices": costs["prices_per_million_tokens"],
+        "measured": costs["measured"],
+    }
+
+
 exported = []
 for number in args.questions:
     folder = RESULTS / f"q{number}" / args.run
@@ -217,6 +248,8 @@ for number in args.questions:
         "banned": banned_for(number, programs),
         "sources": dict(zip(buggy.program_id, buggy.source, strict=True)),
         "evaluation": json.loads(eval_path.read_text()) if eval_path.exists() else None,
+        "hintRatings": hint_ratings_for(number),
+        "cost": cost_for(number),
     }
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"q{number}.json").write_text(json.dumps(data, default=lambda o: o.item()))
