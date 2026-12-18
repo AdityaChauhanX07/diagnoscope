@@ -1,0 +1,237 @@
+{
+ "question": 5,
+ "labeled": {
+  "labels": 40,
+  "causes": 40
+ },
+ "M1": {
+  "tests_added": 0,
+  "groups": 55,
+  "scores": {
+   "labels": {
+    "precision": 0.9333333333333333,
+    "recall": 0.12389380530973451,
+    "f1": 0.21875,
+    "ari": 0.19129082426127528,
+    "labeled": 40,
+    "mixed": [],
+    "resolved": []
+   },
+   "causes": {
+    "precision": 0.8,
+    "recall": 0.15789473684210525,
+    "f1": 0.26373626373626374,
+    "ari": 0.23930131004366811,
+    "labeled": 40,
+    "mixed": [],
+    "resolved": []
+   }
+  }
+ },
+ "M2": {
+  "tests_added": 0,
+  "k_matched_to": "M4",
+  "groups": 65,
+  "scores": {
+   "labels": {
+    "precision": 0.9230769230769231,
+    "recall": 0.10619469026548672,
+    "f1": 0.19047619047619047,
+    "ari": 0.16553040632669758,
+    "labeled": 40,
+    "mixed": [],
+    "resolved": []
+   },
+   "causes": {
+    "precision": 0.7692307692307693,
+    "recall": 0.13157894736842105,
+    "f1": 0.2247191011235955,
+    "ari": 0.20200462606013878,
+    "labeled": 40,
+    "mixed": [],
+    "resolved": []
+   }
+  }
+ },
+ "M3": {
+  "tests_added": 5,
+  "groups": 62.2,
+  "scores": {
+   "labels": {
+    "precision": 0.9095959595959595,
+    "recall": 0.09026548672566372,
+    "f1": 0.16408757271285035,
+    "ari": 0.1417215776704655,
+    "f1_range": [
+     0.13114754098360656,
+     0.176
+    ],
+    "mixed": [],
+    "resolved": 0
+   },
+   "causes": {
+    "precision": 0.8414141414141414,
+    "recall": 0.12368421052631579,
+    "f1": 0.21539000553199336,
+    "ari": 0.19530580539956544,
+    "f1_range": [
+     0.18823529411764706,
+     0.22727272727272727
+    ],
+    "mixed": [],
+    "resolved": 0
+   }
+  }
+ },
+ "M4": {
+  "tests_added": 2,
+  "f1_by_tests_added": {
+   "labels": [
+    0.21875,
+    0.16129032258064516,
+    0.13114754098360656
+   ],
+   "causes": [
+    0.26373626373626374,
+    0.20689655172413793,
+    0.18823529411764706
+   ]
+  },
+  "selected_from": {
+   "llm": 1,
+   "random": 1
+  },
+  "candidates": {
+   "llm": {
+    "duplicate": 0,
+    "flagged": 1,
+    "ok": 0,
+    "redundant": 0
+   },
+   "mutation": {
+    "duplicate": 0,
+    "flagged": 13,
+    "ok": 4,
+    "redundant": 24
+   },
+   "random": {
+    "duplicate": 1,
+    "flagged": 4,
+    "ok": 1,
+    "redundant": 4
+   }
+  },
+  "stop_reason": "no candidate separates enough pairs",
+  "groups": 65,
+  "scores": {
+   "labels": {
+    "precision": 0.8888888888888888,
+    "recall": 0.07079646017699115,
+    "f1": 0.13114754098360656,
+    "ari": 0.11217060756394562,
+    "labeled": 40,
+    "mixed": [],
+    "resolved": []
+   },
+   "causes": {
+    "precision": 0.8888888888888888,
+    "recall": 0.10526315789473684,
+    "f1": 0.18823529411764706,
+    "ari": 0.17113287747181666,
+    "labeled": 40,
+    "mixed": [],
+    "resolved": []
+   }
+  }
+ },
+ "A1": {
+  "tests_added": 2,
+  "f1_by_tests_added": {
+   "labels": [
+    0.21875,
+    0.16129032258064516,
+    0.13114754098360656
+   ],
+   "causes": [
+    0.26373626373626374,
+    0.20689655172413793,
+    0.18823529411764706
+   ]
+  },
+  "selected_from": {
+   "random": 2
+  },
+  "candidates": {
+   "random": {
+    "flagged": 5,
+    "ok": 1,
+    "redundant": 4
+   }
+  },
+  "stop_reason": "no candidate separates enough pairs",
+  "groups": 65,
+  "scores": {
+   "labels": {
+    "precision": 0.8888888888888888,
+    "recall": 0.07079646017699115,
+    "f1": 0.13114754098360656,
+    "ari": 0.11217060756394562,
+    "labeled": 40,
+    "mixed": [],
+    "resolved": []
+   },
+   "causes": {
+    "precision": 0.8888888888888888,
+    "recall": 0.10526315789473684,
+    "f1": 0.18823529411764706,
+    "ari": 0.17113287747181666,
+    "labeled": 40,
+    "mixed": [],
+    "resolved": []
+   }
+  }
+ },
+ "A2": {
+  "tests_added": 1,
+  "f1_by_tests_added": {
+   "labels": [
+    0.21875,
+    0.16129032258064516
+   ],
+   "causes": [
+    0.26373626373626374,
+    0.20689655172413793
+   ]
+  },
+  "selected_from": {
+   "llm": 1
+  },
+  "candidates": {
+   "llm": {
+    "flagged": 1
+   }
+  },
+  "stop_reason": "no candidate separates enough pairs",
+  "groups": 62,
+  "scores": {
+   "labels": {
+    "precision": 0.9090909090909091,
+    "recall": 0.08849557522123894,
+    "f1": 0.16129032258064516,
+    "ari": 0.13916420824755396,
+    "labeled": 40,
+    "mixed": [],
+    "resolved": []
+   },
+   "causes": {
+    "precision": 0.8181818181818182,
+    "recall": 0.11842105263157894,
+    "f1": 0.20689655172413793,
+    "ari": 0.18686166676738986,
+    "labeled": 40,
+    "mixed": [],
+    "resolved": []
+   }
+  }
+ }
+}
