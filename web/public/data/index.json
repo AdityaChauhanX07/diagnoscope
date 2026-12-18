@@ -7,6 +7,7 @@
   "buggy": 308,
   "passing": 2,
   "grouped": 306,
+  "correct": 546,
   "baselineGroups": 69,
   "finalGroups": 89,
   "originalTests": 4,

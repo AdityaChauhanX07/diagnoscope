@@ -169,6 +169,7 @@ for number in args.questions:
             "buggy": int((programs.kind == "wrong").sum()),
             "passing": int((programs.kind == "wrong").sum()) - len(buggy),
             "grouped": len(buggy),
+            "correct": len(correct),
             "baselineGroups": int(snaps[snaps["round"] == first].group.nunique()),
             "finalGroups": int(snaps[snaps["round"] == last].group.nunique()),
             "originalTests": len(originals),
@@ -188,6 +189,7 @@ for number in args.questions:
             folder, buggy.set_index("program_id").source, load_repairs(number)
         ),
         "flags": flags_for(question, cands, correct),
+        "sources": dict(zip(buggy.program_id, buggy.source)),
         "evaluation": json.loads(eval_path.read_text()) if eval_path.exists() else None,
     }
     OUT.mkdir(parents=True, exist_ok=True)
