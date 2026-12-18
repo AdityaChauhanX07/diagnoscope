@@ -1,49 +1,27 @@
-import { useEffect, useRef, useState, type DragEvent } from "react";
-import { Link, useLocation } from "react-router";
+import { useState } from "react";
+import { Link } from "react-router";
+import { AssignmentCard } from "../components/AssignmentCard";
 import { Behavior } from "../components/Behavior";
 import { useIndex } from "../data";
-import { plural } from "../format";
-import { openResults, removeClass, ResultsError, summarize, useLocalClass } from "../local";
-import { assignmentLabel, paths } from "../paths";
-import { approvedCount, reviewKey, useDrafts } from "../review";
-import type { QuestionData, QuestionSummary } from "../types";
+import { sentence } from "../format";
+import { paths } from "../paths";
 
-const STEPS = [
-  {
-    title: "Open an assignment",
-    text: "Failing submissions arrive grouped by mistake, largest first, instead of by which tests they failed.",
-  },
-  {
-    title: "Check the proof",
-    text: "Each mistake names a test, what these students' code returns on it, and what it should return. Every test was run, not guessed.",
-  },
-  {
-    title: "Approve the message",
-    text: "Edit the drafted message, give mistakes that need the same words one message, and export what you approved for every student it covers.",
-  },
-];
+// sentence() reads for one submission; most of the demo's groups are several.
+const PLURAL: Record<string, string> = {
+  returns: "return",
+  raises: "raise",
+  runs: "run",
+  crashes: "crash",
+  "doesn't": "don't",
+};
 
-const PRINCIPLES = [
-  {
-    who: "AI proposes",
-    text: "tests that might tell submissions apart, and a draft message for each mistake.",
-  },
-  {
-    who: "Code execution verifies",
-    text: "every test against the reference solution and every submission, in a sandbox.",
-  },
-  { who: "Teachers decide", text: "which messages go out, edited or as written." },
-];
+const verb = (behavior: string, n: number) => {
+  const [first, ...rest] = sentence(behavior).split(" ");
+  return [n === 1 ? first : (PLURAL[first] ?? first), ...rest].join(" ");
+};
 
 export function Home() {
   const { data: index, error } = useIndex();
-  const first = index?.[0];
-  const { hash } = useLocation();
-
-  useEffect(() => {
-    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ block: "start" });
-  }, [hash]);
-
   const total = (key: "grouped" | "mistakes" | "flagged") =>
     index?.reduce((sum, q) => sum + q[key], 0) ?? 0;
 
@@ -51,351 +29,193 @@ export function Home() {
     <div className="page home">
       <section className="hero">
         <div className="hero-text">
-          <p className="pill">For instructors of programming courses</p>
-          <h1>Find the different mistakes hiding behind the same failing tests.</h1>
+          <p className="eyebrow">For programming instructors</p>
+          <h1>Same failed tests. Different mistakes.</h1>
           <p className="lede">
-            An autograder tells you a submission failed. Diagnoscope tells you why. It sorts failing
-            submissions by the mistake behind them, proves each mistake with a test it ran on every
-            submission, and drafts a message for the students who made it. You decide what gets
-            sent.
+            Diagnoscope groups failing student submissions by the mistake behind them, shows the
+            test that tells each group apart, and drafts feedback for you to review.
           </p>
           <div className="toolbar">
-            {first && (
-              <Link className="button primary large" to={paths.mistakes(first.question)}>
-                Review the demo class
-              </Link>
-            )}
-            <Link className="button large" to="/#your-class">
-              Run it on your class
+            <Link className="button primary large" to={paths.mistakes(3)}>
+              Explore a demo assignment
+            </Link>
+            <Link className="button large" to="/your-class">
+              Use your own assignment
             </Link>
           </div>
+        </div>
+        <SplitDemo />
+      </section>
+
+      <section className="home-section" aria-labelledby="demo-title">
+        <div className="section-row">
+          <div className="section-head">
+            <h2 id="demo-title">Demo assignments</h2>
+            <p className="muted">
+              From an introductory Python course, with real submissions from the Refactory dataset.
+              Your approvals stay in this browser.
+            </p>
+          </div>
           {index && (
-            <dl className="hero-facts" aria-label="Across the demo class">
+            <dl className="demo-facts" aria-label="Inside the demo dataset">
               <div>
-                <dt>failing submissions</dt>
                 <dd>{total("grouped").toLocaleString()}</dd>
+                <dt>failed submissions</dt>
               </div>
               <div>
-                <dt>mistakes with a drafted message</dt>
                 <dd>{total("mistakes")}</dd>
+                <dt>mistakes with drafted feedback</dt>
               </div>
               <div>
-                <dt>passing, but look wrong</dt>
                 <dd>{total("flagged")}</dd>
+                <dt>passing submissions flagged</dt>
               </div>
             </dl>
           )}
         </div>
-        <HeroFigure />
-      </section>
-
-      <section className="band" aria-label="How the work is shared">
-        <ol className="principles">
-          {PRINCIPLES.map((p, i) => (
-            <li key={p.who}>
-              <span className="principle-number">0{i + 1}</span>
-              <strong>{p.who}</strong>
-              <span>{p.text}</span>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="home-section" id="demo" aria-labelledby="demo-title">
-        <div className="section-head">
-          <p className="eyebrow">Demo class</p>
-          <h2 id="demo-title">Three assignments, real submissions</h2>
-          <p className="muted">
-            From an introductory Python course, with student code from the Refactory dataset. Your
-            approvals are saved in this browser.
-          </p>
-        </div>
         {error && <p className="notice">The assignments couldn't be loaded: {error}</p>}
         <div className="assignments">
           {index?.map((q) => (
-            <AssignmentCard key={q.question} summary={q} />
+            <AssignmentCard key={q.question} summary={q} start={q.question === 3} />
           ))}
         </div>
       </section>
 
-      <YourClass />
-
-      <section className="home-section" aria-labelledby="steps">
-        <div className="section-head">
-          <p className="eyebrow">The review</p>
-          <h2 id="steps">Three steps per assignment</h2>
-        </div>
-        <ol className="steps">
-          {STEPS.map((step, i) => (
-            <li key={step.title} className="card">
-              <span className="step-number">{i + 1}</span>
-              <h3>{step.title}</h3>
-              <p className="small muted">{step.text}</p>
-            </li>
-          ))}
+      <section className="home-section" aria-labelledby="flow-title">
+        <h2 id="flow-title">Who does what</h2>
+        <ol className="roles">
+          <li>
+            <span className="role-who">The model</span>
+            proposes test inputs, and drafts a likely cause and feedback for each large group.
+          </li>
+          <li>
+            <span className="role-who">The sandbox</span>
+            runs every input on the reference and on every submission. Only tests the reference
+            passes, and that split groups apart, are kept.
+          </li>
+          <li>
+            <span className="role-who">You</span>
+            read the verified behaviour and the code, edit the feedback, and approve what goes out.
+          </li>
         </ol>
+        <p>
+          <Link to="/about">How it works, and where it falls short</Link>
+        </p>
       </section>
     </div>
   );
 }
 
 // Question 3 of the demo class as the engine split it: 58 submissions fail the
-// four course tests identically, and remove_extras([0]) tells them apart.
+// four course tests identically, and remove_extras([0]) tells them apart. The
+// 48 that raise TypeError are the assignment's first mistake.
 const SPLIT = [
-  { size: 48, behavior: "E:TypeError", wrong: true },
-  { size: 6, behavior: "V:None", wrong: true },
-  { size: 2, behavior: "V:[0]", wrong: false },
-  { size: 1, behavior: "E:ValueError", wrong: true },
-  { size: 1, behavior: "TIMEOUT", wrong: true },
+  { size: 48, behavior: "E:TypeError" },
+  { size: 6, behavior: "V:None" },
+  { size: 2, behavior: "V:[0]" },
+  { size: 1, behavior: "E:ValueError" },
+  { size: 1, behavior: "TIMEOUT" },
 ];
 
-function HeroFigure() {
+const SAMPLE = `def remove_extras(lst):
+    new_lst = []
+    for i in range(len(lst)):
+        if lst[i] != new_lst:
+            new_lst += lst[i]
+    return new_lst`;
+
+function SplitDemo() {
+  const [ran, setRan] = useState(false);
+  const [picked, setPicked] = useState(0);
+  const group = SPLIT[picked];
+
   return (
-    <figure className="hero-figure">
-      <div className="figure-card">
-        <div className="figure-row">
-          <p className="figure-label">The course's 4 tests</p>
-          <div className="figure-bar">
-            <span className="figure-seg neutral" style={{ flexGrow: 58 }}>
-              58
-            </span>
-          </div>
-          <p className="small muted">58 submissions fail them in exactly the same way.</p>
-        </div>
-        <div className="figure-added">
-          <span className="figure-plus">+</span>
-          <span className="call">remove_extras([0])</span>
-          <span className="small muted">added by Diagnoscope</span>
-        </div>
-        <div className="figure-row">
-          <p className="figure-label">With the added test</p>
-          <div className="figure-bar">
-            {SPLIT.map((s, i) => (
-              <span
-                key={s.behavior}
-                className={`figure-seg ${i === 0 ? "lead" : s.wrong ? "split" : "neutral"}`}
-                style={{ flexGrow: s.size }}
-              >
-                {s.size > 3 ? s.size : ""}
-              </span>
-            ))}
-          </div>
-          <ul className="figure-legend">
-            {SPLIT.map((s) => (
-              <li key={s.behavior}>
-                <strong>{s.size}</strong> <Behavior value={s.behavior} />
+    <figure className="demo" aria-labelledby="demo-caption">
+      <div className="demo-top">
+        <span className="eyebrow">
+          Question 3 · <span className="mono">remove_extras()</span>
+        </span>
+        {ran && (
+          <button className="link-button" onClick={() => setRan(false)}>
+            Replay
+          </button>
+        )}
+      </div>
+      <p id="demo-caption" className="demo-caption">
+        {ran ? (
+          <>
+            One test Diagnoscope added, <span className="call">remove_extras([0])</span>, splits
+            them five ways.
+          </>
+        ) : (
+          "58 submissions fail the course's 4 tests in exactly the same way, so an autograder gives them all the same feedback."
+        )}
+      </p>
+      <div className={`demo-bar ${ran ? "ran" : ""}`}>
+        {SPLIT.map((g, i) => (
+          <button
+            key={g.behavior}
+            className={`demo-seg ${ran && i === picked ? "picked" : ""}`}
+            style={{ flexGrow: ran ? g.size : i === 0 ? 58 : 0 }}
+            disabled={!ran}
+            tabIndex={ran ? 0 : -1}
+            aria-pressed={ran ? i === picked : undefined}
+            aria-label={ran ? `${g.size} ${verb(g.behavior, g.size)}` : "58 submissions"}
+            onClick={() => setPicked(i)}
+          >
+            {ran ? (g.size > 3 ? g.size : "") : i === 0 ? "58" : ""}
+          </button>
+        ))}
+      </div>
+
+      {ran ? (
+        <>
+          <ul className="demo-legend">
+            {SPLIT.map((g, i) => (
+              <li key={g.behavior}>
+                <button aria-pressed={i === picked} onClick={() => setPicked(i)}>
+                  <strong>{g.size}</strong> <Behavior value={g.behavior} />
+                </button>
               </li>
             ))}
           </ul>
+          <div className="demo-detail" aria-live="polite">
+            {picked === 0 ? (
+              <>
+                <p className="demo-title">
+                  <code>+=</code> operator with integer
+                </p>
+                <p className="small muted">
+                  48 submissions add an item to their list with <code>+=</code>, and Python can't
+                  add an integer to a list. One of them:
+                </p>
+                <pre className="code">{SAMPLE}</pre>
+                <Link to={paths.mistake(3, 0)}>Open this mistake and its feedback</Link>
+              </>
+            ) : (
+              <>
+                <p className="demo-title">
+                  {group.size} {group.size === 1 ? "submission" : "submissions"}{" "}
+                  {verb(group.behavior, group.size)}
+                </p>
+                <p className="small muted">
+                  {group.behavior === "V:[0]"
+                    ? "Right for this input, yet they fail the course's tests in the same way as the other 56: a mistake of their own."
+                    : "A different mistake from the 48 that raise TypeError, although the course's tests couldn't tell them apart."}
+                </p>
+                <Link to={paths.evidence(3)}>See every split in question 3</Link>
+              </>
+            )}
+          </div>
+        </>
+      ) : (
+        <div className="demo-run">
+          <button className="button primary" onClick={() => setRan(true)}>
+            Run <span className="mono">remove_extras([0])</span>
+          </button>
+          <span className="small muted">a test Diagnoscope added</span>
         </div>
-      </div>
-      <div className="figure-mistake" aria-hidden="true">
-        <p className="figure-label">Mistake 1 · 48 submissions</p>
-        <p className="figure-cause">
-          Attempts to add an integer element directly to a list using the plus-equals operator,
-          which causes a TypeError.
-        </p>
-        <div className="figure-actions">
-          <span className="button primary small-button">Approve message</span>
-          <span className="small muted">Proof: remove_extras([1, 1, 1, 2, 3])</span>
-        </div>
-      </div>
-      <figcaption className="visually-hidden">
-        In question 3 of the demo class, 58 submissions fail the course's four tests the same way.
-        One test Diagnoscope added, remove_extras([0]), splits them: 48 raise TypeError, 6 return
-        None, 2 return [0], one raises ValueError and one runs past the time limit.
-      </figcaption>
+      )}
     </figure>
   );
 }
-
-function AssignmentCard({ summary: q, id }: { summary: QuestionSummary; id?: string }) {
-  const [drafts] = useDrafts(reviewKey({ question: q.question, id }));
-  const approved = approvedCount(drafts);
-  return (
-    <Link to={paths.mistakes(q.question)} className="card assignment">
-      <div className="assignment-top">
-        <span className="eyebrow">{assignmentLabel(q.question)}</span>
-        <span className={`state ${approved ? "started" : ""}`}>
-          {approved ? `${plural(approved, "message")} approved` : "Not started"}
-        </span>
-      </div>
-      <div>
-        <h3>{q.title}</h3>
-        <p className="mono small muted">{q.function}()</p>
-      </div>
-      <dl className="assignment-stats">
-        <div>
-          <dt>Failing</dt>
-          <dd>{q.grouped.toLocaleString()}</dd>
-        </div>
-        <div>
-          <dt>Mistakes</dt>
-          <dd>{q.mistakes}</dd>
-        </div>
-        <div>
-          <dt>Look wrong</dt>
-          <dd>{q.flagged}</dd>
-        </div>
-      </dl>
-      <div className="assignment-foot">
-        <div className="meter" aria-hidden="true">
-          <span style={{ width: `${q.mistakes ? (100 * approved) / q.mistakes : 0}%` }} />
-        </div>
-        <span className="assignment-action">{approved ? "Continue review" : "Start review"}</span>
-      </div>
-    </Link>
-  );
-}
-
-const FOLDER = `my-class/
-  task.md        the task, title first
-  reference.py   a working solution
-  tests.txt      one call per line
-  submissions/   one .py per student
-  rules.py       optional input rules`;
-
-function YourClass() {
-  const local = useLocalClass();
-  const [error, setError] = useState<string>();
-  const [dragging, setDragging] = useState(false);
-  const input = useRef<HTMLInputElement>(null);
-
-  const open = async (file: File | undefined) => {
-    if (!file) return;
-    setError(undefined);
-    try {
-      await openResults(file);
-    } catch (err) {
-      setError(err instanceof ResultsError ? err.message : `The file couldn't be saved: ${err}`);
-    }
-    if (input.current) input.current.value = "";
-  };
-
-  const drop = {
-    onDragOver: (e: DragEvent) => {
-      e.preventDefault();
-      setDragging(true);
-    },
-    onDragLeave: () => setDragging(false),
-    onDrop: (e: DragEvent) => {
-      e.preventDefault();
-      setDragging(false);
-      open(e.dataTransfer.files[0]);
-    },
-  };
-
-  const picker = (
-    <label className={local ? "button" : "button primary"}>
-      {local ? "Open another file" : "Open results"}
-      <input
-        ref={input}
-        type="file"
-        accept=".json,application/json"
-        className="visually-hidden"
-        onChange={(e) => open(e.target.files?.[0])}
-      />
-    </label>
-  );
-
-  return (
-    <section className="home-section" id="your-class" aria-labelledby="your-class-title">
-      <div className="section-head">
-        <p className="eyebrow">Your class</p>
-        <h2 id="your-class-title">Run it on your own assignment</h2>
-        <p className="muted">
-          Diagnoscope runs on your machine and writes one results file. Open it here to review; it
-          stays in this browser and nothing is uploaded.
-        </p>
-      </div>
-      {local === undefined ? null : local ? (
-        <div className="assignments">
-          <AssignmentCard summary={summarize(local)} id={local.id} />
-          <div className={`card dropzone ${dragging ? "dragging" : ""}`} {...drop}>
-            <p className="small muted">
-              Opened from a results file. Approved messages are kept with it until you remove it.
-              Drop a newer file here to replace it.
-            </p>
-            <div className="toolbar">
-              {picker}
-              <RemoveButton data={local} />
-            </div>
-          </div>
-        </div>
-      ) : (
-        <ol className="card class-steps">
-          <li>
-            <span className="step-number">1</span>
-            <h3>Put the assignment in a folder</h3>
-            <pre className="code folder">{FOLDER}</pre>
-          </li>
-          <li>
-            <span className="step-number">2</span>
-            <h3>Run Diagnoscope on it</h3>
-            <pre className="code folder">python scripts/run_class.py my-class</pre>
-            <p className="small muted">
-              From a copy of the Diagnoscope repository, with Docker running and a Gemini key in{" "}
-              <span className="mono">GEMINI_API_KEY</span>. Add{" "}
-              <span className="mono option">--no-llm</span> to group the submissions without
-              drafting messages.
-            </p>
-          </li>
-          <li>
-            <span className="step-number">3</span>
-            <h3>Open the results</h3>
-            <div className={`dropzone ${dragging ? "dragging" : ""}`} {...drop}>
-              <UploadIcon />
-              <p className="small muted">
-                Drop <span className="mono">my-class/diagnoscope.json</span> here, or
-              </p>
-              {picker}
-            </div>
-          </li>
-        </ol>
-      )}
-      {error && (
-        <p className="notice critical" role="alert">
-          {error}
-        </p>
-      )}
-    </section>
-  );
-}
-
-function RemoveButton({ data }: { data: QuestionData }) {
-  const [asking, setAsking] = useState(false);
-  if (!asking) {
-    return (
-      <button className="button" onClick={() => setAsking(true)}>
-        Remove
-      </button>
-    );
-  }
-  return (
-    <>
-      <span className="small">Remove the class and its approved messages from this browser?</span>
-      <button className="button danger" onClick={() => removeClass(data)}>
-        Remove
-      </button>
-      <button className="button" onClick={() => setAsking(false)}>
-        Keep
-      </button>
-    </>
-  );
-}
-
-const UploadIcon = () => (
-  <svg
-    width="22"
-    height="22"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.6"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15" />
-  </svg>
-);
