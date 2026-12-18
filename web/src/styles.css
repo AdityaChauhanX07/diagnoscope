@@ -1254,6 +1254,7 @@ main {
   color: var(--critical-ink);
   background: var(--critical-wash);
   border-color: color-mix(in srgb, var(--critical) 22%, transparent);
+  white-space: nowrap;
 }
 
 .call {
@@ -2509,35 +2510,110 @@ mark.diff-key {
 
 /* About */
 
-.flow {
+.toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  padding-top: 4px;
+}
+
+.toc a {
+  color: var(--ink-2);
+}
+
+.about .prose {
+  scroll-margin-top: 80px;
+}
+
+.walk {
+  list-style: none;
+  counter-reset: walk;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 26px;
+}
+
+.walk > li {
+  counter-increment: walk;
+  position: relative;
+  display: grid;
+  gap: 10px;
+  padding-left: 44px;
+}
+
+.walk > li::before {
+  content: counter(walk);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  font: 600 13px var(--font-sans);
+  color: var(--ink-2);
+}
+
+.walk > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 34px;
+  bottom: -20px;
+  border-left: 1px solid var(--line);
+}
+
+.walk h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 2px 0 0;
+  font-size: 17px;
+}
+
+.walk p {
+  margin: 0;
+}
+
+.walk .who {
+  font: 600 11px var(--font-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 2px 6px;
+}
+
+.walk .who.ai {
+  color: var(--accent-strong);
+  border-color: var(--accent-wash);
+  background: var(--accent-wash);
+}
+
+.prose .walk-split {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.flow-step {
-  border: 1px solid var(--ring);
-  background: var(--surface);
-  border-radius: var(--radius);
-  padding: 14px;
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-.flow-step .who {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-
-.flow-step .who.ai {
-  color: var(--accent-strong);
+.prose .walk-split li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
 }
 
 .prose {
@@ -2571,6 +2647,12 @@ mark.diff-key {
   }
 }
 
+@media (max-width: 640px) {
+  .walk > li {
+    padding-left: 38px;
+  }
+}
+
 @media (max-width: 960px) {
   .compare-pickers .swap {
     margin: 0;
@@ -2586,9 +2668,6 @@ mark.diff-key {
   }
   .panel {
     position: static;
-  }
-  .flow {
-    grid-template-columns: 1fr 1fr;
   }
   .roles {
     grid-template-columns: 1fr;
@@ -2692,9 +2771,6 @@ mark.diff-key {
   .action-bar {
     margin: 0 -16px -64px;
     padding: 12px 16px;
-  }
-  .flow {
-    grid-template-columns: 1fr;
   }
   .mistake-row {
     grid-template-columns: minmax(0, 1fr) auto;
