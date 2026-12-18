@@ -913,6 +913,59 @@ details.disclosure > summary::-webkit-details-marker {
   font-size: 13px;
 }
 
+.checks {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.checks li {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 10px;
+}
+
+.checks li svg {
+  flex: none;
+  color: var(--good-ink);
+  transform: translateY(1px);
+}
+
+.checks li.warn svg {
+  color: var(--warning-ink);
+}
+
+.fate-notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 4px 20px;
+  margin: 12px 0;
+}
+
+.fate-notes div {
+  display: flex;
+  gap: 6px;
+}
+
+.fate-notes dt {
+  color: var(--ink);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.fate-notes dt::after {
+  content: ":";
+}
+
+.fate-notes dd {
+  margin: 0;
+}
+
 /* Compare */
 
 .compare-pickers {

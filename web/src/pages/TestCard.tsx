@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router";
 import { nodeMembers } from "../attempts";
-import { Behavior, TestStatus, Verdict } from "../components/Behavior";
+import { Behavior, Check, Verdict, Warn } from "../components/Behavior";
 import { plural, SOURCE_NAMES } from "../format";
 import { useData } from "./QuestionLayout";
 
@@ -47,9 +47,9 @@ export function TestCard() {
         </p>
         <h1 className="mono test-title">{test.call}</h1>
         <p className="lede">
-          The reference returns <Behavior value={expected} />. Of the inputs that survived
-          validation in round {round}, this one separated the most pairs of attempts that still
-          shared a group.
+          The reference returns <Behavior value={expected} />. Of the inputs that passed validation
+          in round {round}, this one scored highest: it separates the most pairs of attempts that
+          still shared a group, less a penalty for leaving groups of one or two.
         </p>
       </header>
 
@@ -73,15 +73,53 @@ export function TestCard() {
         </div>
       </div>
 
-      <div className="toolbar">
-        <TestStatus test={test} />
-        {test.status === "flagged" && (
-          <span className="small muted">
-            The reference and most correct attempts agree, so the test is kept.{" "}
-            <Link to={`/q/${data.question}/flags`}>See the attempts that don't.</Link>
-          </span>
-        )}
-      </div>
+      <section className="card" aria-labelledby="checks">
+        <h2 id="checks">Validation</h2>
+        <ul className="checks">
+          <li>
+            <Check />
+            <span>
+              Parses as one call to {data.function}() with literal arguments, so it can't run
+              anything else.
+            </span>
+          </li>
+          <li>
+            <Check />
+            <span>Within the task's input rules, which are written by hand, not by the model.</span>
+          </li>
+          <li>
+            <Check />
+            <span>
+              The reference solution returns <Behavior value={expected} />. Expected outputs only
+              ever come from the reference.
+            </span>
+          </li>
+          {test.status === "ok" ? (
+            <li>
+              <Check />
+              <span>
+                All {data.counts.correct.toLocaleString()} attempts marked correct agree with the
+                reference.
+              </span>
+            </li>
+          ) : (
+            <li className="warn">
+              <Warn />
+              <span>
+                {test.disagree} of {data.counts.correct.toLocaleString()} attempts marked correct
+                disagree with the reference. The test is kept, and those attempts are{" "}
+                <Link to={`/q/${data.question}/flags`}>flagged for review</Link>.
+              </span>
+            </li>
+          )}
+          <li>
+            <Check />
+            <span>
+              Splits {plural(splits.length, "group")} and scored highest of the round's candidates.
+            </span>
+          </li>
+        </ul>
+      </section>
 
       <section className="grid" aria-labelledby="split-groups">
         <h2 id="split-groups">Groups this test split</h2>
