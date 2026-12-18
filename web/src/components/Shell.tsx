@@ -1,9 +1,6 @@
 import { Suspense, useEffect, useState } from "react";
-import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router";
-import { useIndex } from "../data";
-import { summarize, useLocalClass } from "../local";
+import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { YOUR_CLASS } from "../paths";
-import type { QuestionSummary } from "../types";
 
 type Theme = "light" | "dark";
 
@@ -25,30 +22,10 @@ function useTheme(): [Theme, () => void] {
   return [theme, toggle];
 }
 
-const SECTIONS: { path: string; label: string; count?: (q: QuestionSummary) => number }[] = [
-  { path: "", label: "Mistakes", count: (q) => q.mistakes },
-  { path: "/check", label: "Needs a look", count: (q) => q.flagged },
-  { path: "/evidence", label: "How we know" },
-];
-
-const inSection = (rest: string, path: string) =>
-  path ? rest.startsWith(path) : rest === "" || rest.startsWith("/mistakes");
-
 export function Shell() {
   const { pathname, hash } = useLocation();
-  const navigate = useNavigate();
-  const { data: saved } = useIndex();
-  const local = useLocalClass();
+  const inClass = pathname.startsWith(`/q/${YOUR_CLASS}`);
   const [theme, toggleTheme] = useTheme();
-  const index = saved && (local ? [...saved, summarize(local)] : saved);
-  const current = pathname.match(/^\/q\/(\d+)/)?.[1];
-  const summary = index?.find((q) => String(q.question) === current);
-  const rest = current ? pathname.replace(/^\/q\/\d+/, "") : "";
-  // Switching assignments keeps the section, not the mistake or test, which
-  // the other assignment doesn't have.
-  const sameSection = rest
-    .replace(/^\/mistakes\/.*/, "")
-    .replace(/^\/evidence\/tests\/.*/, "/evidence");
 
   useEffect(() => {
     // A link to an anchor scrolls itself.
@@ -63,51 +40,19 @@ export function Shell() {
             <img src="/favicon.svg" alt="" />
             <span>Diagnoscope</span>
           </Link>
-          {current && (
-            <nav className="tabs" aria-label="Sections">
-              {SECTIONS.map((section) => {
-                const active = inSection(rest, section.path);
-                const count = summary && section.count?.(summary);
-                return (
-                  <Link
-                    key={section.path}
-                    to={`/q/${current}${section.path}`}
-                    className={active ? "active" : ""}
-                    aria-current={active ? "page" : undefined}
-                  >
-                    {section.label}
-                    {count ? <span className="tab-count">{count}</span> : null}
-                  </Link>
-                );
-              })}
-            </nav>
-          )}
-          <div className="topbar-end">
-            {current && index && index.length > 1 && (
-              <select
-                className="select"
-                aria-label="Assignment"
-                value={current}
-                onChange={(e) => navigate(`/q/${e.target.value}${sameSection}`)}
-              >
-                {index.map((q) => (
-                  <option key={q.question} value={q.question}>
-                    {q.question === YOUR_CLASS ? `Your class: ${q.title}` : q.title}
-                  </option>
-                ))}
-              </select>
-            )}
-            <NavLink to="/about" className="button">
-              About
+          <nav className="topnav" aria-label="Site">
+            <NavLink to="/" end>
+              Assignments
             </NavLink>
-            <button
-              className="icon-button"
-              onClick={toggleTheme}
-              aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-            >
-              {theme === "dark" ? <Sun /> : <Moon />}
-            </button>
-          </div>
+            <NavLink to="/about">How it works</NavLink>
+          </nav>
+          <button
+            className="icon-button"
+            onClick={toggleTheme}
+            aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+          >
+            {theme === "dark" ? <Sun /> : <Moon />}
+          </button>
         </div>
       </header>
       <main>
@@ -117,13 +62,13 @@ export function Shell() {
       </main>
       <footer className="footer">
         <div className="footer-inner">
-          Diagnoscope. AI proposes, code execution verifies, teachers decide.
-          {current !== String(YOUR_CLASS) && (
-            <>
-              {" "}
-              Student programs are from the{" "}
+          <span className="footer-brand">Diagnoscope</span>
+          <span>AI proposes, code execution verifies, teachers decide.</span>
+          {!inClass && (
+            <span>
+              Student programs from the{" "}
               <a href="https://github.com/githubhuyang/refactory">Refactory dataset</a> (LGPL-3.0).
-            </>
+            </span>
           )}
         </div>
       </footer>

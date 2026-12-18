@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { Link, Outlet, useOutletContext, useParams } from "react-router";
+import { Link, useOutletContext, useParams } from "react-router";
+import { Workspace } from "../components/Workspace";
 import { useQuestion } from "../data";
 import { useLocalClass } from "../local";
 import { YOUR_CLASS } from "../paths";
@@ -20,7 +21,7 @@ function SavedResults({ n }: { n: string }) {
     );
   }
   // Keyed so that per-assignment state (selection, drafts) starts fresh.
-  return data ? <Outlet key={n} context={data} /> : <Loading />;
+  return data ? <Workspace key={n} data={data} /> : <Loading />;
 }
 
 function LocalResults() {
@@ -33,7 +34,7 @@ function LocalResults() {
       </Missing>
     );
   }
-  return data ? <Outlet key={data.id} context={data} /> : <Loading />;
+  return data ? <Workspace key={data.id} data={data} /> : <Loading />;
 }
 
 const Loading = () => (
