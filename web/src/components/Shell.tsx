@@ -1,6 +1,8 @@
 import { Suspense, useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router";
 import { useIndex } from "../data";
+import { summarize, useLocalClass } from "../local";
+import { YOUR_CLASS } from "../paths";
 import type { QuestionSummary } from "../types";
 
 type Theme = "light" | "dark";
@@ -35,8 +37,10 @@ const inSection = (rest: string, path: string) =>
 export function Shell() {
   const { pathname, hash } = useLocation();
   const navigate = useNavigate();
-  const { data: index } = useIndex();
+  const { data: saved } = useIndex();
+  const local = useLocalClass();
   const [theme, toggleTheme] = useTheme();
+  const index = saved && (local ? [...saved, summarize(local)] : saved);
   const current = pathname.match(/^\/q\/(\d+)/)?.[1];
   const summary = index?.find((q) => String(q.question) === current);
   const rest = current ? pathname.replace(/^\/q\/\d+/, "") : "";
@@ -88,7 +92,7 @@ export function Shell() {
               >
                 {index.map((q) => (
                   <option key={q.question} value={q.question}>
-                    {q.title}
+                    {q.question === YOUR_CLASS ? `Your class: ${q.title}` : q.title}
                   </option>
                 ))}
               </select>
@@ -113,9 +117,14 @@ export function Shell() {
       </main>
       <footer className="footer">
         <div className="footer-inner">
-          Diagnoscope. AI proposes, code execution verifies, teachers decide. Student programs are
-          from the <a href="https://github.com/githubhuyang/refactory">Refactory dataset</a>{" "}
-          (LGPL-3.0).
+          Diagnoscope. AI proposes, code execution verifies, teachers decide.
+          {current !== String(YOUR_CLASS) && (
+            <>
+              {" "}
+              Student programs are from the{" "}
+              <a href="https://github.com/githubhuyang/refactory">Refactory dataset</a> (LGPL-3.0).
+            </>
+          )}
         </div>
       </footer>
     </>

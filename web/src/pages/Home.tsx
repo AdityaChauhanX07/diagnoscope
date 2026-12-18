@@ -1,9 +1,11 @@
-import { Link } from "react-router";
+import { useEffect, useRef, useState } from "react";
+import { Link, useLocation } from "react-router";
 import { useIndex } from "../data";
 import { plural } from "../format";
-import { paths } from "../paths";
-import { approvedCount, useDrafts } from "../review";
-import type { QuestionSummary } from "../types";
+import { openResults, removeClass, ResultsError, summarize, useLocalClass } from "../local";
+import { assignmentLabel, paths } from "../paths";
+import { approvedCount, reviewKey, useDrafts } from "../review";
+import type { QuestionData, QuestionSummary } from "../types";
 
 const STEPS = [
   {
@@ -23,6 +25,11 @@ const STEPS = [
 export function Home() {
   const { data: index, error } = useIndex();
   const first = index?.[0];
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ block: "start" });
+  }, [hash]);
 
   return (
     <div className="page">
@@ -63,6 +70,8 @@ export function Home() {
         </div>
       </section>
 
+      <YourClass />
+
       <section className="grid" aria-labelledby="steps">
         <h2 id="steps">A review, step by step</h2>
         <ol className="steps">
@@ -95,13 +104,13 @@ export function Home() {
   );
 }
 
-function AssignmentCard({ summary: q }: { summary: QuestionSummary }) {
-  const [drafts] = useDrafts(q.question);
+function AssignmentCard({ summary: q, id }: { summary: QuestionSummary; id?: string }) {
+  const [drafts] = useDrafts(reviewKey({ question: q.question, id }));
   const approved = approvedCount(drafts);
   return (
     <Link to={paths.mistakes(q.question)} className="card assignment">
       <div>
-        <p className="eyebrow">Question {q.question}</p>
+        <p className="eyebrow">{assignmentLabel(q.question)}</p>
         <h3>{q.title}</h3>
         <p className="mono muted">{q.function}()</p>
       </div>
@@ -126,5 +135,119 @@ function AssignmentCard({ summary: q }: { summary: QuestionSummary }) {
         <span className="assignment-action">{approved ? "Continue review" : "Start review"}</span>
       </div>
     </Link>
+  );
+}
+
+const FOLDER = `my-class/
+  task.md        the task, title first
+  reference.py   a working solution
+  tests.txt      one call per line
+  submissions/   one .py per student
+  rules.py       optional input rules`;
+
+function YourClass() {
+  const local = useLocalClass();
+  const [error, setError] = useState<string>();
+  const input = useRef<HTMLInputElement>(null);
+
+  const open = async (file: File | undefined) => {
+    if (!file) return;
+    setError(undefined);
+    try {
+      await openResults(file);
+    } catch (err) {
+      setError(err instanceof ResultsError ? err.message : `The file couldn't be saved: ${err}`);
+    }
+    if (input.current) input.current.value = "";
+  };
+
+  const picker = (
+    <label className={local ? "button" : "button primary"}>
+      {local ? "Open another file" : "Open results"}
+      <input
+        ref={input}
+        type="file"
+        accept=".json,application/json"
+        className="visually-hidden"
+        onChange={(e) => open(e.target.files?.[0])}
+      />
+    </label>
+  );
+
+  return (
+    <section className="grid" id="your-class" aria-labelledby="your-class-title">
+      <div className="section-head">
+        <h2 id="your-class-title">Your class</h2>
+        <p className="muted small">
+          Run Diagnoscope on your own assignment, then review it here. The results file stays in
+          this browser; nothing is uploaded.
+        </p>
+      </div>
+      {local === undefined ? null : local ? (
+        <div className="assignments">
+          <AssignmentCard summary={summarize(local)} id={local.id} />
+          <div className="class-actions">
+            <p className="small muted">
+              Opened from a results file. Approved messages are kept with it until you remove it.
+            </p>
+            <div className="toolbar">
+              {picker}
+              <RemoveButton data={local} />
+            </div>
+          </div>
+        </div>
+      ) : (
+        <ol className="card class-steps">
+          <li>
+            <h3>Put the assignment in a folder</h3>
+            <pre className="code folder">{FOLDER}</pre>
+          </li>
+          <li>
+            <h3>Run Diagnoscope on it</h3>
+            <p className="small muted">
+              From a copy of the Diagnoscope repository, with Docker running and a Gemini key in{" "}
+              <span className="mono">GEMINI_API_KEY</span>. Add{" "}
+              <span className="mono option">--no-llm</span> to group the submissions without
+              drafting messages.
+            </p>
+            <pre className="code folder">python scripts/run_class.py my-class</pre>
+          </li>
+          <li>
+            <h3>Open the results</h3>
+            <p className="small muted">
+              The run writes <span className="mono">my-class/diagnoscope.json</span>.
+            </p>
+            <div className="toolbar">{picker}</div>
+          </li>
+        </ol>
+      )}
+      {error && (
+        <p className="notice" role="alert">
+          {error}
+        </p>
+      )}
+    </section>
+  );
+}
+
+function RemoveButton({ data }: { data: QuestionData }) {
+  const [asking, setAsking] = useState(false);
+  if (!asking) {
+    return (
+      <button className="button" onClick={() => setAsking(true)}>
+        Remove
+      </button>
+    );
+  }
+  return (
+    <>
+      <span className="small">Remove the class and its approved messages from this browser?</span>
+      <button className="button danger" onClick={() => removeClass(data)}>
+        Remove
+      </button>
+      <button className="button" onClick={() => setAsking(false)}>
+        Keep
+      </button>
+    </>
   );
 }

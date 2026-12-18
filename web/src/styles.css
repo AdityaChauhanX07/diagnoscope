@@ -521,6 +521,72 @@ main {
   content: " →";
 }
 
+.class-steps {
+  list-style: none;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  counter-reset: step;
+}
+
+.class-steps li {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  min-width: 0;
+  counter-increment: step;
+}
+
+.class-steps h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.class-steps h3::before {
+  content: counter(step) ". ";
+  color: var(--accent-strong);
+}
+
+.class-steps p {
+  margin: 0;
+}
+
+.option {
+  white-space: nowrap;
+}
+
+.code.folder {
+  padding: 10px 14px;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.class-actions {
+  display: grid;
+  gap: 12px;
+  align-content: center;
+}
+
+.button.danger {
+  color: var(--critical-ink);
+  border-color: var(--critical);
+}
+
+.button:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .table-scroll {
   overflow-x: auto;
 }
@@ -1526,7 +1592,8 @@ details.disclosure > summary::-webkit-details-marker {
     grid-template-columns: 1fr 1fr;
   }
   .principle,
-  .steps {
+  .steps,
+  .class-steps {
     grid-template-columns: 1fr;
   }
 }

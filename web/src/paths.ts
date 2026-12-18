@@ -7,3 +7,9 @@ export const paths = {
   compare: (q: number) => `/q/${q}/evidence/compare`,
   accuracy: (q: number) => `/q/${q}/evidence/accuracy`,
 };
+
+// The class a teacher opens from their own results file takes the number no
+// dataset assignment uses.
+export const YOUR_CLASS = 0;
+
+export const assignmentLabel = (q: number) => (q === YOUR_CLASS ? "Your class" : `Question ${q}`);

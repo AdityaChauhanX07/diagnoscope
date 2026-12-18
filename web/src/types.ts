@@ -151,6 +151,8 @@ export type Evaluation = { question: number; labeled: Record<string, number> } &
 
 export interface QuestionData {
   question: number;
+  // Set on results from run_class.py, which change with the class they came from.
+  id?: string;
   title: string;
   description: string;
   function: string;

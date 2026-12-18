@@ -8,7 +8,12 @@ export type Drafts = Record<number, Draft>;
 
 const NO_DRAFTS: Drafts = {};
 
-export const useDrafts = (question: number) => useStored(`drafts:q${question}`, NO_DRAFTS);
+// A class opened from a results file has drafts of its own, so opening
+// another class starts a fresh review.
+export const reviewKey = (data: { question: number; id?: string }) =>
+  data.id ?? `q${data.question}`;
+
+export const useDrafts = (key: string) => useStored(`drafts:${key}`, NO_DRAFTS);
 
 export const approvedCount = (drafts: Drafts) =>
   Object.values(drafts).filter((d) => d.approved && d.into === undefined).length;
@@ -38,7 +43,7 @@ function download(name: string, text: string) {
 /** The review of one assignment: which groups need a message, and what the
  * teacher has done with them so far. */
 export function useReview(data: QuestionData) {
-  const [drafts, setDrafts] = useDrafts(data.question);
+  const [drafts, setDrafts] = useDrafts(reviewKey(data));
   const into = (p: Pattern) => drafts[p.group]?.into;
   const mistakes = data.patterns.filter((p) => !p.rare && p.likely_cause && into(p) === undefined);
   const approved = mistakes.filter((p) => drafts[p.group]?.approved);
@@ -66,7 +71,10 @@ export function useReview(data: QuestionData) {
         for (const id of q.members) lines.push([id, p.group, message(p)].map(csvField).join(","));
       }
     }
-    download(`q${data.question}-messages.csv`, lines.join("\n") + "\n");
+    download(
+      `${data.id ? data.function : `q${data.question}`}-messages.csv`,
+      lines.join("\n") + "\n",
+    );
   };
 
   return {
