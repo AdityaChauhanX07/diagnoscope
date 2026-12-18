@@ -46,16 +46,22 @@ def _post(messages, schema: type[BaseModel], model: str) -> str:
             "json_schema": {"name": schema.__name__, "schema": schema.model_json_schema()},
         },
     }
+    resp = None
     for attempt in range(6):
-        resp = httpx.post(
-            f"{BASE_URL}/chat/completions",
-            json=body,
-            headers={"Authorization": f"Bearer {key}"},
-            timeout=300,
-        )
-        if resp.status_code not in RETRY_STATUS:
+        try:
+            resp = httpx.post(
+                f"{BASE_URL}/chat/completions",
+                json=body,
+                headers={"Authorization": f"Bearer {key}"},
+                timeout=300,
+            )
+        except httpx.TransportError:
+            resp = None
+        if resp is not None and resp.status_code not in RETRY_STATUS:
             break
         time.sleep(min(90, 10 * 2**attempt))
+    if resp is None:
+        raise LLMError(f"{model} could not be reached")
     if resp.status_code != 200:
         raise LLMError(f"{model} returned {resp.status_code}: {resp.text[:300]}")
     return resp.json()["choices"][0]["message"]["content"]
