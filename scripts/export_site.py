@@ -12,10 +12,12 @@ student code only through the runner's cache, inside the sandbox unless
 import argparse
 import json
 import os
+import re
 from pathlib import Path
 
 import pandas as pd
 
+from diagnoscope.banned import BANNED, banned_lines
 from diagnoscope.dataset import load_programs, load_question, load_repairs
 from diagnoscope.patterns import repair_lines
 from diagnoscope.runner import run_program, run_question
@@ -116,6 +118,29 @@ def flags_for(question, cands, correct):
     ]
 
 
+def banned_for(question, programs):
+    """Attempts that reach a forbidden built-in, and how many more only mention
+    its name (their own variable, or a comment), which a text search would flag."""
+    names = BANNED.get(question)
+    if not names:
+        return None
+    word = re.compile(rf"\b({'|'.join(names)})\b")
+    attempts, lookalikes = [], 0
+    for row in programs[programs.kind != "reference"].itertuples():
+        if lines := banned_lines(row.source, names):
+            attempts.append(
+                {
+                    "id": row.program_id,
+                    "correct": row.kind == "correct",
+                    "lines": lines,
+                    "source": row.source,
+                }
+            )
+        elif word.search(row.source):
+            lookalikes += 1
+    return {"names": list(names), "attempts": attempts, "lookalikes": lookalikes}
+
+
 exported = []
 for number in args.questions:
     folder = RESULTS / f"q{number}" / args.run
@@ -189,6 +214,7 @@ for number in args.questions:
             folder, buggy.set_index("program_id").source, load_repairs(number)
         ),
         "flags": flags_for(question, cands, correct),
+        "banned": banned_for(number, programs),
         "sources": dict(zip(buggy.program_id, buggy.source, strict=True)),
         "evaluation": json.loads(eval_path.read_text()) if eval_path.exists() else None,
     }
