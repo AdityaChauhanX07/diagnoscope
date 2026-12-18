@@ -12,6 +12,7 @@ import { Shell } from "./components/Shell";
 import { About } from "./pages/About";
 import { Home } from "./pages/Home";
 import { NotFound } from "./pages/NotFound";
+import { Patterns } from "./pages/Patterns";
 import { QuestionLayout } from "./pages/QuestionLayout";
 import { SplitView } from "./pages/SplitView";
 import { TestCard } from "./pages/TestCard";
@@ -25,6 +26,7 @@ createRoot(document.getElementById("root")!).render(
           <Route path="q/:n" element={<QuestionLayout />}>
             <Route index element={<SplitView />} />
             <Route path="tests/:round" element={<TestCard />} />
+            <Route path="patterns" element={<Patterns />} />
           </Route>
           <Route path="about" element={<About />} />
           <Route path="*" element={<NotFound />} />
