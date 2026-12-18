@@ -2,7 +2,7 @@ import ast
 
 from conftest import needs_data
 
-from diagnoscope.dataset import load_programs, load_question
+from diagnoscope.dataset import Question, load_programs
 from diagnoscope.hypotheses import build_prompt, strip_comments
 
 
@@ -26,11 +26,16 @@ def test_stripping_never_changes_the_program():
         assert ast.dump(ast.parse(strip_comments(src))) == before
 
 
-@needs_data
 def test_prompt_shows_tests_and_neutral_names():
-    q = load_question(3)
-    signature = [(t.call, "V:[1, 2, 3]") for t in q.distinct_tests]
-    prompt = build_prompt(q, signature, size=40, sources=["def remove_extras(lst):\n  pass"])
+    q = Question(
+        3, "Dup", "Remove repeats.", ("remove_extras",), "def remove_extras(lst): ...", "", ()
+    )
+    results = [
+        ("remove_extras([1, 1])", "V:[1]", "V:[1]"),
+        ("remove_extras([])", "V:[]", "E:IndexError"),
+    ]
+    prompt = build_prompt(q, results, size=40, sources=["def remove_extras(lst):\n  pass"])
     assert "a sample of 40" in prompt
-    assert "remove_extras([1, 1, 1, 2, 3]): expected [1, 2, 3], returns [1, 2, 3]" in prompt
+    assert "- remove_extras([1, 1]): returns [1] (correct)" in prompt
+    assert "- remove_extras([]): expected returns [], but raises IndexError" in prompt
     assert "P1:" in prompt and "wrong_" not in prompt

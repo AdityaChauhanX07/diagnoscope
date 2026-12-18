@@ -8,7 +8,6 @@ reference solution.
 
 import io
 import tokenize
-from ast import literal_eval
 
 from pydantic import BaseModel, Field
 
@@ -94,11 +93,14 @@ def describe_behavior(behavior: str) -> str:
     )
 
 
-def build_prompt(question: Question, signature, size: int, sources: list[str]) -> str:
-    expected = {t.call: t.expected for t in question.tests}
-    results = "\n".join(
-        f"- {call}: expected {literal_eval(expected[call])!r}, {describe_behavior(b)}"
-        for call, b in signature
+def build_prompt(question: Question, results, size: int, sources: list[str]) -> str:
+    """results: (call, expected, behavior) for every test the group has seen,
+    where expected and behavior are behavior strings such as "V:[1, 2]"."""
+    lines = "\n".join(
+        f"- {call}: expected {describe_behavior(expected)}, but {describe_behavior(b)}"
+        if b != expected
+        else f"- {call}: {describe_behavior(b)} (correct)"
+        for call, expected, b in results
     )
     programs = "\n\n".join(
         f"P{i}:\n```python\n{strip_comments(src)}\n```" for i, src in enumerate(sources, 1)
@@ -108,23 +110,23 @@ def build_prompt(question: Question, signature, size: int, sources: list[str]) -
         reference=question.reference.strip(),
         shown=len(sources),
         size=size,
-        results=results,
+        results=lines,
         programs=programs,
         function=question.functions[0],
         rule=RULES[question.number],
     )
 
 
-def propose(question: Question, signature, size: int, sample: dict[str, str]):
+def propose(question: Question, results, size: int, sample: dict[str, str]):
     """Hypotheses and LLM candidates for one group.
 
-    signature: (call, behavior) pairs the group shares on the current tests.
+    results: (call, expected, behavior) for the tests the group shares.
     sample: program_id -> source for the programs to show.
     Returns the reply with program ids mapped back to dataset ids, and the
     candidates tagged with the hypotheses they are meant to separate.
     """
     ids = list(sample)
-    reply = ask(build_prompt(question, signature, size, list(sample.values())), HypothesisReply)
+    reply = ask(build_prompt(question, results, size, list(sample.values())), HypothesisReply)
     names = {f"P{i}": pid for i, pid in enumerate(ids, 1)}
     for h in reply.hypotheses:
         h.program_ids = [names.get(p, p) for p in h.program_ids]
