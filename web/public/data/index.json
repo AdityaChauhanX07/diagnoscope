@@ -13,6 +13,7 @@
   "originalTests": 4,
   "testsAdded": 3,
   "mistakes": 12,
+  "covered": 169,
   "flagged": 23
  },
  {
@@ -29,6 +30,7 @@
   "originalTests": 6,
   "testsAdded": 1,
   "mistakes": 12,
+  "covered": 160,
   "flagged": 1
  },
  {
@@ -45,6 +47,7 @@
   "originalTests": 5,
   "testsAdded": 2,
   "mistakes": 11,
+  "covered": 41,
   "flagged": 30
  }
 ]

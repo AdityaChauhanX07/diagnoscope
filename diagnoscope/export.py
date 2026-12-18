@@ -131,6 +131,7 @@ def question_data(
         )
 
     patterns = patterns_for(folder, buggy.set_index("program_id").source, repairs)
+    drafted = [p for p in patterns if not p["rare"] and p.get("likely_cause")]
     flags = flags_for(question, cands, correct)
     return {
         "question": question.number,
@@ -151,7 +152,8 @@ def question_data(
             "finalGroups": int(snaps[snaps["round"] == last].group.nunique()),
             "originalTests": len(originals),
             "testsAdded": len(tests),
-            "mistakes": sum(1 for p in patterns if not p["rare"] and p.get("likely_cause")),
+            "mistakes": len(drafted),
+            "covered": sum(p["size"] for p in drafted),
             "flagged": len(flags),
         },
         "tests": [
