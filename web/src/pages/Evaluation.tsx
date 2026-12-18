@@ -34,11 +34,16 @@ const COLORS: Partial<Record<MethodId, string>> = {
   A2: "var(--series-a2)",
 };
 
+// Validation outcomes in pipeline order, with what each means for the input.
 const FATES = [
-  ["ok", "Kept"],
-  ["flagged", "Flagged"],
-  ["duplicate", "Duplicate"],
-  ["redundant", "Split nothing"],
+  ["parse", "Didn't parse", "not a single call with literal arguments"],
+  ["spec", "Outside the rules", "breaks the task's input rules"],
+  ["duplicate", "Duplicate", "already tried"],
+  ["reference", "Reference failed", "the reference raised or timed out"],
+  ["ambiguous", "Correct attempts split", "too many correct attempts disagree"],
+  ["redundant", "Split nothing", "valid, but every group stays whole"],
+  ["flagged", "Flagged", "kept; a few correct attempts disagree"],
+  ["ok", "Kept", "every correct attempt agrees with the reference"],
 ] as const;
 
 const resolvedCount = (s: Scores) => (Array.isArray(s.resolved) ? s.resolved.length : s.resolved);
@@ -231,17 +236,16 @@ function MethodsTable({
 
 function Candidates({ result, name }: { result: MethodResult; name: string }) {
   const sources = Object.entries(result.candidates!);
-  const picked = Object.entries(result.selected_from ?? {});
+  const picked = result.selected_from ?? {};
+  const fates = FATES.filter(([key]) => sources.some(([, counts]) => counts[key]));
   return (
     <section className="card" aria-labelledby="candidates">
       <div className="card-head">
         <div>
           <h2 id="candidates">What happened to the candidate inputs</h2>
           <p className="muted small">
-            {name} run. Kept: every correct attempt agrees with the reference. Flagged: a few don't,
-            so the input is kept and the attempts are listed under Flags. Rejected inputs didn't
-            parse, broke the task's input rules, crashed the reference, or split the correct
-            attempts too often.
+            {name} run. Every input goes through these checks in order, and only kept or flagged
+            inputs can be selected.
           </p>
         </div>
       </div>
@@ -251,36 +255,38 @@ function Candidates({ result, name }: { result: MethodResult; name: string }) {
             <tr>
               <th>Source</th>
               <th className="num">Proposed</th>
-              {FATES.map(([key, text]) => (
+              {fates.map(([key, text]) => (
                 <th key={key} className="num">
                   {text}
                 </th>
               ))}
-              <th className="num">Rejected</th>
               <th className="num">Selected</th>
             </tr>
           </thead>
           <tbody>
-            {sources.map(([source, fates]) => {
-              const total = Object.values(fates).reduce((a, b) => a + b, 0);
-              const known = FATES.reduce((sum, [key]) => sum + (fates[key] ?? 0), 0);
-              return (
-                <tr key={source}>
-                  <td>{SOURCE_NAMES[source as Source] ?? source}</td>
-                  <td className="num">{total}</td>
-                  {FATES.map(([key]) => (
-                    <td key={key} className="num">
-                      {fates[key] ?? 0}
-                    </td>
-                  ))}
-                  <td className="num">{total - known}</td>
-                  <td className="num">{picked.find(([s]) => s === source)?.[1] ?? 0}</td>
-                </tr>
-              );
-            })}
+            {sources.map(([source, counts]) => (
+              <tr key={source}>
+                <td>{SOURCE_NAMES[source as Source] ?? source}</td>
+                <td className="num">{Object.values(counts).reduce((a, b) => a + b, 0)}</td>
+                {fates.map(([key]) => (
+                  <td key={key} className="num">
+                    {counts[key] ?? 0}
+                  </td>
+                ))}
+                <td className="num">{picked[source as Source] ?? 0}</td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
+      <dl className="fate-notes small muted">
+        {fates.map(([key, text, note]) => (
+          <div key={key}>
+            <dt>{text}</dt>
+            <dd>{note}</dd>
+          </div>
+        ))}
+      </dl>
       <p className="small muted">Stopped: {result.stop_reason}.</p>
     </section>
   );
