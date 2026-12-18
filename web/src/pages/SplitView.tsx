@@ -1,0 +1,341 @@
+import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router";
+import { Behavior, TestStatus, Verdict } from "../components/Behavior";
+import { Code } from "../components/Code";
+import { Icicle } from "../components/Icicle";
+import { plural, SOURCE_NAMES } from "../format";
+import { layoutSplits, type Segment } from "../layout";
+import type { QuestionData } from "../types";
+import { useData } from "./QuestionLayout";
+
+const REPLAY_STEP_MS = 1100;
+
+export function SplitView() {
+  const data = useData();
+  const { counts, added } = data;
+  const rows = useMemo(() => layoutSplits(data.nodes), [data.nodes]);
+  const last = rows.length - 1;
+  const [step, setStep] = useState(last);
+  const [playing, setPlaying] = useState(false);
+  const [selected, setSelected] = useState<Segment | null>(null);
+
+  useEffect(() => {
+    if (!playing) return;
+    if (step >= last) {
+      setPlaying(false);
+      return;
+    }
+    const timer = setTimeout(() => setStep(step + 1), REPLAY_STEP_MS);
+    return () => clearTimeout(timer);
+  }, [playing, step, last]);
+
+  const goTo = (next: number) => {
+    setPlaying(false);
+    setStep(next);
+    if (selected && selected.round > next) setSelected(null);
+  };
+
+  const rowLabels = rows.map((row, r) => {
+    const groups = row.reduce((sum, seg) => sum + seg.nodes.length, 0);
+    return r === 0
+      ? { title: `${counts.originalTests} original tests · ${groups} groups` }
+      : { title: `Test ${r} · ${groups} groups`, call: added[r - 1]?.call };
+  });
+
+  return (
+    <div className="page">
+      <header className="page-head">
+        <p className="eyebrow">
+          Question {data.question} · <span className="mono">{data.function}()</span>
+        </p>
+        <h1>{data.title}</h1>
+        <p className="lede">{data.description}</p>
+        <details className="disclosure">
+          <summary>Reference solution</summary>
+          <Code source={data.reference} />
+        </details>
+      </header>
+
+      <div className="stats">
+        <Stat
+          label="Buggy attempts"
+          value={counts.grouped}
+          note={`of ${counts.attempts} submitted`}
+        />
+        <Stat
+          label="Groups, original tests"
+          value={counts.baselineGroups}
+          note="attempts that fail identically"
+        />
+        <Stat
+          label="Groups, with Diagnoscope"
+          value={counts.finalGroups}
+          note={`after ${plural(counts.testsAdded, "added test")}`}
+        />
+        <Stat
+          label="Correct attempts flagged"
+          value={data.flags.length}
+          note="disagree with the reference"
+        />
+      </div>
+
+      <div className="split-layout">
+        <section className="card" aria-labelledby="splits">
+          <div className="card-head">
+            <div>
+              <h2 id="splits">How each added test splits the groups</h2>
+              <p className="muted small">
+                Each bar is a group of attempts that behave the same on every test so far. Width is
+                the number of attempts.
+              </p>
+            </div>
+            <button
+              className="button"
+              onClick={() => {
+                setSelected(null);
+                setStep(0);
+                setPlaying(true);
+              }}
+            >
+              Replay
+            </button>
+          </div>
+          <div className="stepper">
+            <button className="button" onClick={() => goTo(step - 1)} disabled={step === 0}>
+              Previous
+            </button>
+            <input
+              type="range"
+              min={0}
+              max={last}
+              value={step}
+              onChange={(e) => goTo(Number(e.target.value))}
+              aria-label="Tests added"
+              aria-valuetext={rowLabels[step]?.title}
+            />
+            <button className="button" onClick={() => goTo(step + 1)} disabled={step === last}>
+              Next
+            </button>
+          </div>
+          <Icicle
+            rows={rows}
+            rowLabels={rowLabels}
+            step={step}
+            selected={selected?.key ?? null}
+            onSelect={setSelected}
+          />
+          <div className="legend">
+            <span>
+              <i className="swatch" style={{ background: "var(--accent)" }} /> Split by this test
+            </span>
+            <span>
+              <i className="swatch" style={{ background: "var(--neutral-fill)" }} /> Left whole
+            </span>
+            <span>
+              <i className="swatch" style={{ background: "var(--rare-fill)" }} /> Groups of 1 or 2
+              attempts, bundled
+            </span>
+          </div>
+          <details className="disclosure">
+            <summary>Show this step as a table</summary>
+            <GroupTable row={rows[step] ?? []} data={data} />
+          </details>
+        </section>
+
+        <aside className="card panel" aria-live="polite">
+          <GroupPanel segment={selected} data={data} last={last} />
+        </aside>
+      </div>
+
+      <TestsTable data={data} />
+    </div>
+  );
+}
+
+function Stat({ label, value, note }: { label: string; value: number; note: string }) {
+  return (
+    <div className="stat">
+      <div className="stat-label">{label}</div>
+      <div className="stat-value">{value.toLocaleString()}</div>
+      <div className="stat-note">{note}</div>
+    </div>
+  );
+}
+
+function GroupPanel({
+  segment,
+  data,
+  last,
+}: {
+  segment: Segment | null;
+  data: QuestionData;
+  last: number;
+}) {
+  if (!segment) {
+    return (
+      <div className="panel-empty">
+        <h3>Pick a group</h3>
+        <p className="muted small">
+          Click or tab to any bar to see what its attempts return on each test, next to what the
+          reference returns.
+        </p>
+      </div>
+    );
+  }
+  if (segment.rare) {
+    return (
+      <div className="panel-body">
+        <h3>{plural(segment.nodes.length, "small group")}</h3>
+        <p className="muted small">
+          {plural(segment.size, "attempt")} in groups of one or two. They are too small to summarize
+          and are listed in the rare bucket on the{" "}
+          <Link to={`/q/${data.question}/patterns#rare`}>error patterns</Link> page.
+        </p>
+      </div>
+    );
+  }
+
+  const node = segment.nodes[0];
+  const children = data.nodes.filter((n) => n.parent === node.id);
+  const pattern = data.patterns.find((p) => p.group === node.group);
+  return (
+    <div className="panel-body">
+      <div>
+        <h3>{plural(node.size, "attempt")}</h3>
+        <p className="muted small">
+          {node.round === 0 ? "Grouped by the original tests" : `After test ${node.round}`}
+        </p>
+      </div>
+      <div className="behavior-rows">
+        {node.signature.map((got, i) => {
+          const test = data.tests[i];
+          return (
+            <div key={test.call} className="behavior-row">
+              <span className="call">{test.call}</span>
+              <div className="behavior-compare">
+                <span className="small muted">returns</span> <Behavior value={got} />
+                <Verdict match={got === test.expected} />
+              </div>
+              {got !== test.expected && (
+                <span className="small muted">
+                  reference: <Behavior value={test.expected} />
+                </span>
+              )}
+            </div>
+          );
+        })}
+      </div>
+      {node.round < last ? (
+        <p className="small muted">
+          {children.length > 1
+            ? `Test ${node.round + 1} splits it into ${children.length} groups.`
+            : `Test ${node.round + 1} leaves it whole.`}
+        </p>
+      ) : (
+        pattern?.likely_cause && (
+          <div className="panel-pattern">
+            <p className="field-label">Likely cause (draft)</p>
+            <p className="small">{pattern.likely_cause}</p>
+            <Link to={`/q/${data.question}/patterns#group-${node.group}`}>
+              Open the error pattern
+            </Link>
+          </div>
+        )
+      )}
+    </div>
+  );
+}
+
+function GroupTable({ row, data }: { row: Segment[]; data: QuestionData }) {
+  const round = row[0]?.round ?? 0;
+  const newest = data.tests[data.counts.originalTests + round - 1];
+  return (
+    <table className="table">
+      <thead>
+        <tr>
+          <th>Group</th>
+          <th className="num">Attempts</th>
+          <th>{round === 0 ? "Fails" : <>Returns on {newest.call}</>}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {row.map((seg) => {
+          const node = seg.nodes[0];
+          let detail;
+          if (seg.rare) detail = `${seg.nodes.length} groups`;
+          else if (round === 0) {
+            const failed = node.signature.filter((b, i) => b !== data.tests[i].expected).length;
+            detail = `${failed} of ${node.signature.length} tests`;
+          } else detail = <Behavior value={node.signature.at(-1)!} />;
+          return (
+            <tr key={seg.key}>
+              <td>{seg.rare ? "Small groups" : `Group ${node.group}`}</td>
+              <td className="num">{seg.size}</td>
+              <td>{detail}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  );
+}
+
+function TestsTable({ data }: { data: QuestionData }) {
+  const original = data.tests.filter((t) => t.original);
+  return (
+    <section className="card" aria-labelledby="tests">
+      <div className="card-head">
+        <div>
+          <h2 id="tests">Tests</h2>
+          <p className="muted small">
+            The course's {original.length} tests, then the ones Diagnoscope added, in the order it
+            picked them. Pairs separated counts pairs of attempts that shared a group before the
+            test and don't after it.
+          </p>
+        </div>
+      </div>
+      <div className="table-scroll">
+        <table className="table">
+          <thead>
+            <tr>
+              <th>Test</th>
+              <th>Reference returns</th>
+              <th>Proposed by</th>
+              <th className="num">Pairs separated</th>
+              <th>Checked against correct attempts</th>
+            </tr>
+          </thead>
+          <tbody>
+            {original.map((t) => (
+              <tr key={t.call}>
+                <td className="call">{t.call}</td>
+                <td>
+                  <Behavior value={t.expected} />
+                </td>
+                <td className="muted">course</td>
+                <td className="num muted">n/a</td>
+                <td />
+              </tr>
+            ))}
+            {data.added.map((t) => (
+              <tr key={t.call}>
+                <td className="call">
+                  <Link to={`tests/${t.round}`}>{t.call}</Link>
+                </td>
+                <td>
+                  <Behavior value={data.tests[original.length + t.round - 1].expected} />
+                </td>
+                <td>{SOURCE_NAMES[t.source]}</td>
+                <td className="num">{t.separated.toLocaleString()}</td>
+                <td>
+                  <TestStatus test={t} />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="small muted">Stopped: {data.stopReason}.</p>
+    </section>
+  );
+}

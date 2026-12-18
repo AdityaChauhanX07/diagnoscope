@@ -13,6 +13,8 @@ import { About } from "./pages/About";
 import { Home } from "./pages/Home";
 import { NotFound } from "./pages/NotFound";
 import { QuestionLayout } from "./pages/QuestionLayout";
+import { SplitView } from "./pages/SplitView";
+import { TestCard } from "./pages/TestCard";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -20,7 +22,10 @@ createRoot(document.getElementById("root")!).render(
       <Routes>
         <Route element={<Shell />}>
           <Route index element={<Home />} />
-          <Route path="q/:n" element={<QuestionLayout />}></Route>
+          <Route path="q/:n" element={<QuestionLayout />}>
+            <Route index element={<SplitView />} />
+            <Route path="tests/:round" element={<TestCard />} />
+          </Route>
           <Route path="about" element={<About />} />
           <Route path="*" element={<NotFound />} />
         </Route>
