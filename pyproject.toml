@@ -9,6 +9,8 @@ authors = [{ name = "Aditya Chauhan" }]
 dependencies = [
     "pandas>=2.2",
     "pyarrow>=16",
+    "pydantic>=2.7",
+    "httpx>=0.27",
 ]
 
 [project.optional-dependencies]
