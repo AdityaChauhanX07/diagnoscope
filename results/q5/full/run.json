@@ -1,0 +1,24 @@
+{
+ "question": 5,
+ "model": "gemini-3.5-flash",
+ "settings": {
+  "budget": 5,
+  "min_group": 8,
+  "sample_size": 6,
+  "random_per_group": 10,
+  "min_gain_share": 0.01,
+  "sources": [
+   "llm",
+   "random",
+   "mutation"
+  ],
+  "seed": 42,
+  "llm_workers": 4
+ },
+ "stop_reason": "no candidate separates enough pairs",
+ "log": [
+  "0 attempts pass every original test and are left out",
+  "round 1: added top_k([], 0) (llm), 41 pairs",
+  "round 2: added top_k([4, 5], 1) (random), 9 pairs"
+ ]
+}
