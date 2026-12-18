@@ -1,0 +1,22 @@
+{
+ "question": 3,
+ "model": "gemini-3.5-flash",
+ "settings": {
+  "budget": 5,
+  "min_group": 8,
+  "sample_size": 6,
+  "random_per_group": 20,
+  "min_gain_share": 0.01,
+  "sources": [
+   "random"
+  ],
+  "seed": 42,
+  "llm_workers": 4
+ },
+ "stop_reason": "no candidate separates enough pairs",
+ "log": [
+  "2 attempts pass every original test and are left out",
+  "round 1: added remove_extras([0]) (random), 567 pairs",
+  "round 2: added remove_extras([-2, 4, -2, -1, 4, 3, -2, -1, 3]) (random), 284 pairs"
+ ]
+}
