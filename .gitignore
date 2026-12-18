@@ -1,5 +1,5 @@
 # Refactory dataset, fetched by scripts/download_data.py
-data/
+/data/
 
 # Program runs are cheap to redo. LLM replies in cache/llm/ are committed so
 # reruns are free and deterministic.
@@ -16,5 +16,4 @@ dist/
 .ruff_cache/
 
 .env
-.streamlit/secrets.toml
 .DS_Store
