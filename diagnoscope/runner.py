@@ -14,7 +14,8 @@ import pandas as pd
 from diagnoscope.dataset import Question
 
 HARNESS = Path(__file__).with_name("harness.py")
-CACHE_DIR = Path(__file__).resolve().parents[1] / "cache"
+REPO = Path(__file__).resolve().parents[1]
+CACHE_DIR = REPO / "cache"
 COLUMNS = ["program_id", "call", "behavior"]
 
 # Fixed hash seed so set and dict ordering of strings is the same on every run;
@@ -69,6 +70,29 @@ def run_program(prelude: str, source: str, calls: list[str], limits=Limits()) ->
     return behaviors
 
 
+def run_batch(prelude: str, jobs, limits=Limits(), workers=None) -> list[list[str]]:
+    """Run (source, calls) jobs in parallel, here in this process's machine."""
+    with ThreadPoolExecutor(workers or min(16, os.cpu_count() or 1)) as pool:
+        return list(pool.map(lambda job: run_program(prelude, job[0], job[1], limits), jobs))
+
+
+def run_batch_in_sandbox(prelude: str, jobs, limits=Limits()) -> list[list[str]]:
+    """Same as run_batch, but inside the network-less container.
+
+    The engine itself needs the network for the LLM, so it stays outside and
+    hands each batch of student code to scripts/sandbox.sh through cache/.
+    """
+    batches = CACHE_DIR / "batches"
+    batches.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=batches) as tmp:
+        job = Path(tmp) / "job.json"
+        job.write_text(json.dumps({"prelude": prelude, "jobs": jobs, "limits": asdict(limits)}))
+        inside = Path("/app") / job.relative_to(REPO)
+        sandbox = REPO / "scripts" / "sandbox.sh"
+        subprocess.run([str(sandbox), "-m", "diagnoscope.runner", str(inside)], check=True)
+        return json.loads(job.with_name("out.json").read_text())
+
+
 def _cache_path(question: Question, limits: Limits) -> Path:
     # Any change to the harness or the limits gets a fresh cache file.
     key = hashlib.sha1(HARNESS.read_bytes() + repr(limits).encode()).hexdigest()[:10]
@@ -81,28 +105,40 @@ def run_question(
     """Behavior of every program on every call: columns program_id, call, behavior.
 
     Runs are cached per (program, call), so adding one test only runs that test.
+    With DIAGNOSCOPE_SANDBOX=docker the programs run in the sandbox container.
     """
     path = _cache_path(question, limits)
     cached = pd.read_parquet(path) if path.exists() else pd.DataFrame(columns=COLUMNS)
     seen = set(zip(cached.program_id, cached.call, strict=True))
 
-    jobs = []
+    ids, jobs = [], []
     for pid, source in zip(programs.program_id, programs.source, strict=True):
         missing = [c for c in calls if (pid, c) not in seen]
         if missing:
-            jobs.append((pid, source, missing))
+            ids.append(pid)
+            jobs.append((source, missing))
 
     if jobs:
-        with ThreadPoolExecutor(workers or min(16, os.cpu_count() or 1)) as pool:
-            outs = pool.map(lambda j: run_program(question.prelude, j[1], j[2], limits), jobs)
-            rows = [
-                (pid, call, behavior)
-                for (pid, _, missing), behaviors in zip(jobs, outs, strict=True)
-                for call, behavior in zip(missing, behaviors, strict=True)
-            ]
+        if os.environ.get("DIAGNOSCOPE_SANDBOX") == "docker":
+            outs = run_batch_in_sandbox(question.prelude, jobs, limits)
+        else:
+            outs = run_batch(question.prelude, jobs, limits, workers)
+        rows = [
+            (pid, call, behavior)
+            for pid, (_, missing), behaviors in zip(ids, jobs, outs, strict=True)
+            for call, behavior in zip(missing, behaviors, strict=True)
+        ]
         cached = pd.concat([cached, pd.DataFrame(rows, columns=COLUMNS)], ignore_index=True)
         path.parent.mkdir(exist_ok=True)
         cached.to_parquet(path, index=False)
 
     keep = cached.program_id.isin(programs.program_id) & cached.call.isin(calls)
     return cached[keep].reset_index(drop=True)
+
+
+if __name__ == "__main__":
+    # Entry point inside the sandbox: python -m diagnoscope.runner <job.json>
+    job_path = Path(sys.argv[1])
+    job = json.loads(job_path.read_text())
+    outs = run_batch(job["prelude"], [tuple(j) for j in job["jobs"]], Limits(**job["limits"]))
+    job_path.with_name("out.json").write_text(json.dumps(outs))

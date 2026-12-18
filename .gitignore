@@ -4,6 +4,7 @@ data/
 # Program runs are cheap to redo. LLM replies in cache/llm/ are committed so
 # reruns are free and deterministic.
 cache/runs_*
+cache/batches/
 
 __pycache__/
 *.pyc

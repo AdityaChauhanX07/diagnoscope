@@ -1,3 +1,4 @@
+import subprocess
 import sys
 from ast import literal_eval
 
@@ -5,7 +6,7 @@ import pytest
 from conftest import needs_data
 
 from diagnoscope.dataset import load_question
-from diagnoscope.runner import Limits, run_program
+from diagnoscope.runner import Limits, run_batch_in_sandbox, run_program
 
 # The harness relies on Unix-only resource limits and timers. On Windows, run
 # programs through scripts/sandbox.sh instead.
@@ -99,3 +100,27 @@ def test_reference_passes_its_own_tests(number):
     calls = [t.call for t in q.tests]
     got = run_program(q.prelude, q.reference, calls)
     assert got == ["V:" + repr(literal_eval(t.expected)) for t in q.tests]
+
+
+def docker_ready():
+    try:
+        return subprocess.run(["docker", "info"], capture_output=True, timeout=10).returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+
+
+@pytest.mark.skipif(not docker_ready(), reason="docker daemon not available")
+def test_sandbox_batches_match_local_runs():
+    jobs = [
+        ("def f(x):\n    return x * 2\n", ["f(2)", "f('a')"]),
+        ("def f(x):\n    while True:\n        pass\n", ["f(1)"]),
+        (
+            "import urllib.request\ndef f(x):\n"
+            "    return urllib.request.urlopen('https://example.com', timeout=3).status\n",
+            ["f(1)"],
+        ),
+    ]
+    fast = Limits(call_timeout=0.5, cpu_seconds=3, memory_mb=256)
+    inside = run_batch_in_sandbox("", jobs, fast)
+    assert inside[:2] == [["V:4", "V:'aa'"], ["TIMEOUT"]]
+    assert inside[2][0].startswith("E:")  # no network in the sandbox
