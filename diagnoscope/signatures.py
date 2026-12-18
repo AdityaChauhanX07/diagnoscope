@@ -12,18 +12,22 @@ def signatures(runs: pd.DataFrame, calls: list[str]) -> pd.Series:
     return table[calls].apply(tuple, axis=1)
 
 
-def behavior_groups(runs: pd.DataFrame, calls: list[str]) -> pd.DataFrame:
-    """One row per program with its signature and a group number.
+def number_groups(keys: pd.Series) -> pd.DataFrame:
+    """program_id, signature, group, size for programs keyed by signature.
 
     Groups are numbered by size, largest first, with ties broken by signature
     so the numbering is stable between runs.
     """
-    sigs = signatures(runs, calls).rename("signature").reset_index()
+    sigs = keys.rename("signature").rename_axis("program_id").reset_index()
     sizes = sigs.groupby("signature").size().rename("size").reset_index()
-    sizes["key"] = sizes.signature.map(repr)
-    sizes = sizes.sort_values(["size", "key"], ascending=[False, True]).reset_index(drop=True)
+    sizes["order"] = sizes.signature.map(repr)
+    sizes = sizes.sort_values(["size", "order"], ascending=[False, True]).reset_index(drop=True)
     sizes["group"] = sizes.index
     return sigs.merge(sizes[["signature", "group", "size"]], on="signature")
+
+
+def behavior_groups(runs: pd.DataFrame, calls: list[str]) -> pd.DataFrame:
+    return number_groups(signatures(runs, calls))
 
 
 def ast_features(source: str) -> Counter:

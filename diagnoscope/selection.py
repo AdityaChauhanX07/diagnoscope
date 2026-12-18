@@ -20,6 +20,7 @@ TINY = 3
 MU = 1.0
 BUDGET = 5
 MIN_GAIN_SHARE = 0.01
+PICK_COLUMNS = ["call", "gain", "separated", "tiny", "unresolved"]
 
 
 def unresolved_pairs(keys: pd.Series) -> int:
@@ -62,6 +63,17 @@ def rank(keys: pd.Series, pool: pd.DataFrame, tiny=TINY, mu=MU) -> pd.DataFrame:
     return table.sort_values(order, ascending=[False, True, True, True]).reset_index(drop=True)
 
 
+def best_pick(keys: pd.Series, pool: pd.DataFrame, min_gain_share=MIN_GAIN_SHARE, tiny=TINY, mu=MU):
+    """The candidate to add next, or None if nothing clears the stop rule."""
+    left = unresolved_pairs(keys)
+    if pool.empty or left == 0:
+        return None
+    best = rank(keys, pool, tiny, mu).iloc[0]
+    if best.separated == 0 or best.gain < min_gain_share * left:
+        return None
+    return pd.Series({**best.drop("length").to_dict(), "unresolved": left})
+
+
 def greedy(
     keys: pd.Series,
     pool: pd.DataFrame,
@@ -79,12 +91,9 @@ def greedy(
     picks = []
     pool = pool.copy()
     for _ in range(budget):
-        left = unresolved_pairs(keys)
-        if pool.empty or left == 0:
+        best = best_pick(keys, pool, min_gain_share, tiny, mu)
+        if best is None:
             break
-        best = rank(keys, pool, tiny, mu).iloc[0]
-        if best.separated == 0 or best.gain < min_gain_share * left:
-            break
-        picks.append({**best.drop("length").to_dict(), "unresolved": left})
+        picks.append(best.to_dict())
         keys = extend(keys, pool.pop(best.call))
-    return pd.DataFrame(picks, columns=["call", "gain", "separated", "tiny", "unresolved"]), keys
+    return pd.DataFrame(picks, columns=PICK_COLUMNS), keys
