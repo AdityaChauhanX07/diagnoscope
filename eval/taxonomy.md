@@ -85,3 +85,25 @@ notes, which were written blind, by these rules:
 | `bad-accumulator` | Starts the result as an element or a tuple instead of a list | `crash` |
 | `order-set` | Goes through a set, which loses the original order | `order-lost` |
 | `order-sorted` | Sorts the list, which loses the original order | `order-lost` |
+
+## Question 5 cause codes (added Dec 18, before the full engine run)
+
+The same rules as question 3, applied to the question 5 codes that describe
+what a program does: `crash` and `no-termination`. Every other code already
+names a cause and stays. These were written after the baseline and
+random-only runs existed, but from the labeling notes alone, without looking
+at which group any labeled program landed in.
+
+- `method-syntax` stays a code with one program because the table above names
+  its example (`pop[0]`); a crash from slicing the `None` that `reverse()`
+  returns, and an `IndexError` only when `k` equals the list length, go to
+  `other`.
+- A hang whose note traces it to the search range skipping the last element
+  becomes `max-search`.
+
+| Code | Cause | Replaces |
+| --- | --- | --- |
+| `undefined-name` | Uses a name that was never assigned | `crash` |
+| `element-as-list` | Treats one element as a list: `x += y` with an integer, `i[1]` | `crash` |
+| `method-syntax` | Calls a method with square brackets: `append[x]`, `pop[0]` | `crash` |
+| `loop-never-stops` | The loop's exit never comes: the counter never moves, nothing is removed, or the condition is always true. It hangs, or crashes once `max()` empties the list | `crash`, `no-termination` |
