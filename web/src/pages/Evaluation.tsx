@@ -130,9 +130,15 @@ export function Evaluation() {
           <div className="stat">
             <div className="stat-label">Mixed groups resolved</div>
             <div className="stat-value">
-              {count(resolvedCount(engine.scores))} of {baseline.scores.mixed.length}
+              {baseline.scores.mixed.length
+                ? `${count(resolvedCount(engine.scores))} of ${baseline.scores.mixed.length}`
+                : "None to resolve"}
             </div>
-            <div className="stat-note">large groups holding more than one label</div>
+            <div className="stat-note">
+              {baseline.scores.mixed.length
+                ? "large groups holding more than one label"
+                : "no large group holds more than one label"}
+            </div>
           </div>
         </div>
       )}
@@ -229,7 +235,7 @@ function MethodsTable({
               <td className="num">{score(scores.f1)}</td>
               <td className="num">{score(scores.ari)}</td>
               <td className="num">
-                {count(resolvedCount(scores))} of {mixed}
+                {mixed ? `${count(resolvedCount(scores))} of ${mixed}` : "n/a"}
               </td>
             </tr>
           ))}
