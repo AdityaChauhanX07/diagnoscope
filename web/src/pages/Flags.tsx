@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Behavior, Warn } from "../components/Behavior";
 import { Code } from "../components/Code";
 import { plural } from "../format";
@@ -8,40 +8,49 @@ import { useData } from "./QuestionLayout";
 export function Flags() {
   const data = useData();
   const flagged = data.added.filter((t) => t.status === "flagged");
+  // Submissions that answer every checked input alike are read as one case.
+  const cases = useMemo(() => {
+    const byAnswers = new Map<string, Flag[]>();
+    for (const flag of data.flags) {
+      const key = JSON.stringify([flag.inputs, flag.examples]);
+      byAnswers.set(key, [...(byAnswers.get(key) ?? []), flag]);
+    }
+    return [...byAnswers.values()];
+  }, [data.flags]);
 
   return (
     <div className="page">
       <header className="page-head">
-        <p className="eyebrow">Question {data.question} · Flags</p>
-        <h1>Correct attempts that disagree with the reference</h1>
+        <p className="eyebrow">Question {data.question} · Needs a look</p>
+        <h1>Passing submissions that may still be wrong</h1>
         <p className="lede">
-          These attempts passed every original test, so the course marked them correct. On inputs
-          Diagnoscope generated, they return something the reference solution doesn't. Most are bugs
-          the original tests never reached. Some may be fair readings of an ambiguous task. That
-          call is yours.
+          These submissions pass every test the course ran, so they were marked correct. On inputs
+          Diagnoscope generated and checked against the reference, they return something else. Most
+          are bugs the course's tests never reached; a few may be fair readings of an ambiguous
+          task. Which is which is your call.
         </p>
       </header>
 
       {data.flags.length === 0 ? (
-        <p className="empty">Every correct attempt agrees with the reference on every input.</p>
+        <p className="empty">Every passing submission agrees with the reference on every input.</p>
       ) : (
         <>
           <div className="stats">
             <div className="stat">
-              <div className="stat-label">Correct attempts flagged</div>
+              <div className="stat-label">Passing submissions flagged</div>
               <div className="stat-value">{data.flags.length}</div>
               <div className="stat-note">
                 of {(data.counts.attempts - data.counts.buggy).toLocaleString()} marked correct
               </div>
             </div>
             <div className="stat">
-              <div className="stat-label">Added tests they disagree on</div>
+              <div className="stat-label">Added tests they fail</div>
               <div className="stat-value">{flagged.length}</div>
               <div className="stat-note">of {plural(data.added.length, "test")} added</div>
             </div>
           </div>
-          {data.flags.map((flag) => (
-            <FlagCard key={flag.id} flag={flag} />
+          {cases.map((flags) => (
+            <FlagCase key={flags[0].id} flags={flags} />
           ))}
         </>
       )}
@@ -51,15 +60,23 @@ export function Flags() {
   );
 }
 
-function FlagCard({ flag }: { flag: Flag }) {
-  const [open, setOpen] = useState(false);
+function FlagCase({ flags }: { flags: Flag[] }) {
+  const [open, setOpen] = useState<string | null>(null);
+  const [flag] = flags;
+  const shown = flags.find((f) => f.id === open);
   return (
     <article className="card" aria-labelledby={`flag-${flag.id}`}>
       <div className="card-head">
-        <h2 id={`flag-${flag.id}`} className="mono">
-          {flag.id}
-        </h2>
-        <span className="badge warning">disagrees on {plural(flag.inputs, "validated input")}</span>
+        {flags.length === 1 ? (
+          <h2 id={`flag-${flag.id}`} className="mono">
+            {flag.id}
+          </h2>
+        ) : (
+          <h2 id={`flag-${flag.id}`}>{plural(flags.length, "submission")} with the same answers</h2>
+        )}
+        <span className="badge warning">
+          <Warn /> differ from the reference on {plural(flag.inputs, "checked input")}
+        </span>
       </div>
       <div className="table-scroll">
         <table className="table">
@@ -67,7 +84,7 @@ function FlagCard({ flag }: { flag: Flag }) {
             <tr>
               <th>Input</th>
               <th>Reference returns</th>
-              <th>This attempt returns</th>
+              <th>{flags.length === 1 ? "This submission returns" : "These submissions return"}</th>
             </tr>
           </thead>
           <tbody>
@@ -85,10 +102,20 @@ function FlagCard({ flag }: { flag: Flag }) {
           </tbody>
         </table>
       </div>
-      <button className="button" aria-expanded={open} onClick={() => setOpen(!open)}>
-        {open ? "Hide the code" : "Show the code"}
-      </button>
-      {open && <Code source={flag.source} />}
+      <div className="toolbar flag-ids">
+        <span className="small muted">Read the code:</span>
+        {flags.map((f) => (
+          <button
+            key={f.id}
+            className="button small-button mono"
+            aria-pressed={open === f.id}
+            onClick={() => setOpen(open === f.id ? null : f.id)}
+          >
+            {f.id}
+          </button>
+        ))}
+      </div>
+      {shown && <Code source={shown.source} />}
     </article>
   );
 }
@@ -106,17 +133,17 @@ function BannedSection({ banned }: { banned: Banned }) {
       <p className="lede">
         The task bans {names}, but allows any sorting algorithm.{" "}
         {banned.attempts.length
-          ? `${plural(banned.attempts.length, "attempt")} ${banned.attempts.length === 1 ? "calls" : "call"} one.`
-          : "No attempt calls either."}{" "}
+          ? `${plural(banned.attempts.length, "submission")} ${banned.attempts.length === 1 ? "calls" : "call"} one.`
+          : "No submission calls either."}{" "}
         This is read from the code, not from running it, so it stays separate from the groups.
       </p>
       {banned.attempts.map((use) => (
         <BannedCard key={use.id} use={use} />
       ))}
       <p className="muted small">
-        {plural(banned.lookalikes, "more attempt")} only mention the names: as their own variable or
-        helper, or in a comment. That is allowed, so they aren't counted, though a text search would
-        have flagged them.
+        {plural(banned.lookalikes, "more submission")} only mention the names: as their own variable
+        or helper, or in a comment. That is allowed, so they aren't counted, though a text search
+        would have flagged them.
       </p>
     </section>
   );

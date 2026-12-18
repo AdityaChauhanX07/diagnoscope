@@ -1347,6 +1347,22 @@ details.disclosure > summary::-webkit-details-marker {
   margin-top: 8px;
 }
 
+.flag-ids {
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.small-button {
+  padding: 4px 10px;
+  font-size: 12.5px;
+}
+
+.small-button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+  color: var(--accent-strong);
+}
+
 /* Charts */
 
 .chart {
