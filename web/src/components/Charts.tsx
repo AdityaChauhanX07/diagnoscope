@@ -178,7 +178,8 @@ export function LineChart({
             y2={PAD.top + plotH}
           />
         )}
-        {series.map((s) => (
+        {/* Drawn in reverse so the first series stays on top where lines coincide. */}
+        {series.toReversed().map((s) => (
           <g key={s.key}>
             <polyline
               points={s.values.map((v, i) => `${x(i)},${y(v)}`).join(" ")}

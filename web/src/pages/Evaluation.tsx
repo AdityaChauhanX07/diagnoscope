@@ -77,6 +77,9 @@ export function Evaluation() {
       color: COLORS[m.id]!,
       values: m.result.f1_by_tests_added![scheme],
     }));
+  const overlapping =
+    series.length > 1 &&
+    series.every((s) => s.values.every((v, i) => series.every((t) => (t.values[i] ?? v) === v)));
 
   return (
     <div className="page">
@@ -163,6 +166,8 @@ export function Evaluation() {
               <h2 id="by-tests">F1 as tests are added</h2>
               <p className="muted small">
                 Each point adds the next selected test. Zero is the original tests alone.
+                {overlapping &&
+                  " These runs score the same after every test, so their lines overlap."}
               </p>
             </div>
           </div>
