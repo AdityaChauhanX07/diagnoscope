@@ -18,7 +18,13 @@ export function QuestionLayout() {
       </div>
     );
   }
-  if (!data) return <div className="page" aria-busy="true" />;
+  if (!data) {
+    return (
+      <div className="page" aria-busy="true">
+        <p className="muted">Loading results…</p>
+      </div>
+    );
+  }
   // Keyed so that per-assignment state (selection, drafts) starts fresh.
   return <Outlet key={n} context={data} />;
 }

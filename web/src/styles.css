@@ -1231,11 +1231,33 @@ details.disclosure > summary::-webkit-details-marker {
   }
 }
 
+@media (max-width: 760px) {
+  .topbar-inner {
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: 10px;
+    row-gap: 4px;
+  }
+  .tabs {
+    order: 3;
+    width: 100%;
+    height: 42px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs a {
+    padding: 0 10px;
+    white-space: nowrap;
+  }
+  .sticky-bar {
+    position: static;
+  }
+}
+
 @media (max-width: 640px) {
   .topbar-inner {
     gap: 12px;
-    padding: 0 14px;
-    overflow-x: auto;
+    padding: 10px 14px 0;
   }
   .brand span {
     display: none;
@@ -1247,10 +1269,7 @@ details.disclosure > summary::-webkit-details-marker {
   .hero h1 {
     font-size: 25px;
   }
-  .tabs a {
-    padding: 0 8px;
-    white-space: nowrap;
-  }
+
   .flow {
     grid-template-columns: 1fr;
   }
