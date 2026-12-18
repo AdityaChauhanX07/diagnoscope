@@ -1,0 +1,5 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "schema": "PatternReply",
+ "reply": "{\n  \"likely_cause\": \"The code removes and appends the wrong element from the list during each iteration because it references the loop variable instead of the tracked maximum element.\",\n  \"evidence_test\": \"sort_age([(\\\"M\\\", 23), (\\\"F\\\", 19), (\\\"M\\\", 30)])\",\n  \"confidence\": \"high\",\n  \"hint\": \"When searching through a collection to find a specific item to move, it is easy to accidentally manipulate the loop reference instead of your tracked item. Try running your function on a small input where the oldest person is not at the end of the list. Notice which item actually gets removed and added to your sorted result.\",\n  \"try_this\": \"sort_age([(\\\"M\\\", 23), (\\\"F\\\", 19), (\\\"M\\\", 30)])\",\n  \"question\": \"Are you removing and appending the specific tuple that you found to be the oldest, or are you accidentally using the last item checked by your loop?\"\n}"
+}

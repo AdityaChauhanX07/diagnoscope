@@ -1,0 +1,5 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "schema": "PatternReply",
+ "reply": "{\n  \"likely_cause\": \"The code attempts to pass a lambda function directly as a positional argument to the list sort method instead of assigning it to the key parameter, which raises a TypeError.\",\n  \"evidence_test\": \"sort_age([('F', 76), ('M', 5)])\",\n  \"confidence\": \"high\",\n  \"hint\": \"Python's sort method does not accept a custom function as a direct positional argument. Take a look at how Python expects you to specify a custom rule for sorting items. Try running the function with a small list of people and check the documentation for list.sort.\",\n  \"try_this\": \"sort_age([('F', 76), ('M', 5)])\",\n  \"question\": \"How do you tell the sort method which part of each tuple to use as the sorting criterion?\"\n}"
+}

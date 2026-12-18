@@ -1,0 +1,5 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "schema": "PatternReply",
+ "reply": "{\n  \"likely_cause\": \"The code sorts the list of people in ascending order of their ages from youngest to oldest instead of descending order from oldest to youngest.\",\n  \"evidence_test\": \"sort_age([('F', 76), ('M', 5)]): expected returns [('F', 76), ('M', 5)], but returns [('M', 5), ('F', 76)]\",\n  \"confidence\": \"high\",\n  \"hint\": \"Your function currently sorts the people from youngest to oldest, putting the smallest age first. Review the comparison operator you use to determine the order between two ages. Try running your function on a list where the older person comes first to see how it arranges them compared to what the task requires.\",\n  \"try_this\": \"sort_age([('F', 76), ('M', 5)])\",\n  \"question\": \"Does your comparison check whether the current person is younger or older than the other person when deciding their positions?\"\n}"
+}

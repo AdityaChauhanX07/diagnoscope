@@ -1,0 +1,5 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "schema": "PatternReply",
+ "reply": "{\n  \"likely_cause\": \"The code sorts the list of tuples directly using default Python sorting, which compares the first element (gender) before the second element (age).\",\n  \"evidence_test\": \"sort_age([('F', 76), ('M', 5)])\",\n  \"confidence\": \"high\",\n  \"hint\": \"When Python compares tuples like ('F', 76) and ('M', 5), it looks at the first item in the tuple first, which means it is sorting alphabetically by gender instead of numerically by age. Try running the test call where a female has a much larger age than a male and see how the function orders them. What does Python's sort method use by default when comparing tuples?\",\n  \"try_this\": \"sort_age([('F', 76), ('M', 5)])\",\n  \"question\": \"How can you tell Python's sort function to look at the age value instead of the gender letter?\"\n}"
+}

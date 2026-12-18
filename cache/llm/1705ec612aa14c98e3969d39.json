@@ -1,0 +1,5 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "schema": "PatternReply",
+ "reply": "{\n  \"likely_cause\": \"The code sorts the input list in-place before filtering duplicates, which rearranges the original elements into ascending order rather than preserving their first-appearance order.\",\n  \"evidence_test\": \"remove_extras([1, 5, 1, 1, 3, 2])\",\n  \"confidence\": \"high\",\n  \"hint\": \"Sorting a list before removing duplicates changes the original sequence of elements. Try running the function with the test call provided below and check if the returned order matches what was originally passed in. Why might organizing the numbers numerically interfere with keeping them in the order they first appear?\",\n  \"try_this\": \"remove_extras([1, 5, 1, 1, 3, 2])\",\n  \"question\": \"Why might organizing the numbers numerically interfere with keeping them in the order they first appear?\"\n}"
+}

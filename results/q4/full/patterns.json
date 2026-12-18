@@ -1,0 +1,3226 @@
+[
+ {
+  "group":0,
+  "size":49,
+  "rare":false,
+  "signature":[
+   "V:None",
+   "V:None",
+   "V:None",
+   "V:None",
+   "V:None",
+   "V:None",
+   "V:None"
+  ],
+  "sample":[
+   "wrong_4_300",
+   "wrong_4_341",
+   "wrong_4_180"
+  ],
+  "likely_cause":"The code modifies the list in place or prints the result instead of using a return statement, causing the function to implicitly return None.",
+  "evidence_test":"sort_age([('F', 76), ('M', 5)])",
+  "confidence":"high",
+  "hint":"Your function currently runs through all the sorting steps, but it forgets to hand the final sorted list back to whoever called it. Try running the function with a small list of people and check what value it actually evaluates to. What statement does a Python function need to use in order to send a result back?",
+  "try_this":"sort_age([('F', 76), ('M', 5)])",
+  "question":"What does your function evaluate to when you call it, and is it returning the sorted list or just None?",
+  "evidence_checked":true,
+  "try_checked":true,
+  "members":[
+   "wrong_4_005",
+   "wrong_4_013",
+   "wrong_4_037",
+   "wrong_4_040",
+   "wrong_4_042",
+   "wrong_4_049",
+   "wrong_4_050",
+   "wrong_4_051",
+   "wrong_4_055",
+   "wrong_4_067",
+   "wrong_4_079",
+   "wrong_4_081",
+   "wrong_4_082",
+   "wrong_4_083",
+   "wrong_4_084",
+   "wrong_4_085",
+   "wrong_4_087",
+   "wrong_4_100",
+   "wrong_4_109",
+   "wrong_4_111",
+   "wrong_4_139",
+   "wrong_4_153",
+   "wrong_4_158",
+   "wrong_4_160",
+   "wrong_4_164",
+   "wrong_4_180",
+   "wrong_4_181",
+   "wrong_4_182",
+   "wrong_4_183",
+   "wrong_4_185",
+   "wrong_4_186",
+   "wrong_4_188",
+   "wrong_4_210",
+   "wrong_4_235",
+   "wrong_4_250",
+   "wrong_4_263",
+   "wrong_4_285",
+   "wrong_4_286",
+   "wrong_4_298",
+   "wrong_4_299",
+   "wrong_4_300",
+   "wrong_4_301",
+   "wrong_4_303",
+   "wrong_4_304",
+   "wrong_4_305",
+   "wrong_4_306",
+   "wrong_4_341",
+   "wrong_4_343",
+   "wrong_4_355"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":1,
+  "size":20,
+  "rare":false,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('M', 17), ('F', 18), ('F', 19), ('M', 23), ('M', 30), ('M', 35)]",
+   "V:[('M', 17), ('F', 18), ('F', 19), ('M', 23), ('M', 30)]",
+   "V:[('F', 18), ('F', 19), ('M', 23), ('M', 30)]",
+   "V:[('F', 19), ('M', 23), ('M', 30)]",
+   "V:[]",
+   "V:[('M', 5), ('F', 76)]"
+  ],
+  "sample":[
+   "wrong_4_054",
+   "wrong_4_096",
+   "wrong_4_308"
+  ],
+  "likely_cause":"The code sorts the list of people in ascending order of their ages from youngest to oldest instead of descending order from oldest to youngest.",
+  "evidence_test":"sort_age([('F', 76), ('M', 5)]): expected returns [('F', 76), ('M', 5)], but returns [('M', 5), ('F', 76)]",
+  "confidence":"high",
+  "hint":"Your function currently sorts the people from youngest to oldest, putting the smallest age first. Review the comparison operator you use to determine the order between two ages. Try running your function on a list where the older person comes first to see how it arranges them compared to what the task requires.",
+  "try_this":"sort_age([('F', 76), ('M', 5)])",
+  "question":"Does your comparison check whether the current person is younger or older than the other person when deciding their positions?",
+  "evidence_checked":false,
+  "try_checked":true,
+  "members":[
+   "wrong_4_019",
+   "wrong_4_033",
+   "wrong_4_048",
+   "wrong_4_054",
+   "wrong_4_096",
+   "wrong_4_125",
+   "wrong_4_131",
+   "wrong_4_140",
+   "wrong_4_142",
+   "wrong_4_147",
+   "wrong_4_149",
+   "wrong_4_169",
+   "wrong_4_202",
+   "wrong_4_214",
+   "wrong_4_216",
+   "wrong_4_260",
+   "wrong_4_308",
+   "wrong_4_314",
+   "wrong_4_317",
+   "wrong_4_340"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":2,
+  "size":14,
+  "rare":false,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('M', 35), ('M', 30), ('M', 23), ('M', 17), ('F', 19), ('F', 18)]",
+   "V:[('M', 30), ('M', 23), ('M', 17), ('F', 19), ('F', 18)]",
+   "V:[('M', 30), ('M', 23), ('F', 19), ('F', 18)]",
+   "V:[('M', 30), ('M', 23), ('F', 19)]",
+   "V:[]",
+   "V:[('M', 5), ('F', 76)]"
+  ],
+  "sample":[
+   "wrong_4_220",
+   "wrong_4_192",
+   "wrong_4_145"
+  ],
+  "likely_cause":"The code sorts the list of tuples directly using default Python sorting, which compares the first element (gender) before the second element (age).",
+  "evidence_test":"sort_age([('F', 76), ('M', 5)])",
+  "confidence":"high",
+  "hint":"When Python compares tuples like ('F', 76) and ('M', 5), it looks at the first item in the tuple first, which means it is sorting alphabetically by gender instead of numerically by age. Try running the test call where a female has a much larger age than a male and see how the function orders them. What does Python's sort method use by default when comparing tuples?",
+  "try_this":"sort_age([('F', 76), ('M', 5)])",
+  "question":"How can you tell Python's sort function to look at the age value instead of the gender letter?",
+  "evidence_checked":true,
+  "try_checked":true,
+  "members":[
+   "wrong_4_012",
+   "wrong_4_016",
+   "wrong_4_026",
+   "wrong_4_039",
+   "wrong_4_057",
+   "wrong_4_060",
+   "wrong_4_145",
+   "wrong_4_187",
+   "wrong_4_192",
+   "wrong_4_219",
+   "wrong_4_220",
+   "wrong_4_227",
+   "wrong_4_231",
+   "wrong_4_351"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":3,
+  "size":14,
+  "rare":false,
+  "signature":[
+   "E:NameError",
+   "E:NameError",
+   "E:NameError",
+   "E:NameError",
+   "E:NameError",
+   "V:[]",
+   "E:NameError"
+  ],
+  "sample":[
+   "wrong_4_239",
+   "wrong_4_296",
+   "wrong_4_155"
+  ],
+  "likely_cause":"The code raises a NameError because it attempts to remove elements from a variable or list that was never defined or referenced properly within the function scope.",
+  "evidence_test":"sort_age([(\"F\", 19)]): expected returns [('F', 19)], but raises NameError",
+  "confidence":"high",
+  "hint":"When writing your sorting algorithm, make sure you are removing items from the exact list parameter that was passed into your function. Double-check all of your variable names to ensure they match up correctly throughout your loop. Try running your function with a single person tuple and see what happens.",
+  "try_this":"sort_age([(\"F\", 19)])",
+  "question":"Are the variable names you are using to remove items exactly the same as the name of the list parameter?",
+  "evidence_checked":false,
+  "try_checked":true,
+  "members":[
+   "wrong_4_015",
+   "wrong_4_021",
+   "wrong_4_024",
+   "wrong_4_046",
+   "wrong_4_065",
+   "wrong_4_066",
+   "wrong_4_104",
+   "wrong_4_127",
+   "wrong_4_141",
+   "wrong_4_155",
+   "wrong_4_239",
+   "wrong_4_255",
+   "wrong_4_256",
+   "wrong_4_296"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":4,
+  "size":12,
+  "rare":false,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('M', 17), ('M', 30), ('F', 19), ('M', 23), ('F', 18), ('M', 35)]",
+   "V:[('M', 17), ('M', 30), ('F', 19), ('M', 23), ('F', 18)]",
+   "V:[('M', 30), ('F', 19), ('M', 23), ('F', 18)]",
+   "V:[('M', 30), ('F', 19), ('M', 23)]",
+   "V:[]",
+   "V:[('M', 5), ('F', 76)]"
+  ],
+  "sample":[
+   "wrong_4_328",
+   "wrong_4_047",
+   "wrong_4_105"
+  ],
+  "likely_cause":"The code removes and appends the wrong element from the list during each iteration because it references the loop variable instead of the tracked maximum element.",
+  "evidence_test":"sort_age([(\"M\", 23), (\"F\", 19), (\"M\", 30)])",
+  "confidence":"high",
+  "hint":"When searching through a collection to find a specific item to move, it is easy to accidentally manipulate the loop reference instead of your tracked item. Try running your function on a small input where the oldest person is not at the end of the list. Notice which item actually gets removed and added to your sorted result.",
+  "try_this":"sort_age([(\"M\", 23), (\"F\", 19), (\"M\", 30)])",
+  "question":"Are you removing and appending the specific tuple that you found to be the oldest, or are you accidentally using the last item checked by your loop?",
+  "evidence_checked":true,
+  "try_checked":true,
+  "members":[
+   "wrong_4_047",
+   "wrong_4_105",
+   "wrong_4_156",
+   "wrong_4_157",
+   "wrong_4_196",
+   "wrong_4_276",
+   "wrong_4_292",
+   "wrong_4_293",
+   "wrong_4_294",
+   "wrong_4_327",
+   "wrong_4_328",
+   "wrong_4_356"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":5,
+  "size":10,
+  "rare":false,
+  "signature":[
+   "E:NameError",
+   "E:NameError",
+   "E:NameError",
+   "E:NameError",
+   "E:NameError",
+   "E:NameError",
+   "E:NameError"
+  ],
+  "sample":[
+   "wrong_4_023",
+   "wrong_4_117",
+   "wrong_4_071"
+  ],
+  "likely_cause":"The code raises a NameError because it uses variable names such as lsst, a, or sort that were either misspelled or never defined in the function.",
+  "evidence_test":"sort_age([])",
+  "confidence":"high",
+  "hint":"When writing functions, it is important to make sure all the variables you use are correctly spelled and initialized before referencing them. Try running your function with an empty list or a small list of tuples to see which variable causes Python to complain that it is not defined. Are all the variable names inside your loop matching the parameter name passed into your function?",
+  "try_this":"sort_age([])",
+  "question":"Which variable names in your function are you using before defining them or spelling them differently from the function parameter?",
+  "evidence_checked":true,
+  "try_checked":true,
+  "members":[
+   "wrong_4_022",
+   "wrong_4_023",
+   "wrong_4_071",
+   "wrong_4_117",
+   "wrong_4_128",
+   "wrong_4_129",
+   "wrong_4_130",
+   "wrong_4_167",
+   "wrong_4_168",
+   "wrong_4_267"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":6,
+  "size":9,
+  "rare":false,
+  "signature":[
+   "E:NameError",
+   "E:NameError",
+   "E:NameError",
+   "E:NameError",
+   "E:NameError",
+   "V:None",
+   "E:NameError"
+  ],
+  "sample":[
+   "wrong_4_003",
+   "wrong_4_173",
+   "wrong_4_072"
+  ],
+  "likely_cause":"The code attempts to remove elements from a non-existent list 'a' or fails to define and return the sorted list properly, which causes a NameError.",
+  "evidence_test":"sort_age([(\"F\", 19)]): expected returns [('F', 19)], but raises NameError",
+  "confidence":"high",
+  "hint":"When building a new sorted list, make sure you are removing elements from your input list and adding them to a list you have actually created. Try running your function with a single person tuple inside a list. What happens right when the function tries to remove or store the result?",
+  "try_this":"sort_age([(\"F\", 19)])",
+  "question":"Are you modifying and returning the exact list variable names that you initialized at the start of your function?",
+  "evidence_checked":false,
+  "try_checked":true,
+  "members":[
+   "wrong_4_002",
+   "wrong_4_003",
+   "wrong_4_004",
+   "wrong_4_072",
+   "wrong_4_126",
+   "wrong_4_138",
+   "wrong_4_173",
+   "wrong_4_209",
+   "wrong_4_288"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":7,
+  "size":7,
+  "rare":false,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('M', 35), ('M', 30), ('M', 23), ('F', 19), ('F', 18), ('M', 17)]",
+   "V:[('M', 30), ('M', 23), ('F', 19), ('F', 18), ('M', 17)]",
+   "V:[('M', 30), ('M', 23), ('F', 19), ('F', 18)]",
+   "V:[('M', 30), ('M', 23), ('F', 19)]",
+   "E:IndexError",
+   "V:[('F', 76), ('M', 5)]"
+  ],
+  "sample":[
+   "wrong_4_337",
+   "wrong_4_206",
+   "wrong_4_336"
+  ],
+  "likely_cause":"The code attempts to access the first element of the input list unconditionally, which raises an IndexError when an empty list is passed.",
+  "evidence_test":"sort_age([])",
+  "confidence":"high",
+  "hint":"Your function works nicely for non-empty lists, but it runs into trouble right at the start when given nothing to process. Think about what your code does before checking any elements when the list is completely empty. What should a sorting function return if there are no people to sort?",
+  "try_this":"sort_age([])",
+  "question":"How can you check if the input list is empty before trying to access its elements?",
+  "evidence_checked":true,
+  "try_checked":true,
+  "members":[
+   "wrong_4_045",
+   "wrong_4_114",
+   "wrong_4_115",
+   "wrong_4_206",
+   "wrong_4_336",
+   "wrong_4_337",
+   "wrong_4_338"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":8,
+  "size":7,
+  "rare":false,
+  "signature":[
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "V:[]",
+   "E:TypeError"
+  ],
+  "sample":[
+   "wrong_4_273",
+   "wrong_4_089",
+   "wrong_4_211"
+  ],
+  "likely_cause":"The code raises a TypeError because it attempts to compare a tuple directly with an integer or compares elements incorrectly without extracting the age from the tuple.",
+  "evidence_test":"sort_age([('F', 76), ('M', 5)])",
+  "confidence":"high",
+  "hint":"When comparing elements in your list, remember that each item is a tuple containing a gender and an age rather than just a plain number. Try tracing what happens when your code compares the entire tuple against an extracted value or another tuple. What part of the tuple do you actually need to look at when deciding the order?",
+  "try_this":"sort_age([('F', 76), ('M', 5)])",
+  "question":"Are you comparing the full tuple or just the age value stored at the second position of the tuple?",
+  "evidence_checked":true,
+  "try_checked":true,
+  "members":[
+   "wrong_4_001",
+   "wrong_4_089",
+   "wrong_4_091",
+   "wrong_4_211",
+   "wrong_4_238",
+   "wrong_4_273",
+   "wrong_4_284"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":9,
+  "size":6,
+  "rare":false,
+  "signature":[
+   "V:[('F', 19)]",
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "V:[]",
+   "E:TypeError"
+  ],
+  "sample":[
+   "wrong_4_282",
+   "wrong_4_207",
+   "wrong_4_148"
+  ],
+  "likely_cause":"The code attempts to modify elements inside tuples directly or uses operations that are invalid for tuples, causing a TypeError because Python tuples are immutable.",
+  "evidence_test":"sort_age([(\"F\", 19)]): returns [('F', 19)] (correct)",
+  "confidence":"high",
+  "hint":"Tuples in Python cannot be changed in place once they are created, which causes issues when trying to modify or swap their elements directly. Try running your function on a list with multiple tuples of different ages and see which line triggers the error. How might you rearrange the whole tuples rather than trying to change their individual parts?",
+  "try_this":"sort_age([(\"M\", 23), (\"F\", 19)])",
+  "question":"Are you attempting to modify individual elements inside a tuple instead of swapping the tuples themselves?",
+  "evidence_checked":false,
+  "try_checked":false,
+  "members":[
+   "wrong_4_148",
+   "wrong_4_203",
+   "wrong_4_207",
+   "wrong_4_208",
+   "wrong_4_281",
+   "wrong_4_282"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":10,
+  "size":6,
+  "rare":false,
+  "signature":[
+   "E:IndexError",
+   "E:IndexError",
+   "E:IndexError",
+   "E:IndexError",
+   "E:IndexError",
+   "V:[]",
+   "E:IndexError"
+  ],
+  "sample":[
+   "wrong_4_353",
+   "wrong_4_199",
+   "wrong_4_295"
+  ],
+  "likely_cause":"The code attempts to sort the list of tuples by age, but encounters an IndexError because it tries to access indices of empty lists, out-of-bounds elements, or uses incorrect sequence operations.",
+  "evidence_test":"sort_age([('F', 76), ('M', 5)])",
+  "confidence":"high",
+  "hint":"Sorting tuples requires careful indexing and handling of list boundaries. Try running your function with a simple input to see where the index error occurs. What does your code do when trying to access elements from an empty list or an index that is out of range?",
+  "try_this":"sort_age([('F', 76), ('M', 5)])",
+  "question":"Where in your code do you try to access an index that might not exist yet?",
+  "evidence_checked":true,
+  "try_checked":true,
+  "members":[
+   "wrong_4_027",
+   "wrong_4_197",
+   "wrong_4_198",
+   "wrong_4_199",
+   "wrong_4_295",
+   "wrong_4_353"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":11,
+  "size":6,
+  "rare":false,
+  "signature":[
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError"
+  ],
+  "sample":[
+   "wrong_4_318",
+   "wrong_4_309",
+   "wrong_4_095"
+  ],
+  "likely_cause":"The code attempts to pass a lambda function directly as a positional argument to the list sort method instead of assigning it to the key parameter, which raises a TypeError.",
+  "evidence_test":"sort_age([('F', 76), ('M', 5)])",
+  "confidence":"high",
+  "hint":"Python's sort method does not accept a custom function as a direct positional argument. Take a look at how Python expects you to specify a custom rule for sorting items. Try running the function with a small list of people and check the documentation for list.sort.",
+  "try_this":"sort_age([('F', 76), ('M', 5)])",
+  "question":"How do you tell the sort method which part of each tuple to use as the sorting criterion?",
+  "evidence_checked":true,
+  "try_checked":true,
+  "members":[
+   "wrong_4_095",
+   "wrong_4_171",
+   "wrong_4_309",
+   "wrong_4_310",
+   "wrong_4_311",
+   "wrong_4_318"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":12,
+  "size":5,
+  "rare":false,
+  "signature":[
+   "V:[('F', 19)]",
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "V:[]",
+   "V:[('F', 76), ('M', 5)]"
+  ],
+  "sample":[
+   "wrong_4_150",
+   "wrong_4_283",
+   "wrong_4_332"
+  ],
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_150",
+   "wrong_4_152",
+   "wrong_4_283",
+   "wrong_4_312",
+   "wrong_4_332"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":13,
+  "size":5,
+  "rare":false,
+  "signature":[
+   "TIMEOUT",
+   "TIMEOUT",
+   "TIMEOUT",
+   "TIMEOUT",
+   "TIMEOUT",
+   "E:UnboundLocalError",
+   "TIMEOUT"
+  ],
+  "sample":[
+   "wrong_4_032",
+   "wrong_4_316",
+   "wrong_4_133"
+  ],
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_032",
+   "wrong_4_133",
+   "wrong_4_190",
+   "wrong_4_191",
+   "wrong_4_316"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":14,
+  "size":4,
+  "rare":false,
+  "signature":[
+   "E:ValueError",
+   "E:ValueError",
+   "E:ValueError",
+   "E:ValueError",
+   "E:ValueError",
+   "V:[]",
+   "E:ValueError"
+  ],
+  "sample":[
+   "wrong_4_110",
+   "wrong_4_247",
+   "wrong_4_195"
+  ],
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_110",
+   "wrong_4_195",
+   "wrong_4_247",
+   "wrong_4_248"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":15,
+  "size":3,
+  "rare":false,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('M', 35), ('F', 18), ('M', 23), ('F', 19), ('M', 30), ('M', 17)]",
+   "V:[('F', 18), ('M', 23), ('F', 19), ('M', 30), ('M', 17)]",
+   "V:[('F', 18), ('M', 23), ('F', 19), ('M', 30)]",
+   "V:[('M', 23), ('F', 19), ('M', 30)]",
+   "V:[]",
+   "V:[('F', 76), ('M', 5)]"
+  ],
+  "sample":[
+   "wrong_4_006",
+   "wrong_4_025",
+   "wrong_4_349"
+  ],
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_006",
+   "wrong_4_025",
+   "wrong_4_349"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":16,
+  "size":3,
+  "rare":false,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('M', 35), ('M', 23), ('F', 18), ('M', 30), ('F', 19), ('M', 17)]",
+   "V:[('M', 30), ('M', 23), ('F', 18), ('F', 19), ('M', 17)]",
+   "V:[('M', 30), ('M', 23), ('F', 18), ('F', 19)]",
+   "V:[('M', 30), ('M', 23), ('F', 19)]",
+   "V:[]",
+   "V:[('F', 76), ('M', 5)]"
+  ],
+  "sample":[
+   "wrong_4_270",
+   "wrong_4_271",
+   "wrong_4_272"
+  ],
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_270",
+   "wrong_4_271",
+   "wrong_4_272"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":17,
+  "size":3,
+  "rare":false,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('M', 35), ('M', 30), ('M', 30), ('M', 30), ('M', 30), ('M', 17)]",
+   "V:[('M', 30), ('M', 30), ('M', 30), ('M', 30), ('M', 17)]",
+   "V:[('M', 30), ('M', 30), ('M', 30), ('M', 30)]",
+   "V:[('M', 30), ('M', 30), ('M', 30)]",
+   "V:[]",
+   "V:[('F', 76), ('M', 5)]"
+  ],
+  "sample":[
+   "wrong_4_036",
+   "wrong_4_090",
+   "wrong_4_265"
+  ],
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_036",
+   "wrong_4_090",
+   "wrong_4_265"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":18,
+  "size":3,
+  "rare":false,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('M', 35)]",
+   "V:[('F', 18)]",
+   "V:[('F', 18)]",
+   "V:[('M', 23)]",
+   "E:IndexError",
+   "V:[('F', 76)]"
+  ],
+  "sample":[
+   "wrong_4_323",
+   "wrong_4_324",
+   "wrong_4_326"
+  ],
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_323",
+   "wrong_4_324",
+   "wrong_4_326"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":19,
+  "size":3,
+  "rare":false,
+  "signature":[
+   "V:[('F', 19)]",
+   "E:NameError",
+   "E:NameError",
+   "E:NameError",
+   "E:NameError",
+   "V:[]",
+   "V:[('F', 76), ('M', 5)]"
+  ],
+  "sample":[
+   "wrong_4_329",
+   "wrong_4_330",
+   "wrong_4_331"
+  ],
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_329",
+   "wrong_4_330",
+   "wrong_4_331"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":20,
+  "size":3,
+  "rare":false,
+  "signature":[
+   "V:[('F', 19)]",
+   "E:ValueError",
+   "E:ValueError",
+   "V:[('F', 18), ('F', 19), ('M', 23), ('M', 30)]",
+   "V:[('M', 23), ('M', 30), ('F', 19)]",
+   "V:[]",
+   "V:[('F', 76), ('M', 5)]"
+  ],
+  "sample":[
+   "wrong_4_062",
+   "wrong_4_063",
+   "wrong_4_234"
+  ],
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_062",
+   "wrong_4_063",
+   "wrong_4_234"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":21,
+  "size":3,
+  "rare":false,
+  "signature":[
+   "E:NameError",
+   "E:NameError",
+   "E:NameError",
+   "E:NameError",
+   "E:NameError",
+   "E:IndexError",
+   "E:NameError"
+  ],
+  "sample":[
+   "wrong_4_069",
+   "wrong_4_070",
+   "wrong_4_106"
+  ],
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_069",
+   "wrong_4_070",
+   "wrong_4_106"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":22,
+  "size":3,
+  "rare":false,
+  "signature":[
+   "TIMEOUT",
+   "TIMEOUT",
+   "TIMEOUT",
+   "TIMEOUT",
+   "TIMEOUT",
+   "V:[]",
+   "TIMEOUT"
+  ],
+  "sample":[
+   "wrong_4_223",
+   "wrong_4_339",
+   "wrong_4_357"
+  ],
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_223",
+   "wrong_4_339",
+   "wrong_4_357"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":23,
+  "size":2,
+  "rare":true,
+  "signature":[
+   "V:('F', 19)",
+   "V:('M', 35)",
+   "V:('F', 18, 'M', 23, 'M', 30)",
+   "V:('F', 18, 'M', 23, 'M', 30)",
+   "V:('M', 23, 'M', 30)",
+   "V:()",
+   "V:('F', 76)"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_344",
+   "wrong_4_345"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":24,
+  "size":2,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('M', 17)]",
+   "V:[('M', 17)]",
+   "V:[('F', 18)]",
+   "V:[('F', 19)]",
+   "E:IndexError",
+   "V:[('M', 5)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_243",
+   "wrong_4_244"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":25,
+  "size":2,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('M', 35), ('M', 23), ('F', 18), ('M', 17), ('F', 19), ('M', 30)]",
+   "V:[('M', 30), ('F', 19), ('M', 17), ('F', 18), ('M', 23)]",
+   "V:[('M', 30), ('F', 19), ('F', 18), ('M', 23)]",
+   "V:[('M', 30), ('F', 19), ('M', 23)]",
+   "V:[]",
+   "V:[('F', 76), ('M', 5)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_034",
+   "wrong_4_262"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":26,
+  "size":2,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('M', 35), ('M', 23), ('M', 30), ('F', 19), ('F', 18), ('M', 17)]",
+   "V:[('M', 23), ('M', 30), ('F', 19), ('F', 18), ('M', 17)]",
+   "V:[('M', 23), ('M', 30), ('F', 19), ('F', 18)]",
+   "V:[('M', 23), ('M', 30), ('F', 19)]",
+   "V:[]",
+   "V:[('F', 76), ('M', 5)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_099",
+   "wrong_4_159"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":27,
+  "size":2,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('M', 35)]",
+   "V:[('M', 30)]",
+   "V:[('M', 30)]",
+   "V:[('M', 30)]",
+   "V:None",
+   "V:[('F', 76)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_073",
+   "wrong_4_184"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":28,
+  "size":2,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "E:IndexError",
+   "E:IndexError",
+   "E:IndexError",
+   "E:IndexError",
+   "V:[]",
+   "E:IndexError"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_212",
+   "wrong_4_222"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":29,
+  "size":2,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "E:ValueError",
+   "V:[]",
+   "V:[('F', 76), ('M', 5)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_251",
+   "wrong_4_253"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":30,
+  "size":2,
+  "rare":true,
+  "signature":[
+   "E:AttributeError",
+   "E:AttributeError",
+   "E:AttributeError",
+   "E:AttributeError",
+   "E:AttributeError",
+   "V:[]",
+   "E:AttributeError"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_165",
+   "wrong_4_166"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":31,
+  "size":2,
+  "rare":true,
+  "signature":[
+   "E:ValueError",
+   "E:ValueError",
+   "E:ValueError",
+   "E:ValueError",
+   "E:ValueError",
+   "E:UnboundLocalError",
+   "E:ValueError"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_134",
+   "wrong_4_135"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":32,
+  "size":2,
+  "rare":true,
+  "signature":[
+   "E:ValueError",
+   "E:ValueError",
+   "E:ValueError",
+   "E:ValueError",
+   "E:ValueError",
+   "V:None",
+   "E:ValueError"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_174",
+   "wrong_4_175"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":33,
+  "size":2,
+  "rare":true,
+  "signature":[
+   "V:None",
+   "E:AttributeError",
+   "E:AttributeError",
+   "E:AttributeError",
+   "E:AttributeError",
+   "V:[]",
+   "E:AttributeError"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_289",
+   "wrong_4_290"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":34,
+  "size":2,
+  "rare":true,
+  "signature":[
+   "V:None",
+   "V:None",
+   "V:None",
+   "V:None",
+   "V:None",
+   "E:IndexError",
+   "V:None"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_107",
+   "wrong_4_119"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":35,
+  "size":2,
+  "rare":true,
+  "signature":[
+   "V:[]",
+   "V:[]",
+   "V:[('M', 23), ('F', 19), ('M', 30)]",
+   "V:[('M', 23), ('F', 19), ('M', 30)]",
+   "V:[('M', 30)]",
+   "V:[]",
+   "V:[]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_225",
+   "wrong_4_226"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":36,
+  "size":2,
+  "rare":true,
+  "signature":[
+   "V:[]",
+   "V:[]",
+   "V:[]",
+   "V:[]",
+   "V:[]",
+   "V:[]",
+   "V:[]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_092",
+   "wrong_4_291"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":37,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:('F', 19)",
+   "V:('M', 17)",
+   "V:('M', 17)",
+   "V:('F', 18)",
+   "V:('F', 19)",
+   "E:IndexError",
+   "V:('M', 5)"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_241"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":38,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:('F', 19)",
+   "V:('M', 17, 'M', 30, 'F', 19, 'M', 23, 'F', 18, 'M', 35)",
+   "V:('M', 17, 'F', 19, 'F', 18, 'M', 23, 'M', 30)",
+   "V:('F', 19, 'F', 18, 'M', 23, 'M', 30)",
+   "V:('F', 19, 'M', 23, 'M', 30)",
+   "V:()",
+   "V:('M', 5, 'F', 76)"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_346"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":39,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:(('F', 19),)",
+   "V:(('M', 17), ('M', 30), ('F', 19), ('M', 23), ('F', 18), ('M', 35))",
+   "V:(('M', 17), ('F', 18), ('M', 23), ('F', 19), ('M', 30))",
+   "V:(('F', 18), ('M', 23), ('F', 19), ('M', 30))",
+   "V:(('F', 19), ('M', 23), ('M', 30))",
+   "E:IndexError",
+   "V:(('M', 5), ('F', 76))"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_122"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":40,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:(('F', 19),)",
+   "V:(('M', 35), ('F', 18), ('M', 23), ('F', 19), ('M', 30), ('M', 17))",
+   "V:(('M', 30), ('F', 19), ('M', 23), ('F', 18), ('M', 17))",
+   "V:(('M', 30), ('F', 19), ('M', 23), ('F', 18))",
+   "V:(('M', 30), ('M', 23), ('F', 19))",
+   "E:IndexError",
+   "V:(('F', 76), ('M', 5))"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_123"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":41,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:['F', 19]",
+   "V:['M', 17, 'F', 18, 'F', 19, 'M', 23, 'M', 30, 'M', 35]",
+   "V:['M', 17, 'F', 18, 'F', 19, 'M', 23, 'M', 30]",
+   "V:['F', 18, 'F', 19, 'M', 23, 'M', 30]",
+   "V:['F', 19, 'M', 23, 'M', 30]",
+   "V:[]",
+   "V:['M', 5, 'F', 76]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_053"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":42,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:['F', 19]",
+   "V:['M', 17, 'M', 30, 'F', 19, 'M', 23, 'F', 18, 'M', 35]",
+   "V:['M', 17, 'F', 19, 'F', 18, 'M', 23, 'M', 30]",
+   "V:['F', 19, 'F', 18, 'M', 23, 'M', 30]",
+   "V:['F', 19, 'M', 23, 'M', 30]",
+   "V:[]",
+   "V:['M', 5, 'F', 76]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_347"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":43,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:['F', 19]",
+   "V:['M', 17]",
+   "V:['M', 17]",
+   "V:['F', 18]",
+   "V:['F', 19]",
+   "E:IndexError",
+   "V:['M', 5]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_242"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":44,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19), ('F', 19)]",
+   "V:[('M', 35), ('M', 30), ('M', 23), ('F', 19), ('F', 18), ('M', 17), ('M', 17)]",
+   "V:[('M', 30), ('M', 23), ('F', 19), ('F', 18), ('M', 17), ('M', 17)]",
+   "V:[('M', 30), ('M', 23), ('F', 19), ('F', 18), ('F', 18)]",
+   "V:[('M', 30), ('M', 23), ('F', 19), ('F', 19)]",
+   "E:UnboundLocalError",
+   "V:[('F', 76), ('M', 5), ('M', 5)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_118"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":45,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('F', 18), ('F', 19), ('M', 17), ('M', 23), ('M', 30), ('M', 35)]",
+   "V:[('F', 18), ('F', 19), ('M', 17), ('M', 23), ('M', 30)]",
+   "V:[('F', 18), ('F', 19), ('M', 23), ('M', 30)]",
+   "V:[('F', 19), ('M', 23), ('M', 30)]",
+   "V:[]",
+   "V:[('F', 76), ('M', 5)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_307"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":46,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('F', 18), ('F', 19), ('M', 17), ('M', 23), ('M', 30), ('M', 35)]",
+   "V:[('F', 18), ('F', 19), ('M', 17), ('M', 23), ('M', 30)]",
+   "V:[('F', 18), ('F', 19), ('M', 23), ('M', 30)]",
+   "V:[('F', 19), ('M', 23), ('M', 30)]",
+   "V:[]",
+   "V:[('M', 5), ('F', 76)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_098"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":47,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('F', 18), ('M', 23), ('F', 19), ('M', 30), ('M', 17), ('M', 35)]",
+   "V:[('F', 18), ('F', 19), ('M', 23), ('M', 17), ('M', 30)]",
+   "V:[('F', 18), ('F', 19), ('M', 23), ('M', 30)]",
+   "V:[('F', 19), ('M', 23), ('M', 30)]",
+   "V:[]",
+   "V:[('M', 5), ('F', 76)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_278"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":48,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('F', 18), ('M', 23), ('M', 35), ('M', 17), ('M', 30), ('F', 19)]",
+   "V:[('F', 18), ('M', 23), ('M', 17), ('M', 30), ('F', 19)]",
+   "V:[('F', 19), ('M', 30), ('M', 23), ('F', 18)]",
+   "V:[('F', 19), ('M', 30), ('M', 23)]",
+   "V:[]",
+   "V:[('F', 76), ('M', 5)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_031"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":49,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('F', 19), ('F', 18), ('M', 17), ('M', 30), ('M', 23), ('M', 35)]",
+   "V:[('F', 19), ('F', 18), ('M', 17), ('M', 30), ('M', 23)]",
+   "V:[('F', 19), ('F', 18), ('M', 30), ('M', 23)]",
+   "V:[('F', 19), ('M', 30), ('M', 23)]",
+   "V:[]",
+   "V:[('F', 76), ('M', 5)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_144"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":50,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('M', 17), ('F', 18), ('F', 19), ('M', 23), ('M', 30), ('M', 35)]",
+   "E:UnboundLocalError",
+   "E:UnboundLocalError",
+   "E:UnboundLocalError",
+   "E:IndexError",
+   "V:[('M', 5), ('F', 76)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_335"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":51,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('M', 17), ('F', 18), ('M', 35), ('M', 23), ('F', 19), ('M', 30)]",
+   "V:[('M', 17), ('F', 18), ('M', 23), ('F', 19), ('M', 30)]",
+   "V:[('F', 18), ('M', 23), ('F', 19), ('M', 30)]",
+   "V:[('F', 19), ('M', 23), ('M', 30)]",
+   "E:IndexError",
+   "V:[('M', 5), ('F', 76)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_229"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":52,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('M', 17), ('M', 30), ('F', 19), ('M', 35), ('F', 18), ('M', 23)]",
+   "V:[('M', 23), ('F', 18), ('F', 19), ('M', 30), ('M', 17)]",
+   "V:[('M', 23), ('F', 18), ('F', 19), ('M', 30)]",
+   "V:[('M', 30), ('F', 19), ('M', 23)]",
+   "V:[]",
+   "V:[('M', 5), ('F', 76)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_029"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":53,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('M', 17, 'M', 30, 'F', 19, 'M', 23, 'F', 18, 'M', 35)]",
+   "V:[('M', 17, 'F', 19, 'F', 18, 'M', 23, 'M', 30)]",
+   "V:[('F', 19, 'F', 18, 'M', 23, 'M', 30)]",
+   "V:[('F', 19, 'M', 23, 'M', 30)]",
+   "V:[()]",
+   "V:[('M', 5, 'F', 76)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_348"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":54,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('M', 30), ('M', 23), ('F', 19), ('M', 35), ('F', 18), ('M', 17)]",
+   "V:[('M', 30), ('F', 19), ('M', 23), ('F', 18), ('M', 17)]",
+   "V:[('M', 30), ('F', 19), ('M', 23), ('F', 18)]",
+   "V:[('M', 30), ('M', 23), ('F', 19)]",
+   "E:IndexError",
+   "V:[('F', 76), ('M', 5)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_043"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":55,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('M', 30), ('M', 30), ('M', 30), ('M', 30), ('M', 30), ('M', 30), ('M', 30), ('M', 30), ('M', 23), ('M', 23), ('F', 19), ('F', 19), ('F', 18), ('F', 19), ('F', 19), ('M', 17), ('M', 17), ('M', 17), ('M', 17), ('M', 17), ('M', 17), ('M', 17), ('M', 17), ('M', 17), ('M', 17), ('M', 17), ('M', 17), ('M', 17), ('M', 17), ('M', 17), ('M', 35)]",
+   "V:[('M', 30), ('M', 30), ('M', 30), ('M', 23), ('F', 19), ('M', 17), ('M', 17), ('M', 17), ('M', 17), ('M', 17), ('F', 18)]",
+   "V:[('M', 30), ('M', 30), ('M', 30), ('M', 23), ('F', 19), ('F', 18)]",
+   "V:[('M', 30), ('M', 30), ('F', 19), ('M', 23)]",
+   "E:IndexError",
+   "V:[('M', 5), ('F', 76)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_020"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":56,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('M', 35), ('F', 18), ('M', 23), ('F', 19), ('M', 30), ('M', 17)]",
+   "V:[('F', 18), ('M', 23), ('F', 19), ('M', 30), ('M', 17)]",
+   "V:[('F', 18), ('M', 23), ('F', 19), ('M', 30)]",
+   "V:[('M', 23), ('F', 19), ('M', 30)]",
+   "E:IndexError",
+   "V:[('F', 76), ('M', 5)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_103"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":57,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('M', 35), ('F', 18), ('M', 23), ('F', 19), ('M', 30), ('M', 17)]",
+   "V:[('F', 18), ('M', 23), ('F', 19), ('M', 30), ('M', 17)]",
+   "V:[('M', 30), ('F', 19), ('M', 23), ('F', 18)]",
+   "V:[('M', 30), ('M', 23), ('F', 19)]",
+   "V:[]",
+   "V:[('F', 76), ('M', 5)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_056"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":58,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('M', 35), ('F', 18), ('M', 23), ('F', 19), ('M', 30), ('M', 17)]",
+   "V:[('M', 30), ('F', 19), ('M', 23), ('F', 18), ('M', 17)]",
+   "V:[('M', 30), ('F', 19), ('M', 23), ('F', 18)]",
+   "V:[('M', 30), ('M', 23), ('F', 19)]",
+   "E:IndexError",
+   "V:[('F', 76), ('M', 5)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_018"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":59,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('M', 35), ('F', 18), ('M', 23), ('F', 19), ('M', 30), ('M', 17)]",
+   "V:[('M', 30), ('M', 23), ('F', 18), ('F', 19), ('M', 17)]",
+   "V:[('M', 30), ('M', 23), ('F', 18), ('F', 19)]",
+   "V:[('M', 30), ('M', 23), ('F', 19)]",
+   "E:IndexError",
+   "V:[('F', 76), ('M', 5)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_230"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":60,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('M', 35), ('F', 18), ('M', 23), ('F', 19), ('M', 30), ('M', 17)]",
+   "V:[('M', 30), ('M', 23), ('F', 18), ('F', 19), ('M', 17)]",
+   "V:[('M', 30), ('M', 23), ('F', 18), ('F', 19)]",
+   "V:[('M', 30), ('M', 23), ('F', 19)]",
+   "V:[]",
+   "V:[('F', 76), ('M', 5)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_093"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":61,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('M', 35), ('F', 18), ('M', 23), ('F', 19), ('M', 30), ('M', 17)]",
+   "V:[('M', 30), ('M', 23), ('F', 19), ('F', 18), ('M', 17)]",
+   "V:[('M', 30), ('M', 23), ('F', 19), ('F', 18)]",
+   "V:[('M', 30), ('M', 23), ('F', 19)]",
+   "V:[]",
+   "V:[('F', 76), ('M', 5)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_010"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":62,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('M', 35), ('F', 18), ('M', 23), ('F', 19), ('M', 30), ('M', 17)]",
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "E:IndexError",
+   "V:[('F', 76), ('M', 5)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_124"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":63,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('M', 35), ('F', 18), ('M', 23), ('M', 30), ('M', 17), ('F', 19)]",
+   "V:[('M', 23), ('F', 18), ('M', 30), ('M', 17), ('F', 19)]",
+   "V:[('M', 23), ('F', 18), ('F', 19), ('M', 30)]",
+   "V:[('M', 30), ('F', 19), ('M', 23)]",
+   "V:[]",
+   "V:[('M', 5), ('F', 76)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_030"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":64,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('M', 35), ('M', 23), ('F', 19), ('M', 30), ('F', 18), ('M', 17)]",
+   "V:[('M', 23), ('F', 19), ('M', 30), ('F', 18), ('M', 17)]",
+   "V:[('M', 23), ('F', 19), ('M', 30), ('F', 18)]",
+   "V:[('M', 23), ('M', 30), ('F', 19)]",
+   "V:[]",
+   "V:[('F', 76), ('M', 5)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_279"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":65,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('M', 35), ('M', 23), ('M', 30), ('F', 18), ('F', 19), ('M', 17)]",
+   "V:[('M', 23), ('M', 30), ('F', 18), ('F', 19), ('M', 17)]",
+   "V:[('M', 23), ('M', 30), ('F', 18), ('F', 19)]",
+   "V:[('M', 30), ('M', 23), ('F', 19)]",
+   "V:[]",
+   "V:[('F', 76), ('M', 5)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_052"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":66,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('M', 35), ('M', 30), ('M', 23), ('F', 18), ('M', 17)]",
+   "V:[('M', 30), ('M', 23), ('F', 19), ('F', 18), ('M', 17)]",
+   "V:[('M', 30), ('M', 23), ('F', 19), ('F', 18)]",
+   "V:[('M', 30), ('M', 23), ('F', 19)]",
+   "E:IndexError",
+   "V:[('F', 76), ('M', 5)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_204"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":67,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('M', 35), ('M', 30), ('M', 23), ('F', 19), ('F', 18), ('M', 17)]",
+   "V:[('M', 23), ('M', 30), ('F', 19), ('F', 18), ('M', 17)]",
+   "V:[('M', 30), ('M', 23), ('F', 19), ('F', 18)]",
+   "V:[('M', 30), ('M', 23), ('F', 19)]",
+   "V:[]",
+   "V:[('F', 76), ('M', 5)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_009"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":68,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('M', 35), ('M', 30), ('M', 23), ('F', 19), ('F', 18), ('M', 17)]",
+   "V:[('M', 30), ('M', 23), ('F', 19), ('F', 18), ('M', 17)]",
+   "V:[('M', 30), ('M', 23), ('F', 19), ('F', 18)]",
+   "V:[('M', 30), ('M', 23), ('F', 19)]",
+   "E:UnboundLocalError",
+   "V:[('F', 76), ('M', 5)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_205"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":69,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('M', 35), ('M', 30), ('M', 23), ('M', 17), ('F', 19), ('F', 18)]",
+   "V:[('M', 30), ('M', 23), ('M', 17), ('F', 19), ('F', 18)]",
+   "V:[('M', 30), ('M', 23), ('F', 19), ('F', 18)]",
+   "V:[('M', 30), ('M', 23), ('F', 19)]",
+   "E:IndexError",
+   "V:[('M', 5), ('F', 76)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_113"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":70,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('M', 35), ('M', 30), ('M', 23), ('M', 17), ('F', 19), ('F', 18)]",
+   "V:[('M', 30), ('M', 23), ('M', 17), ('F', 19), ('F', 18)]",
+   "V:[('M', 30), ('M', 23), ('F', 19), ('F', 18)]",
+   "V:[('M', 30), ('M', 23), ('F', 19)]",
+   "V:[]",
+   "V:[('F', 76), ('M', 5)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_101"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":71,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('M', 35), ('M', 30), ('M', 23)]",
+   "V:[('M', 30), ('M', 23), ('F', 19)]",
+   "V:[('M', 30), ('M', 23)]",
+   "V:[('M', 30), ('M', 23)]",
+   "V:[]",
+   "V:[('F', 76)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_321"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":72,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('M', 35), ('M', 30)]",
+   "V:[('M', 30)]",
+   "V:[('M', 30)]",
+   "V:[('M', 30)]",
+   "V:[]",
+   "V:[('F', 76), ('M', 5)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_297"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":73,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('M', 35), ('M', 35), ('M', 35), ('M', 35), ('M', 35), ('M', 35)]",
+   "V:[('F', 18), ('F', 18), ('F', 18), ('F', 18), ('F', 18)]",
+   "V:[('F', 18), ('F', 18), ('F', 18), ('F', 18)]",
+   "V:[('M', 23), ('M', 23), ('M', 23)]",
+   "V:[]",
+   "V:[('F', 76), ('F', 76)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_143"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":74,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('M', 35), ('M', 35), ('M', 35), ('M', 35), ('M', 35), ('M', 35)]",
+   "V:[('M', 23), ('F', 19), ('F', 19), ('F', 19), ('F', 19)]",
+   "V:[('M', 30), ('M', 30), ('M', 30), ('M', 30)]",
+   "V:[('M', 30), ('M', 30), ('M', 30)]",
+   "V:[]",
+   "V:[('F', 76), ('F', 76)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_008"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":75,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('M', 35), ('M', 35), ('M', 35), ('M', 35), ('M', 35), ('M', 35)]",
+   "V:[('M', 30), ('M', 30)]",
+   "V:[('M', 30), ('M', 23), ('M', 23)]",
+   "V:[('M', 30), ('M', 23), ('M', 23)]",
+   "V:[]",
+   "V:[('F', 76), ('F', 76)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_258"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":76,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('M', 35), [('M', 30), [('M', 30), [('M', 30), [('M', 30), [('M', 17)]]]]]]",
+   "V:[('M', 30), [('M', 30), [('M', 30), [('M', 30), [('M', 17)]]]]]",
+   "V:[('M', 30), [('M', 30), [('M', 30), [('M', 30)]]]]",
+   "V:[('M', 30), [('M', 30), [('M', 30)]]]",
+   "V:[]",
+   "V:[('F', 76), [('M', 5)]]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_236"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":77,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "V:[('M', 35)]",
+   "V:[('M', 30)]",
+   "V:[('M', 30)]",
+   "V:[('M', 30)]",
+   "V:[]",
+   "V:[('M', 5)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_224"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":78,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "E:IndexError",
+   "E:IndexError",
+   "V:[('M', 30), ('M', 23), ('M', 30), ('F', 19)]",
+   "E:IndexError",
+   "V:[]",
+   "E:IndexError"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_007"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":79,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "E:IndexError",
+   "E:IndexError",
+   "E:IndexError",
+   "V:[('M', 30), ('M', 23), ('F', 19)]",
+   "E:IndexError",
+   "V:[('F', 76), ('M', 5)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_201"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":80,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "E:NameError",
+   "E:NameError",
+   "E:NameError",
+   "E:NameError",
+   "V:[]",
+   "E:NameError"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_137"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":81,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "E:TypeError",
+   "E:TypeError",
+   "V:[('F', 18), ('M', 23), ('F', 19), ('M', 30)]",
+   "E:TypeError",
+   "E:IndexError",
+   "E:TypeError"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_228"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":82,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "V:[]",
+   "E:IndexError"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_302"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":83,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[('F', 19)]",
+   "E:ValueError",
+   "E:ValueError",
+   "E:ValueError",
+   "E:ValueError",
+   "V:[]",
+   "V:[('F', 76), ('M', 5)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_249"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":84,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[[('F', 19)]]",
+   "V:[[('F', 19), ('M', 30), ('F', 18), ('M', 17), ('M', 23), ('M', 35)]]",
+   "V:[[('F', 19), ('M', 30), ('F', 18), ('M', 17), ('M', 23)]]",
+   "V:[[('M', 30), ('F', 18), ('F', 19), ('M', 23)]]",
+   "V:[[('M', 30), ('F', 19), ('M', 23)]]",
+   "V:[[]]",
+   "V:[[('M', 5), ('F', 76)]]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_257"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":85,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "E:AttributeError",
+   "E:AttributeError",
+   "E:AttributeError",
+   "E:AttributeError",
+   "E:AttributeError",
+   "E:AttributeError",
+   "E:AttributeError"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_028"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":86,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "E:IndexError",
+   "E:IndexError",
+   "E:IndexError",
+   "E:IndexError",
+   "E:IndexError",
+   "E:IndexError",
+   "E:IndexError"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_194"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":87,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "E:IndexError",
+   "E:IndexError",
+   "E:TypeError",
+   "E:TypeError",
+   "E:IndexError",
+   "V:[]",
+   "E:IndexError"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_252"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":88,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "E:RecursionError",
+   "E:RecursionError",
+   "E:RecursionError",
+   "E:RecursionError",
+   "E:RecursionError",
+   "E:RecursionError",
+   "E:RecursionError"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_088"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":89,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "E:IndexError",
+   "E:TypeError"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_102"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":90,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "V:None",
+   "E:TypeError"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_274"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":91,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "E:UnboundLocalError",
+   "E:UnboundLocalError",
+   "E:ValueError",
+   "E:ValueError",
+   "E:ValueError",
+   "V:[]",
+   "E:UnboundLocalError"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_011"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":92,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "E:ValueError",
+   "E:TypeError",
+   "E:NameError",
+   "E:ValueError",
+   "E:TypeError",
+   "V:None",
+   "E:NameError"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_266"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":93,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "E:ValueError",
+   "E:TypeError",
+   "E:ValueError",
+   "E:ValueError",
+   "E:TypeError",
+   "V:[]",
+   "E:ValueError"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_233"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":94,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "E:ValueError",
+   "E:ValueError",
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "E:IndexError",
+   "E:ValueError"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_136"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":95,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "E:ValueError",
+   "E:ValueError",
+   "E:TypeError",
+   "E:TypeError",
+   "E:ValueError",
+   "V:None",
+   "E:ValueError"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_179"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":96,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "E:ValueError",
+   "E:ValueError",
+   "E:ValueError",
+   "E:ValueError",
+   "E:ValueError",
+   "E:IndexError",
+   "E:ValueError"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_146"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":97,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "LOADERR",
+   "LOADERR",
+   "LOADERR",
+   "LOADERR",
+   "LOADERR",
+   "LOADERR",
+   "LOADERR"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_218"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":98,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:()",
+   "V:()",
+   "V:()",
+   "V:()",
+   "V:()",
+   "V:()",
+   "V:()"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_163"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":99,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:<built-in method reverse of list object at 0x7f7a82603b40>",
+   "V:<built-in method reverse of list object at 0x7f7a8265d780>",
+   "V:<built-in method reverse of list object at 0x7f7a82603b40>",
+   "V:<built-in method reverse of list object at 0x7f7a8265d780>",
+   "V:<built-in method reverse of list object at 0x7f7a82603b40>",
+   "V:<built-in method reverse of list object at 0x7f7a8265d780>",
+   "V:<built-in method reverse of list object at 0x7fcd4ee67b40>"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_154"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":100,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:<built-in method reverse of list object at 0x7f96b6eefb40>",
+   "V:<built-in method reverse of list object at 0x7f96b6f45780>",
+   "V:<built-in method reverse of list object at 0x7f96b6eefb40>",
+   "V:<built-in method reverse of list object at 0x7f96b6f45780>",
+   "V:<built-in method reverse of list object at 0x7f96b6eefb40>",
+   "V:<built-in method reverse of list object at 0x7f96b6f45780>",
+   "V:<built-in method reverse of list object at 0x7fc0db123b40>"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_151"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":101,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:<built-in method reverse of list object at 0x7fc80ab73b40>",
+   "V:<built-in method reverse of list object at 0x7fc80abcd780>",
+   "V:<built-in method reverse of list object at 0x7fc80ab73b40>",
+   "V:<built-in method reverse of list object at 0x7fc80abcd780>",
+   "V:<built-in method reverse of list object at 0x7fc80ab73b40>",
+   "V:<built-in method reverse of list object at 0x7fc80abcd780>",
+   "V:<built-in method reverse of list object at 0x7f5de9a3fb40>"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_170"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":102,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:None",
+   "E:IndexError",
+   "E:IndexError",
+   "V:None",
+   "V:None",
+   "V:None",
+   "E:IndexError"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_334"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":103,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:None",
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "V:None",
+   "E:TypeError"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_333"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":104,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[]",
+   "V:(('M', 17), ('M', 35))",
+   "V:(('M', 17), ('F', 18))",
+   "V:(('F', 18), ('M', 30))",
+   "V:(('M', 23), ('M', 30))",
+   "E:IndexError",
+   "V:(('M', 5), ('F', 76))"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_121"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":105,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[]",
+   "V:[('F', 18), ('F', 18), ('F', 18), ('F', 18), ('F', 18)]",
+   "V:[('F', 18), ('F', 18), ('F', 18), ('F', 18)]",
+   "V:[('F', 18), ('F', 18), ('F', 18)]",
+   "V:[('F', 19), ('F', 19)]",
+   "E:IndexError",
+   "V:[('F', 76)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_246"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":106,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[]",
+   "V:[('F', 18), ('F', 18), ('F', 18), ('F', 18), ('M', 17)]",
+   "V:[('F', 18), ('F', 18), ('F', 18), ('M', 17)]",
+   "V:[('F', 18), ('F', 18), ('F', 18)]",
+   "V:[('F', 19), ('F', 19)]",
+   "E:IndexError",
+   "V:[('M', 5)]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_245"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":107,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[]",
+   "V:(17, 35)",
+   "V:(17, 18)",
+   "V:(18, 30)",
+   "V:(23, 30)",
+   "E:IndexError",
+   "V:(5, 76)"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_120"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":108,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[]",
+   "V:[]",
+   "V:[]",
+   "V:[]",
+   "V:[]",
+   "V:None",
+   "V:[]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_4_325"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ }
+]

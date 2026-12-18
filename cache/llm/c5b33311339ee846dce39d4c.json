@@ -1,0 +1,5 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "schema": "PatternReply",
+ "reply": "{\n  \"likely_cause\": \"The code modifies the list in place or prints the result instead of using a return statement, causing the function to implicitly return None.\",\n  \"evidence_test\": \"sort_age([('F', 76), ('M', 5)])\",\n  \"confidence\": \"high\",\n  \"hint\": \"Your function currently runs through all the sorting steps, but it forgets to hand the final sorted list back to whoever called it. Try running the function with a small list of people and check what value it actually evaluates to. What statement does a Python function need to use in order to send a result back?\",\n  \"try_this\": \"sort_age([('F', 76), ('M', 5)])\",\n  \"question\": \"What does your function evaluate to when you call it, and is it returning the sorted list or just None?\"\n}"
+}
