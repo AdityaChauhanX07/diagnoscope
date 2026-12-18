@@ -3,7 +3,8 @@
 Runs every attempt on the original tests, groups the buggy ones by behavior,
 and, where hand labels exist, shows which labeled mistakes share each group.
 Gate 1 passes for a question if at least 3 groups hold 8+ attempts and at
-least 2 of those mix labeled attempts from 2+ different patterns.
+least 2 of those mix labeled attempts from 2+ different patterns. Where
+eval/causes.csv recodes the labels by cause, the gate is shown on both.
 
     python scripts/run_baseline.py 3 5
 """
@@ -32,9 +33,26 @@ args = parser.parse_args()
 if not args.local:
     os.environ["DIAGNOSCOPE_SANDBOX"] = "docker"
 
-labels_path = ROOT / "eval" / "labels.csv"
-labels = pd.read_csv(labels_path) if labels_path.exists() else pd.DataFrame(columns=["program_id"])
-labels = labels[labels.get("label", pd.Series(dtype=str)) != "unsure"]
+
+def read_codes(name, column):
+    path = ROOT / "eval" / name
+    if not path.exists():
+        return pd.DataFrame(columns=["program_id", column])
+    codes = pd.read_csv(path)
+    return codes.loc[codes[column] != "unsure", ["program_id", column]]
+
+
+# Gate 1 is judged on the original labels. Cause codes (eval/causes.csv) were
+# written later and are reported alongside, never in place of them.
+codes = read_codes("labels.csv", "label").merge(
+    read_codes("causes.csv", "cause"), on="program_id", how="left"
+)
+
+
+def gate(large, column):
+    mixed = sum(1 for s in large if len(s[column]) > 1)
+    return {"pass": len(large) >= 3 and mixed >= 2, "large": len(large), "mixed": mixed}
+
 
 for number in args.questions:
     question = load_question(number)
@@ -51,37 +69,37 @@ for number in args.questions:
     keys = signatures(runs[~runs.program_id.isin(correct_ids)], calls)
     passes = keys.map(tuple(expected).__eq__)
     passing = sorted(keys.index[passes])
-    groups = number_groups(keys[~passes])
-    groups = groups.merge(labels[["program_id", "label"]], on="program_id", how="left")
+    groups = number_groups(keys[~passes]).merge(codes, on="program_id", how="left")
+    has_causes = groups.cause.notna().any()
 
     summary = []
     for g, members in groups.groupby("group"):
-        counts = members.label.value_counts()
+        labels = members.label.value_counts()
         summary.append(
             {
                 "group": int(g),
                 "size": len(members),
-                "labeled": int(counts.sum()),
-                "patterns": counts.to_dict(),
-                "mixed": len(counts) > 1,
+                "labeled": int(labels.sum()),
+                "patterns": labels.to_dict(),
+                "causes": members.cause.value_counts().to_dict(),
                 "signature": list(members.signature.iloc[0]),
             }
         )
     large = [s for s in summary if s["size"] >= LARGE]
-    mixed = [s for s in large if s["mixed"]]
-    gate = len(large) >= 3 and len(mixed) >= 2
+    on_labels = gate(large, "patterns")
+    on_causes = gate(large, "causes") if has_causes else None
 
     out = ROOT / "results" / f"q{number}" / "baseline"
     out.mkdir(parents=True, exist_ok=True)
-    groups.drop(columns="label").to_parquet(out / "groups.parquet", index=False)
+    groups.drop(columns=["label", "cause"]).to_parquet(out / "groups.parquet", index=False)
     census = {
         "question": number,
         "distinct_tests": len(calls),
         "buggy": len(groups),
         "groups": len(summary),
         "large_groups": len(large),
-        "mixed_large_groups": len(mixed),
-        "gate_1": gate,
+        "gate_1": on_labels,
+        "gate_1_causes": on_causes,
         "correct_disagreeing": off,
         "wrong_but_passing": passing,
         "summary": summary,
@@ -94,5 +112,12 @@ for number in args.questions:
     print(f"  attempts filed as wrong that pass every test (left out): {len(passing)}")
     for s in large:
         mix = ", ".join(f"{k} {v}" for k, v in s["patterns"].items()) or "no labels"
+        if has_causes:
+            mix += "  |  " + (", ".join(f"{k} {v}" for k, v in s["causes"].items()) or "-")
         print(f"  group {s['group']:>3}  size {s['size']:>4}  {mix}")
-    print(f"  Gate 1: {'pass' if gate else 'fail'} ({len(large)} large, {len(mixed)} mixed)")
+    for name, result in [("labels", on_labels), ("causes", on_causes)]:
+        if result:
+            verdict = "pass" if result["pass"] else "fail"
+            print(
+                f"  Gate 1 on {name}: {verdict} ({result['large']} large, {result['mixed']} mixed)"
+            )
