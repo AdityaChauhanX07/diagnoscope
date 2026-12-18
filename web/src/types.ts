@@ -94,6 +94,29 @@ export interface Banned {
   lookalikes: number;
 }
 
+export interface HintRating {
+  group: number;
+  size: number;
+  rating: "correct" | "partly" | "wrong";
+  note: string;
+}
+
+export interface RunTime {
+  engine: number;
+  patterns: number;
+}
+
+export interface Cost {
+  usd: number;
+  // No uncached run was measured; usd comes from the cached run's reply sizes.
+  estimated: boolean;
+  calls: Record<string, number>;
+  seconds: RunTime | null;
+  cachedSeconds: RunTime | null;
+  prices: Record<string, { input: number; output: number }>;
+  measured: string;
+}
+
 export interface Scores {
   precision: number;
   recall: number;
@@ -143,4 +166,6 @@ export interface QuestionData {
   // Source of every grouped attempt, by id.
   sources: Record<string, string>;
   evaluation: Evaluation | null;
+  hintRatings: HintRating[] | null;
+  cost: Cost | null;
 }

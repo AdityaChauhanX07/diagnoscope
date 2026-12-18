@@ -1,7 +1,18 @@
 import { useState } from "react";
+import { Link } from "react-router";
 import { BarChart, LineChart, type Series } from "../components/Charts";
 import { plural, score, SOURCE_NAMES } from "../format";
-import { METHODS, type MethodId, type MethodResult, type Scores, type Source } from "../types";
+import {
+  METHODS,
+  type Cost,
+  type HintRating,
+  type MethodId,
+  type MethodResult,
+  type Pattern,
+  type RunTime,
+  type Scores,
+  type Source,
+} from "../types";
 import { useData } from "./QuestionLayout";
 
 type Scheme = "causes" | "labels";
@@ -50,15 +61,52 @@ const resolvedCount = (s: Scores) => (Array.isArray(s.resolved) ? s.resolved.len
 
 const count = (x: number) => (Number.isInteger(x) ? String(x) : x.toFixed(1));
 
+const RATINGS = {
+  correct: { text: "correct", tone: "good" },
+  partly: { text: "partly right", tone: "warning" },
+  wrong: { text: "wrong", tone: "critical" },
+} as const;
+
+const attempts = (ratings: HintRating[]) => ratings.reduce((sum, r) => sum + r.size, 0);
+
+const total = (t: RunTime) => t.engine + t.patterns;
+
+const duration = (seconds: number) =>
+  seconds < 90 ? `${Math.round(seconds)} s` : `${(seconds / 60).toFixed(1)} min`;
+
+const DATE = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
+
 export function Evaluation() {
   const data = useData();
   const [scheme, setScheme] = useState<Scheme>("causes");
   const evaluation = data.evaluation;
+  const extras = (
+    <>
+      {data.hintRatings && (
+        <HintRatings ratings={data.hintRatings} patterns={data.patterns} question={data.question} />
+      )}
+      {data.cost && <RunCost cost={data.cost} />}
+    </>
+  );
 
   if (!evaluation) {
+    if (!data.hintRatings && !data.cost) {
+      return (
+        <div className="page">
+          <p className="empty">This assignment hasn't been evaluated against hand labels yet.</p>
+        </div>
+      );
+    }
     return (
       <div className="page">
-        <p className="empty">This assignment hasn't been evaluated against hand labels yet.</p>
+        <header className="page-head">
+          <p className="eyebrow">Question {data.question} · Evaluation</p>
+          <h1>How good are the drafts, and what does a run cost?</h1>
+          <p className="lede">
+            This assignment's attempts weren't labeled by hand, so its groups aren't scored here.
+          </p>
+        </header>
+        {extras}
       </div>
     );
   }
@@ -115,31 +163,29 @@ export function Evaluation() {
 
       {engine && baseline && (
         <div className="stats">
-          <div className="stat">
-            <div className="stat-label">Pairwise F1, original tests</div>
-            <div className="stat-value">{score(baseline.scores.f1)}</div>
-            <div className="stat-note">{baseline.result.groups} groups</div>
-          </div>
-          <div className="stat">
-            <div className="stat-label">Pairwise F1, {METHOD_INFO[engine.id].name}</div>
-            <div className="stat-value">{score(engine.scores.f1)}</div>
-            <div className="stat-note">
-              {engine.result.groups} groups, {plural(engine.result.tests_added, "test")} added
-            </div>
-          </div>
-          <div className="stat">
-            <div className="stat-label">Mixed groups resolved</div>
-            <div className="stat-value">
-              {baseline.scores.mixed.length
+          <Stat
+            label="Pairwise F1, original tests"
+            value={score(baseline.scores.f1)}
+            note={`${baseline.result.groups} groups`}
+          />
+          <Stat
+            label={`Pairwise F1, ${METHOD_INFO[engine.id].name}`}
+            value={score(engine.scores.f1)}
+            note={`${engine.result.groups} groups, ${plural(engine.result.tests_added, "test")} added`}
+          />
+          <Stat
+            label="Mixed groups resolved"
+            value={
+              baseline.scores.mixed.length
                 ? `${count(resolvedCount(engine.scores))} of ${baseline.scores.mixed.length}`
-                : "None to resolve"}
-            </div>
-            <div className="stat-note">
-              {baseline.scores.mixed.length
+                : "None to resolve"
+            }
+            note={
+              baseline.scores.mixed.length
                 ? "large groups holding more than one label"
-                : "no large group holds more than one label"}
-            </div>
-          </div>
+                : "no large group holds more than one label"
+            }
+          />
         </div>
       )}
 
@@ -195,6 +241,18 @@ export function Evaluation() {
       {engine?.result.candidates && (
         <Candidates result={engine.result} name={METHOD_INFO[engine.id].name} />
       )}
+
+      {extras}
+    </div>
+  );
+}
+
+function Stat({ label, value, note }: { label: string; value: string; note: string }) {
+  return (
+    <div className="stat">
+      <div className="stat-label">{label}</div>
+      <div className="stat-value">{value}</div>
+      <div className="stat-note">{note}</div>
     </div>
   );
 }
@@ -299,6 +357,127 @@ function Candidates({ result, name }: { result: MethodResult; name: string }) {
         ))}
       </dl>
       <p className="small muted">Stopped: {result.stop_reason}.</p>
+    </section>
+  );
+}
+
+function HintRatings({
+  ratings,
+  patterns,
+  question,
+}: {
+  ratings: HintRating[];
+  patterns: Pattern[];
+  question: number;
+}) {
+  const causes = new Map(patterns.map((p) => [p.group, p.likely_cause]));
+  const drafted = patterns.filter((p) => p.likely_cause).length;
+  const rated = (rating: HintRating["rating"]) => ratings.filter((r) => r.rating === rating);
+  const correct = rated("correct");
+  return (
+    <section className="card" aria-labelledby="hints">
+      <div className="card-head">
+        <div>
+          <h2 id="hints">Drafted hints, rated by hand</h2>
+          <p className="muted small">
+            {ratings.length === drafted
+              ? "Every drafted group."
+              : `The ${ratings.length} largest of ${drafted} drafted groups.`}{" "}
+            One rater read each drafted cause and hint next to two of the group's attempts and their
+            hand labels.
+          </p>
+        </div>
+      </div>
+      <div className="stats">
+        <Stat
+          label="Rated correct"
+          value={`${correct.length} of ${ratings.length}`}
+          note={`${rated("partly").length} partly right, ${rated("wrong").length} wrong`}
+        />
+        <Stat
+          label="Attempts under a correct hint"
+          value={`${attempts(correct)} of ${attempts(ratings)}`}
+          note="in the rated groups"
+        />
+      </div>
+      <ul className="ratings">
+        {ratings.map((r) => {
+          const cause = causes.get(r.group);
+          return (
+            <li key={r.group}>
+              <div className="toolbar">
+                <Link to={`/q/${question}/patterns#group-${r.group}`}>Group {r.group}</Link>
+                <span className="badge">{plural(r.size, "attempt")}</span>
+                <span className={`badge ${RATINGS[r.rating].tone}`}>{RATINGS[r.rating].text}</span>
+              </div>
+              {cause && (
+                <p className="small">
+                  <span className="muted">Drafted cause: </span>
+                  {cause}
+                </p>
+              )}
+              {r.note && <p className="small muted">Rater's note: {r.note}</p>}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+function RunCost({ cost }: { cost: Cost }) {
+  const calls = Object.values(cost.calls).reduce((a, b) => a + b, 0);
+  return (
+    <section className="card" aria-labelledby="cost">
+      <div className="card-head">
+        <div>
+          <h2 id="cost">What a run costs</h2>
+          <p className="muted small">
+            Every Gemini call in a full run: proposing inputs, then drafting each group's cause and
+            hint. Measured {DATE.format(new Date(cost.measured))} at list prices.
+          </p>
+        </div>
+      </div>
+      <div className="stats">
+        <Stat
+          label="Gemini cost"
+          value={`$${cost.usd.toFixed(2)}`}
+          note={`${plural(calls, "call")}${cost.estimated ? ", estimated" : ""}`}
+        />
+        <Stat
+          label="Run with nothing cached"
+          value={cost.seconds ? duration(total(cost.seconds)) : "Not measured"}
+          note={
+            cost.seconds
+              ? "almost all of it waiting on Gemini"
+              : "skipped to save the daily free quota"
+          }
+        />
+        {cost.cachedSeconds && (
+          <Stat
+            label="Rerun from the cache"
+            value={duration(total(cost.cachedSeconds))}
+            note="same results, no calls"
+          />
+        )}
+      </div>
+      <ul className="cost-notes small muted">
+        {Object.entries(cost.calls).map(([model, n]) => {
+          const price = cost.prices[model];
+          return (
+            <li key={model}>
+              <code>{model}</code>: {plural(n, "call")}, ${price.input.toFixed(2)} per million input
+              tokens and ${price.output.toFixed(2)} per million output tokens, thinking included
+            </li>
+          );
+        })}
+      </ul>
+      {cost.estimated && (
+        <p className="small muted">
+          Estimated from the size of this assignment's cached replies, using the tokens per
+          character measured on the uncached runs.
+        </p>
+      )}
     </section>
   );
 }

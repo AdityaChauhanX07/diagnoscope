@@ -1340,3 +1340,26 @@ details.disclosure > summary::-webkit-details-marker {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+.ratings {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+
+.ratings li {
+  display: grid;
+  gap: 4px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.ratings p {
+  margin: 0;
+  max-width: 760px;
+}
+
+.cost-notes {
+  margin: 14px 0 6px;
+  padding-left: 18px;
+}
