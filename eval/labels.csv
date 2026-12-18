@@ -1,74 +1,74 @@
 question,program_id,label,note
-3,wrong_3_004,unsure,u
-3,wrong_3_013,unsure,u
-3,wrong_3_014,unsure,u
-3,wrong_3_016,unsure,u
-3,wrong_3_017,unsure,u
-3,wrong_3_023,unsure,u
-3,wrong_3_024,unsure,u
-3,wrong_3_036,unsure,u
-3,wrong_3_041,unsure,u
-3,wrong_3_045,unsure,u
-3,wrong_3_048,unsure,u
-3,wrong_3_050,unsure,u
-3,wrong_3_053,unsure,u
-3,wrong_3_058,unsure,u
-3,wrong_3_064,unsure,u
-3,wrong_3_072,unsure,u
-3,wrong_3_080,unsure,u
-3,wrong_3_082,unsure,u
-3,wrong_3_099,unsure,u
-3,wrong_3_102,unsure,u
-3,wrong_3_111,unsure,u
-3,wrong_3_112,unsure,uu
-3,wrong_3_113,unsure,uu
-3,wrong_3_115,unsure,u
-3,wrong_3_117,unsure,u
-3,wrong_3_120,unsure,u
-3,wrong_3_126,unsure,
-3,wrong_3_136,unsure,uu
-3,wrong_3_141,unsure,u
-3,wrong_3_143,unsure,u
-3,wrong_3_151,unsure,u
-3,wrong_3_173,unsure,u
-3,wrong_3_175,unsure,u
-3,wrong_3_177,unsure,u
-3,wrong_3_184,unsure,u
-3,wrong_3_186,unsure,u
-3,wrong_3_194,unsure,
-3,wrong_3_195,unsure,u
-3,wrong_3_215,unsure,u
-3,wrong_3_217,unsure,u
-3,wrong_3_230,unsure,u
-3,wrong_3_236,unsure,u
-3,wrong_3_259,unsure,u
-3,wrong_3_275,unsure,u
-3,wrong_3_280,unsure,u
-3,wrong_3_283,unsure,u
-3,wrong_3_288,unsure,u
-3,wrong_3_296,unsure,u
-3,wrong_3_302,unsure,u
-3,wrong_3_303,unsure,u
-5,wrong_5_001,unsure,u
-5,wrong_5_004,unsure,u
-5,wrong_5_005,unsure,u
-5,wrong_5_012,unsure,u
-5,wrong_5_014,unsure,u
-5,wrong_5_015,unsure,u
-5,wrong_5_018,unsure,u
-5,wrong_5_020,unsure,u
-5,wrong_5_021,unsure,u
-5,wrong_5_026,unsure,u
-5,wrong_5_028,unsure,u
-5,wrong_5_029,unsure,u
-5,wrong_5_030,unsure,u
-5,wrong_5_032,unsure,u
-5,wrong_5_036,unsure,uu
-5,wrong_5_044,unsure,u
-5,wrong_5_054,unsure,u
-5,wrong_5_055,unsure,u
-5,wrong_5_058,unsure,
-5,wrong_5_065,unsure,u
+3,wrong_3_004,crash,Variable name typo: new_list instead of new_lst.
+3,wrong_3_013,crash,Adding an integer to a list causes a TypeError.
+3,wrong_3_014,crash,list(i) raises a TypeError when i is an integer.
+3,wrong_3_016,crash,"while j < i can remove more occurrences than exist, causing a ValueError."
+3,wrong_3_017,crash,"j is referenced before assignment in range(j+1, len(lst))"
+3,wrong_3_023,crash,list1 += i raises a TypeError for non-iterable elements such as integers.
+3,wrong_3_024,order-lost,"Returns a set instead of a list, losing the original element order."
+3,wrong_3_036,crash,"output == [] compares instead of initializing, causing a NameError."
+3,wrong_3_041,order-lost,Converting to a set removes duplicates but does not preserve the original element order.
+3,wrong_3_045,order-lost,list(set(lst)) removes duplicates but does not guarantee the original order.
+3,wrong_3_048,crash,"new = new.append(x) assigns None to new, causing an error in subsequent iterations."
+3,wrong_3_050,order-lost,lst.sort() changes the original element order before removing duplicates
+3,wrong_3_053,keeps-last,"lst.remove(num) removes the first occurrence, leaving the last occurrence instead"
+3,wrong_3_058,other,Returns an OrderedDict instead of the required list.
+3,wrong_3_064,crash,"new_lst = lst[0] initializes a single element instead of a list, causing a TypeError during membership checking for integers"
+3,wrong_3_072,crash,"append() returns None, so assigning it to newlst causes a TypeError on the next membership check."
+3,wrong_3_080,lost-result,Correctly builds new_lst but returns the original lst instead.
+3,wrong_3_082,partial-dedup,Removes repetitions of the first element but leaves duplicates of other elements due to the premature return.
+3,wrong_3_099,crash,"st is undefined in the loop, causing a NameError."
+3,wrong_3_102,order-lost,Missing parentheses in the final lst.reverse leave the result in reversed order
+3,wrong_3_111,partial-dedup,"x != final compares an element with the entire list instead of checking membership, allowing duplicates to remain"
+3,wrong_3_112,crash,answer += i raises a TypeError when i is an integer because it is not iterable
+3,wrong_3_113,lost-result,Prints the modified list instead of returning it
+3,wrong_3_115,order-lost,Using set() removes duplicates without preserving the original order.
+3,wrong_3_117,crash,newlist += i raises a TypeError when i is an integer
+3,wrong_3_120,crash,"Uses element values as indices in lst[i], which can cause an IndexError"
+3,wrong_3_126,other,Returns a tuple instead of a list and also fails on empty input
+3,wrong_3_136,crash,"Iterates over the built-in list type instead of lst, causing a TypeError"
+3,wrong_3_141,crash,result += lst[i] raises a TypeError when the element is an integer
+3,wrong_3_143,lost-result,"Missing a final return lst when no duplicates remain, causing the function to return None"
+3,wrong_3_151,crash,"Uses the undefined variable x instead of ele, causing a NameError"
+3,wrong_3_173,mutate-while-iterating,"Deletes elements using del lst[j] while iterating over list indices, causing index shifts and potentially skipped elements"
+3,wrong_3_175,crash,"Removing elements while iterating over a fixed index range shrinks the list, causing an IndexError"
+3,wrong_3_177,crash,"remove() returns None, causing a TypeError during addition, or raises a ValueError if the element is absent"
+3,wrong_3_184,other,"e not in lst is always false because e comes from lst, so the function always returns an empty list."
+3,wrong_3_186,crash,"Uses the undefined variable new instead of new_list, causing a NameError"
+3,wrong_3_194,crash,"new_list.append.item incorrectly accesses a nonexistent attribute, causing an AttributeError"
+3,wrong_3_195,crash,"The list shrinks while the loop ranges remain fixed, causing an IndexError"
+3,wrong_3_215,crash,"lst = new.copy assigns a method instead of a list, causing a TypeError when len(lst) is called"
+3,wrong_3_217,crash,"lst = new.copy assigns a method instead of a list, causing a TypeError. The loop condition also permits an out-of-bounds index"
+3,wrong_3_230,crash,"Assigning the return value of append() to new_lst sets it to None, potentially causing an AttributeError on a subsequent append"
+3,wrong_3_236,crash,"for i in l attempts to iterate over an integer returned by len(lst), causing a TypeError"
+3,wrong_3_259,crash,"Iterates over the built-in list type instead of lst, causing a TypeError"
+3,wrong_3_275,crash,"result = lst[0] initializes a single element instead of a list, causing a TypeError during membership checking for integers"
+3,wrong_3_280,crash,"new_list is initialized as a tuple, which has no append() method, causing an AttributeError"
+3,wrong_3_283,order-lost,Returning a set removes duplicates but loses the original element order
+3,wrong_3_288,crash,"for j in i attempts to iterate over an individual integer, causing a TypeError"
+3,wrong_3_296,other,"x is never incremented, causing an infinite loop on non-empty input"
+3,wrong_3_302,order-lost,Converting to a set removes duplicates but does not preserve the original element order
+3,wrong_3_303,crash,"a.extend(i) requires an iterable, causing a TypeError when i is an integer"
+5,wrong_5_001,off-by-one-k,"while k >= 0 executes one extra iteration, returning k+1 elements instead of k"
+5,wrong_5_004,crash,"Uses the undefined variable ele instead of element, causing a NameError"
+5,wrong_5_005,max-search,Finds the largest value in biggest but removes and appends the last iterated element instead
+5,wrong_5_012,crash,"Uses the undefined variable x instead of e in the conditional statements, causing a NameError"
+5,wrong_5_014,max-search,"Partitions elements around a pivot without sorting each partition, so the first k elements may not be the largest values"
+5,wrong_5_015,max-search,"Reversing a partially partitioned list does not fully sort it, so the first k elements may not be the largest values"
+5,wrong_5_018,off-by-one-k,sort[:k+1] returns one extra element instead of exactly k elements
+5,wrong_5_020,max-search,"Removes the maximum before appending it, causing the largest value to be skipped"
+5,wrong_5_021,crash,"Uses square brackets instead of parentheses for append() and remove(), causing a TypeError"
+5,wrong_5_026,crash,"i[1] and largest[1] attempt to index integers, causing a TypeError"
+5,wrong_5_028,no-termination,while lst never terminates because no elements are removed from lst
+5,wrong_5_029,crash,"list.reverse() returns None, so attempting to slice its return value causes a TypeError"
+5,wrong_5_030,other,"When k = 0, the function returns the entire sorted list instead of an empty list because it appends before checking the length"
+5,wrong_5_032,max-search,Appends and removes numbers instead of the computed maximum largest
+5,wrong_5_036,other,"When k = 0, the function incorrectly returns the entire input list instead of an empty list"
+5,wrong_5_044,crash,"The loop iterates over an undefined variable a, causing a NameError"
+5,wrong_5_054,duplicates,"The maximum element is never removed from lst, causing the same maximum value to be appended k times"
+5,wrong_5_055,crash,"When k equals the list length, greatest = lst[0] accesses an empty list after removing the final element, causing an IndexError"
+5,wrong_5_058,duplicates,"The maximum element is never removed, so the same maximum value is appended k times"
+5,wrong_5_065,crash,"x += y attempts to extend a list with an integer, causing a TypeError when the loop executes."
 5,wrong_5_070,unsure,u
 5,wrong_5_072,unsure,u
 5,wrong_5_073,unsure,u
