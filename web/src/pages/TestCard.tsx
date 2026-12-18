@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router";
 import { nodeMembers } from "../attempts";
 import { Behavior, Check, Verdict, Warn } from "../components/Behavior";
 import { plural, SOURCE_NAMES } from "../format";
+import { paths } from "../paths";
 import { useData } from "./QuestionLayout";
 
 export function TestCard() {
@@ -16,7 +17,7 @@ export function TestCard() {
           <h2>No test {round}</h2>
           <p className="muted">
             Diagnoscope added {plural(data.added.length, "test")} to this assignment.{" "}
-            <Link to={`/q/${data.question}`}>Back to the split view</Link>
+            <Link to={paths.evidence(data.question)}>Back to the split view</Link>
           </p>
         </div>
       </div>
@@ -39,7 +40,7 @@ export function TestCard() {
   return (
     <div className="page">
       <nav className="crumbs small" aria-label="Breadcrumb">
-        <Link to={`/q/${data.question}`}>Split view</Link> / Test {round}
+        <Link to={paths.evidence(data.question)}>Split view</Link> / Test {round}
       </nav>
       <header className="page-head">
         <p className="eyebrow">
@@ -108,7 +109,7 @@ export function TestCard() {
               <span>
                 {test.disagree} of {data.counts.correct.toLocaleString()} attempts marked correct
                 disagree with the reference. The test is kept, and those attempts are{" "}
-                <Link to={`/q/${data.question}/flags`}>flagged for review</Link>.
+                <Link to={paths.check(data.question)}>flagged for a second look</Link>.
               </span>
             </li>
           )}
@@ -131,7 +132,7 @@ export function TestCard() {
                 <span className="muted small">
                   {plural(children.length, "group")} now ·{" "}
                   <Link
-                    to={`/q/${data.question}/compare?a=${nodeMembers(data, children[0])[0]}&b=${nodeMembers(data, children[1])[0]}`}
+                    to={`${paths.compare(data.question)}?a=${nodeMembers(data, children[0])[0]}&b=${nodeMembers(data, children[1])[0]}`}
                   >
                     compare two
                   </Link>
@@ -169,12 +170,12 @@ export function TestCard() {
 
       <nav className="toolbar" aria-label="Other tests">
         {prev && (
-          <Link className="button" to={`/q/${data.question}/tests/${prev.round}`}>
+          <Link className="button" to={paths.test(data.question, prev.round)}>
             Test {prev.round}
           </Link>
         )}
         {next && (
-          <Link className="button" to={`/q/${data.question}/tests/${next.round}`}>
+          <Link className="button" to={paths.test(data.question, next.round)}>
             Test {next.round}
           </Link>
         )}

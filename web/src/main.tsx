@@ -9,6 +9,7 @@ import { lazy, StrictMode, type ComponentType } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Route, Routes } from "react-router";
 import { Shell } from "./components/Shell";
+import { EvidenceLayout } from "./pages/EvidenceLayout";
 import { Home } from "./pages/Home";
 import { NotFound } from "./pages/NotFound";
 import { QuestionLayout } from "./pages/QuestionLayout";
@@ -22,7 +23,8 @@ const About = page(() => import("./pages/About"), "About");
 const Compare = page(() => import("./pages/Compare"), "Compare");
 const Evaluation = page(() => import("./pages/Evaluation"), "Evaluation");
 const Flags = page(() => import("./pages/Flags"), "Flags");
-const Patterns = page(() => import("./pages/Patterns"), "Patterns");
+const Mistake = page(() => import("./pages/Mistake"), "Mistake");
+const Mistakes = page(() => import("./pages/Mistakes"), "Mistakes");
 const SplitView = page(() => import("./pages/SplitView"), "SplitView");
 const TestCard = page(() => import("./pages/TestCard"), "TestCard");
 
@@ -33,12 +35,15 @@ createRoot(document.getElementById("root")!).render(
         <Route element={<Shell />}>
           <Route index element={<Home />} />
           <Route path="q/:n" element={<QuestionLayout />}>
-            <Route index element={<SplitView />} />
-            <Route path="tests/:round" element={<TestCard />} />
-            <Route path="compare" element={<Compare />} />
-            <Route path="patterns" element={<Patterns />} />
-            <Route path="flags" element={<Flags />} />
-            <Route path="evaluation" element={<Evaluation />} />
+            <Route index element={<Mistakes />} />
+            <Route path="mistakes/:group" element={<Mistake />} />
+            <Route path="check" element={<Flags />} />
+            <Route path="evidence" element={<EvidenceLayout />}>
+              <Route index element={<SplitView />} />
+              <Route path="tests/:round" element={<TestCard />} />
+              <Route path="compare" element={<Compare />} />
+              <Route path="accuracy" element={<Evaluation />} />
+            </Route>
           </Route>
           <Route path="about" element={<About />} />
           <Route path="*" element={<NotFound />} />

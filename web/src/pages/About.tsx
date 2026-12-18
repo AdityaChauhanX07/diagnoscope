@@ -72,7 +72,8 @@ export function About() {
           </li>
           <li>
             An input that some correct attempts disagree with is flagged, not hidden. Those attempts
-            may be wrong, or the task may be ambiguous; the Flags page leaves that to the teacher.
+            may be wrong, or the task may be ambiguous; the Needs a look page leaves that to the
+            teacher.
           </li>
         </ul>
       </section>

@@ -5,6 +5,7 @@ import { Behavior, Verdict } from "../components/Behavior";
 import { Code } from "../components/Code";
 import { plural } from "../format";
 import type { Pattern, QuestionData } from "../types";
+import { paths } from "../paths";
 import { useData } from "./QuestionLayout";
 
 export function Compare() {
@@ -140,7 +141,7 @@ function Verdicts({
       <>
         On the course's {original} tests these two return exactly the same thing, so an autograder
         sends them the same feedback.{" "}
-        <Link to={`/q/${data.question}/tests/${round}`}>Test {round}</Link> tells them apart.
+        <Link to={paths.test(data.question, round)}>Test {round}</Link> tells them apart.
       </>
     );
   }
@@ -217,9 +218,7 @@ function Side({
         </h2>
         <span className="small muted">
           {group.likely_cause ? (
-            <Link to={`/q/${data.question}/patterns#group-${group.group}`}>
-              Group {group.group}
-            </Link>
+            <Link to={paths.mistake(data.question, group.group)}>Group {group.group}</Link>
           ) : (
             `Group ${group.group}`
           )}{" "}

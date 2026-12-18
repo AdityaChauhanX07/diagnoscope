@@ -13,6 +13,7 @@ import {
   type Scores,
   type Source,
 } from "../types";
+import { paths } from "../paths";
 import { useData } from "./QuestionLayout";
 
 type Scheme = "causes" | "labels";
@@ -100,7 +101,7 @@ export function Evaluation() {
     return (
       <div className="page">
         <header className="page-head">
-          <p className="eyebrow">Question {data.question} · Evaluation</p>
+          <p className="eyebrow">Question {data.question} · Accuracy</p>
           <h1>How good are the drafts, and what does a run cost?</h1>
           <p className="lede">
             This assignment's attempts weren't labeled by hand, so its groups aren't scored here.
@@ -132,7 +133,7 @@ export function Evaluation() {
   return (
     <div className="page">
       <header className="page-head">
-        <p className="eyebrow">Question {data.question} · Evaluation</p>
+        <p className="eyebrow">Question {data.question} · Accuracy</p>
         <h1>Do the groups match what's actually wrong?</h1>
         <p className="lede">
           {plural(evaluation.labeled[scheme], "buggy attempt")} were labeled by hand, without seeing
@@ -406,7 +407,7 @@ function HintRatings({
           return (
             <li key={r.group}>
               <div className="toolbar">
-                <Link to={`/q/${question}/patterns#group-${r.group}`}>Group {r.group}</Link>
+                <Link to={paths.mistake(question, r.group)}>Group {r.group}</Link>
                 <span className="badge">{plural(r.size, "attempt")}</span>
                 <span className={`badge ${RATINGS[r.rating].tone}`}>{RATINGS[r.rating].text}</span>
               </div>

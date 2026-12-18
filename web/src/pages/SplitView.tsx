@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
 import { Behavior, TestStatus, Verdict } from "../components/Behavior";
-import { Code } from "../components/Code";
 import { Icicle } from "../components/Icicle";
 import { plural, SOURCE_NAMES } from "../format";
 import { layoutSplits, type Segment } from "../layout";
 import type { QuestionData } from "../types";
+import { paths } from "../paths";
 import { useData } from "./QuestionLayout";
 
 const REPLAY_STEP_MS = 1100;
@@ -50,15 +50,14 @@ export function SplitView() {
   return (
     <div className="page">
       <header className="page-head">
-        <p className="eyebrow">
-          Question {data.question} · <span className="mono">{data.function}()</span>
+        <p className="eyebrow">Question {data.question} · Split view</p>
+        <h1>How the added tests split the class</h1>
+        <p className="lede">
+          The course's {plural(counts.originalTests, "test")} put {counts.grouped.toLocaleString()}{" "}
+          failing submissions into {plural(counts.baselineGroups, "group")}, one per distinct way of
+          failing. Each test Diagnoscope added splits groups whose code behaves the same on every
+          earlier test, so that each group left holds one mistake.
         </p>
-        <h1>{data.title}</h1>
-        <p className="lede">{data.description}</p>
-        <details className="disclosure">
-          <summary>Reference solution</summary>
-          <Code source={data.reference} />
-        </details>
       </header>
 
       <div className="stats">
@@ -193,8 +192,8 @@ function GroupPanel({
         <h3>{plural(segment.nodes.length, "small group")}</h3>
         <p className="muted small">
           {plural(segment.size, "attempt")} in groups of one or two. They are too small to summarize
-          and are listed in the rare bucket on the{" "}
-          <Link to={`/q/${data.question}/patterns#rare`}>error patterns</Link> page.
+          and are listed as{" "}
+          <Link to={`${paths.mistakes(data.question)}#rare`}>one-off submissions</Link>.
         </p>
       </div>
     );
@@ -241,9 +240,7 @@ function GroupPanel({
           <div className="panel-pattern">
             <p className="field-label">Likely cause (draft)</p>
             <p className="small">{pattern.likely_cause}</p>
-            <Link to={`/q/${data.question}/patterns#group-${node.group}`}>
-              Open the error pattern
-            </Link>
+            <Link to={paths.mistake(data.question, node.group)}>Open this mistake</Link>
           </div>
         )
       )}
@@ -337,7 +334,7 @@ function TestsTable({ data }: { data: QuestionData }) {
             {data.added.map((t) => (
               <tr key={t.call}>
                 <td className="call">
-                  <Link to={`tests/${t.round}`}>{t.call}</Link>
+                  <Link to={paths.test(data.question, t.round)}>{t.call}</Link>
                 </td>
                 <td>
                   <Behavior value={data.tests[original.length + t.round - 1].expected} />

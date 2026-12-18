@@ -1,6 +1,7 @@
 import { Suspense, useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router";
 import { useIndex } from "../data";
+import type { QuestionSummary } from "../types";
 
 type Theme = "light" | "dark";
 
@@ -22,13 +23,14 @@ function useTheme(): [Theme, () => void] {
   return [theme, toggle];
 }
 
-const PAGES = [
-  { path: "", label: "Split view" },
-  { path: "compare", label: "Compare" },
-  { path: "patterns", label: "Error patterns" },
-  { path: "flags", label: "Flags" },
-  { path: "evaluation", label: "Evaluation" },
+const SECTIONS: { path: string; label: string; count?: (q: QuestionSummary) => number }[] = [
+  { path: "", label: "Mistakes", count: (q) => q.mistakes },
+  { path: "/check", label: "Needs a look", count: (q) => q.flagged },
+  { path: "/evidence", label: "How we know" },
 ];
+
+const inSection = (rest: string, path: string) =>
+  path ? rest.startsWith(path) : rest === "" || rest.startsWith("/mistakes");
 
 export function Shell() {
   const { pathname, hash } = useLocation();
@@ -36,8 +38,13 @@ export function Shell() {
   const { data: index } = useIndex();
   const [theme, toggleTheme] = useTheme();
   const current = pathname.match(/^\/q\/(\d+)/)?.[1];
-  // Keep the same page when switching assignments.
-  const rest = current ? pathname.replace(/^\/q\/\d+/, "").replace(/^\/tests\/.*/, "") : "";
+  const summary = index?.find((q) => String(q.question) === current);
+  const rest = current ? pathname.replace(/^\/q\/\d+/, "") : "";
+  // Switching assignments keeps the section, not the mistake or test, which
+  // the other assignment doesn't have.
+  const sameSection = rest
+    .replace(/^\/mistakes\/.*/, "")
+    .replace(/^\/evidence\/tests\/.*/, "/evidence");
 
   useEffect(() => {
     // A link to an anchor scrolls itself.
@@ -53,17 +60,22 @@ export function Shell() {
             <span>Diagnoscope</span>
           </Link>
           {current && (
-            <nav className="tabs" aria-label="Pages">
-              {PAGES.map((p) => (
-                <NavLink
-                  key={p.path}
-                  to={`/q/${current}${p.path && `/${p.path}`}`}
-                  end={!p.path}
-                  className={({ isActive }) => (isActive ? "active" : "")}
-                >
-                  {p.label}
-                </NavLink>
-              ))}
+            <nav className="tabs" aria-label="Sections">
+              {SECTIONS.map((section) => {
+                const active = inSection(rest, section.path);
+                const count = summary && section.count?.(summary);
+                return (
+                  <Link
+                    key={section.path}
+                    to={`/q/${current}${section.path}`}
+                    className={active ? "active" : ""}
+                    aria-current={active ? "page" : undefined}
+                  >
+                    {section.label}
+                    {count ? <span className="tab-count">{count}</span> : null}
+                  </Link>
+                );
+              })}
             </nav>
           )}
           <div className="topbar-end">
@@ -72,7 +84,7 @@ export function Shell() {
                 className="select"
                 aria-label="Assignment"
                 value={current}
-                onChange={(e) => navigate(`/q/${e.target.value}${rest}`)}
+                onChange={(e) => navigate(`/q/${e.target.value}${sameSection}`)}
               >
                 {index.map((q) => (
                   <option key={q.question} value={q.question}>

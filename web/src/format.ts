@@ -38,3 +38,12 @@ export const plural = (n: number, one: string, many = `${one}s`) =>
 export const pct = (x: number) => `${Math.round(x * 100)}%`;
 
 export const score = (x: number) => (Number.isFinite(x) ? x.toFixed(2) : "n/a");
+
+export const truncate = (text = "", max = 70) =>
+  text.length > max ? `${text.slice(0, max - 1)}…` : text;
+
+// Drafted causes open with "The code ..."; as a title the subject goes without saying.
+export function headline(cause = "") {
+  const text = cause.replace(/^the code\s+/i, "");
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
