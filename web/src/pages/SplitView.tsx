@@ -17,7 +17,12 @@ export function SplitView() {
   const last = rows.length - 1;
   const [step, setStep] = useState(last);
   const [playing, setPlaying] = useState(false);
-  const [selected, setSelected] = useState<Segment | null>(null);
+  // Open on the largest group the last test split, so the panel has something to show.
+  const [selected, setSelected] = useState<Segment | null>(
+    () =>
+      rows[last]?.filter((seg) => seg.split && !seg.rare).sort((a, b) => b.size - a.size)[0] ??
+      null,
+  );
 
   useEffect(() => {
     if (!playing) return;

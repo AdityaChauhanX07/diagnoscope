@@ -34,7 +34,7 @@ export function About() {
         <h1>AI proposes. Code execution verifies. Teachers decide.</h1>
         <p className="lede">
           Large programming courses grade with tests, and a failed test says little about why. Two
-          students can fail the same tests for unrelated reasons, and one feedback message then
+          attempts can fail the same tests for unrelated reasons, and one feedback message then
           misses at least one of them. Diagnoscope adds the few tests that tell those reasons apart.
         </p>
       </header>
