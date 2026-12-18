@@ -195,8 +195,11 @@ def run(
         expected[best.call] = row.expected
         log.append(f"round {round_no}: added {best.call} ({row.source}), {best.separated} pairs")
 
-    final = number_groups(keys)
-    snapshots.append(final[["program_id", "group", "size"]].assign(round=len(picks)))
+    if stop == "budget":
+        # Each round snapshots the groups before its pick, so only a loop that
+        # spent its whole budget is missing the groups after the last one.
+        final = number_groups(keys)
+        snapshots.append(final[["program_id", "group", "size"]].assign(round=len(picks)))
     tests = pd.DataFrame(picks, columns=["round", *PICK_COLUMNS, "expected", "source", "note"])
     cands = pd.DataFrame(candidates)
     cands["selected"] = cands.call.isin(set(tests.call))

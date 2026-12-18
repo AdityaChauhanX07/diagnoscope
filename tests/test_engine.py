@@ -136,3 +136,9 @@ def test_a_group_the_new_test_leaves_whole_is_not_asked_again(monkeypatch):
     # Round one asks about both groups; round two only about the two halves
     # of the split one, not the always-empty group.
     assert sorted(asked) == [3, 3, 4, 4]
+
+
+def test_each_grouping_is_saved_once():
+    groups = engine.run(QUESTION, BUGGY, CORRECT, SETTINGS).groups
+    assert not groups.duplicated(["round", "program_id"]).any()
+    assert sorted(groups["round"].unique()) == [0, 1]
