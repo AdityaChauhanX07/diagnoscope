@@ -69,23 +69,23 @@ question,program_id,label,note
 5,wrong_5_055,crash,"When k equals the list length, greatest = lst[0] accesses an empty list after removing the final element, causing an IndexError"
 5,wrong_5_058,duplicates,"The maximum element is never removed, so the same maximum value is appended k times"
 5,wrong_5_065,crash,"x += y attempts to extend a list with an integer, causing a TypeError when the loop executes."
-5,wrong_5_070,unsure,u
-5,wrong_5_072,unsure,u
-5,wrong_5_073,unsure,u
-5,wrong_5_076,unsure,u
-5,wrong_5_077,unsure,u
-5,wrong_5_078,unsure,
-5,wrong_5_082,unsure,u
-5,wrong_5_087,unsure,u
-5,wrong_5_089,unsure,u
-5,wrong_5_091,unsure,u
-5,wrong_5_093,unsure,u
-5,wrong_5_094,unsure,u
-5,wrong_5_095,unsure,u
-5,wrong_5_096,unsure,u
-5,wrong_5_097,unsure,u
-5,wrong_5_100,unsure,u
-5,wrong_5_102,unsure,u
-5,wrong_5_104,unsure,u
-5,wrong_5_105,unsure,u
-5,wrong_5_106,unsure,u
+5,wrong_5_070,crash,"Loop condition is always true for k > 0, causing max() on an empty list. remove() also returns None"
+5,wrong_5_072,no-termination,"range(-len(lst), -1) excludes the last element. If the maximum is there, counter never increments and the while loop runs forever"
+5,wrong_5_073,off-by-one-k,"Missing break after pop() allows multiple values to be appended per iteration, causing counter to exceed k and returning too many values"
+5,wrong_5_076,crash,"While condition is always true for positive k, eventually causing max() on an empty list and raising ValueError"
+5,wrong_5_077,lost-result,"Correctly computes the sorted values in result but returns lst[:k], which is empty after all elements have been removed"
+5,wrong_5_078,no-termination,"Incorrect indentation places remove() inside the if block. When lst[0] is the largest element, nothing is removed and the while loop runs forever"
+5,wrong_5_082,off-by-one-k,Using <= k instead of < k causes k+1 values to be appended. It also crashes when k equals the original list length
+5,wrong_5_087,ignores-k,"The loop checks len(lst) instead of len(list), so it returns an empty list for valid k values. There is also an undefined variable new that causes NameError if the loop executes"
+5,wrong_5_089,ignores-k,"The return statement is incorrectly indented inside the while loop, causing the function to return only one value regardless of positive k."
+5,wrong_5_091,max-search,"The inner while loop fills lst2 with k copies of the first element before the maximum search is complete, rather than finding the k largest values"
+5,wrong_5_093,ignores-k,"Returns result[:3] instead of result[:k], hardcoding the output to at most three values regardless of k"
+5,wrong_5_094,duplicates,"Incorrect swapping overwrites lst[j] before assigning it to lst[j+1], duplicating the smaller value and losing the larger value"
+5,wrong_5_095,duplicates,Incorrect swapping duplicates the smaller value and loses the larger value because lst[j] is overwritten before the second assignment
+5,wrong_5_096,max-search,"Performs only one pass of bubble sort, which does not guarantee that the first k elements are the k largest values"
+5,wrong_5_097,off-by-one-k,"Returns sort[:k+1] instead of sort[:k], producing one extra value when available"
+5,wrong_5_100,off-by-one-k,"Using <= k instead of < k appends one extra value and can crash when k equals len(lst). Additionally, k == 1 incorrectly returns the entire list"
+5,wrong_5_102,crash,"Counter never increments, so max() eventually raises ValueError on an empty list. Additionally, remove() returns None, and the function lacks a return statement"
+5,wrong_5_104,lost-result,"Correctly computes the k largest values in new_lst but lacks a return statement, so the function implicitly returns None"
+5,wrong_5_105,ignores-k,"Returns sort[0:3] instead of sort[0:k], always returning at most three values regardless of k"
+5,wrong_5_106,off-by-one-k,"Using range(k-1) instead of range(k) returns one fewer value than requested. Additionally, lst.sort() sorts in ascending order, selecting the smallest rather than the largest values"
