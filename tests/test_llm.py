@@ -67,6 +67,16 @@ def test_rate_limit_waits_as_long_as_the_server_asks(fake_api, monkeypatch):
     assert waits == [pytest.approx(38.2), 20]
 
 
+def test_daily_quota_fails_without_waiting(fake_api, monkeypatch):
+    replies, sent = fake_api
+    waits = []
+    monkeypatch.setattr(llm.time, "sleep", waits.append)
+    replies.append((429, '{"retryDelay": "79952s"}'))
+    with pytest.raises(llm.LLMError, match="429"):
+        llm.ask("p", Pair)
+    assert len(sent) == 1 and waits == []
+
+
 def test_missing_key(monkeypatch, tmp_path):
     monkeypatch.setattr(llm, "CACHE_DIR", tmp_path)
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)

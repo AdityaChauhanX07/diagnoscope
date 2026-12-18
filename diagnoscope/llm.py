@@ -64,19 +64,19 @@ def _post(messages, schema: type[BaseModel], model: str) -> str:
             resp = None
         if resp is not None and resp.status_code not in RETRY_STATUS:
             break
-        time.sleep(_wait(resp, attempt))
+        hint = RETRY_HINT.search(resp.text) if resp is not None else None
+        if hint:
+            wait = float(hint.group(1) or hint.group(2)) + 1
+            if wait > MAX_WAIT:
+                break  # a daily quota; waiting won't help this run
+        else:
+            wait = min(MAX_WAIT, 10 * 2**attempt)
+        time.sleep(wait)
     if resp is None:
         raise LLMError(f"{model} could not be reached")
     if resp.status_code != 200:
-        raise LLMError(f"{model} returned {resp.status_code}: {' '.join(resp.text.split())[:600]}")
+        raise LLMError(f"{model} returned {resp.status_code}: {' '.join(resp.text.split())[:800]}")
     return resp.json()["choices"][0]["message"]["content"]
-
-
-def _wait(resp, attempt: int) -> float:
-    hint = RETRY_HINT.search(resp.text) if resp is not None else None
-    if hint:
-        return min(MAX_WAIT, float(hint.group(1) or hint.group(2)) + 1)
-    return min(MAX_WAIT, 10 * 2**attempt)
 
 
 def ask(prompt: str, schema: type[T], model: str = MODEL) -> T:
