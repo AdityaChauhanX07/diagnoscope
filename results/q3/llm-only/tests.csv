@@ -1,0 +1,4 @@
+round,call,gain,separated,tiny,unresolved,expected,source,note
+1,remove_extras([0]),554.0,567,13,2787,V:[0],llm,P6
+2,"remove_extras([0, -1])",177.0,179,2,2220,"V:[0, -1]",llm,"P2,P1"
+3,"remove_extras([1, 2, 1, 2, 1])",74.0,81,7,2041,"V:[1, 2]",llm,"P1,P2,P4"
