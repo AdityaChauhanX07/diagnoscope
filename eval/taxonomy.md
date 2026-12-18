@@ -53,3 +53,35 @@ without `sort` or `sorted`.
 | `no-termination` | Loop or recursion never ends | Loop counter never changes, condition never becomes false |
 | `lost-result` | Computes the answer but doesn't return it | Discards a recursive call's result, returns from the emptied input list |
 | `other` | Clear mistake that fits no code above | Describe it in the note |
+
+## Question 3 cause codes (added Dec 18, after the first engine run)
+
+`crash` and `order-lost` describe what a program does, not what the student
+got wrong. The first engine run on question 3 showed that they hide different
+mistakes: the 58-attempt group whose 10 labeled members are all `crash` mixes
+students who add an integer to a list with students who keep the `None` that
+`append()` returns. `causes.csv` recodes the 50 question 3 labels by cause.
+
+These codes were written after the question 3 groups and the engine's splits
+had been seen, so results on them are always reported next to results on the
+original labels, never instead of them. They were assigned from the labeling
+notes, which were written blind, by these rules:
+
+- Codes that already name a cause stay: `keeps-last`, `lost-result`,
+  `partial-dedup`, `mutate-while-iterating`, `other`.
+- A `crash` or `order-lost` program gets the cause its note describes. If that
+  cause already has a code, that code is used: a crash from deleting inside an
+  index loop becomes `mutate-while-iterating`.
+- A cause that only one program has, and that the table above doesn't name as
+  an example, goes to `other`.
+
+| Code | Cause | Replaces |
+| --- | --- | --- |
+| `undefined-name` | Uses a name that was never assigned: a typo, `==` for `=`, use before assignment | `crash` |
+| `element-as-list` | Treats one element as a list: `result += x`, `list(x)`, `extend(x)`, `for j in x` | `crash` |
+| `mutator-result` | Keeps the `None` that `append()` or `remove()` returns | `crash` |
+| `method-syntax` | Names a method without calling it, or calls it wrongly: `new.copy`, `lst.reverse`, `append.item` | `crash`, `order-lost` |
+| `wrong-iterable` | Loops over the wrong object: `for i in list`, `for i in len(lst)` | `crash` |
+| `bad-accumulator` | Starts the result as an element or a tuple instead of a list | `crash` |
+| `order-set` | Goes through a set, which loses the original order | `order-lost` |
+| `order-sorted` | Sorts the list, which loses the original order | `order-lost` |

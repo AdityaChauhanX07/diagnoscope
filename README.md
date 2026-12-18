@@ -37,6 +37,11 @@ labeled by hand against `eval/taxonomy.md` before any grouping is run:
 python scripts/label.py
 ```
 
+For question 3, `crash` and `order-lost` turned out to hide different mistakes,
+so `eval/causes.csv` recodes those labels by the cause in each note. The cause
+codes were written after the first engine run had been seen; results are
+reported on both. The rules are at the end of `eval/taxonomy.md`.
+
 ## Data
 
 Diagnoscope is developed and evaluated on the public
