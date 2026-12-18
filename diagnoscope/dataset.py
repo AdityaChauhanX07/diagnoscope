@@ -17,6 +17,14 @@ FUNCTIONS = {
 
 PROGRAM_KINDS = ("reference", "correct", "wrong")
 
+# description.txt for question 1 holds only the title. This wording follows
+# the reference solution and the tests.
+MISSING_DESCRIPTIONS = {
+    1: "Write a function search(x, seq) that takes a value x and a sorted sequence seq "
+    "(a list or a tuple) and returns the position at which x should be inserted so that "
+    "the sequence stays sorted. If x is equal to an element, return that element's position.",
+}
+
 
 @dataclass(frozen=True)
 class Test:
@@ -59,7 +67,7 @@ def load_question(number: int, root: Path = DATA_DIR) -> Question:
     return Question(
         number=number,
         title=title,
-        description=body.strip() or title,
+        description=body.strip() or MISSING_DESCRIPTIONS.get(number, title),
         functions=FUNCTIONS[number],
         reference=_read(qdir / "code" / "reference" / "reference.py"),
         prelude=_read(prelude_path) if prelude_path.exists() else "",

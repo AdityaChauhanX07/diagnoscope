@@ -61,6 +61,17 @@ def valid_q5(lst, k) -> bool:
 
 VALIDATORS = {1: valid_q1, 3: valid_q3, 4: valid_q4, 5: valid_q5}
 
+# The same rules in words, for the LLM prompt. Keep in step with the code above.
+RULES = {
+    1: "x is an integer and seq is a list or tuple of at most 30 integers in strictly "
+    "ascending order, all between -1000 and 1000",
+    3: "lst is a list of at most 30 integers between -1000 and 1000",
+    4: 'the argument is a list of at most 20 (gender, age) tuples, gender is "M" or "F", '
+    "age is an integer from 0 to 120, and no two people have the same age",
+    5: "lst is a list of at most 30 integers between -1000 and 1000, and k is an integer "
+    "with 0 <= k <= len(lst)",
+}
+
 
 def in_spec(question: int, args) -> bool:
     try:
