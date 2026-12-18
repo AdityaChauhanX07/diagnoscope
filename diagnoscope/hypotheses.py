@@ -93,15 +93,19 @@ def describe_behavior(behavior: str) -> str:
     )
 
 
-def build_prompt(question: Question, results, size: int, sources: list[str]) -> str:
+def describe_results(results) -> str:
     """results: (call, expected, behavior) for every test the group has seen,
     where expected and behavior are behavior strings such as "V:[1, 2]"."""
-    lines = "\n".join(
+    return "\n".join(
         f"- {call}: expected {describe_behavior(expected)}, but {describe_behavior(b)}"
         if b != expected
         else f"- {call}: {describe_behavior(b)} (correct)"
         for call, expected, b in results
     )
+
+
+def build_prompt(question: Question, results, size: int, sources: list[str]) -> str:
+    lines = describe_results(results)
     programs = "\n\n".join(
         f"P{i}:\n```python\n{strip_comments(src)}\n```" for i, src in enumerate(sources, 1)
     )
