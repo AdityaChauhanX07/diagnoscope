@@ -1,0 +1,5 @@
+{
+ "model": "gemini-3.5-flash",
+ "schema": "HypothesisReply",
+ "reply": "{\"hypotheses\": [{\"id\": \"set_conversion_loses_order\", \"description\": \"Converts the list to a set to remove duplicate elements, which fails to preserve the order of first appearance.\", \"program_ids\": [\"P1\", \"P2\"], \"evidence\": \"Both P1 and P2 execute list(set(lst)), returning order-scrambled lists such as [1, 3, 4, 5] instead of [3, 4, 5, 1] for input [3, 4, 5, 1, 3].\"}], \"candidates\": []}"
+}

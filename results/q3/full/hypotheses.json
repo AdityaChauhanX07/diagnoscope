@@ -1,0 +1,609 @@
+[
+ {
+  "round":1,
+  "group":5,
+  "size":12,
+  "id":"h1",
+  "description":"Checking whether the element is not in the input list 'lst' instead of the accumulator list, which always evaluates to False.",
+  "program_ids":[
+   "wrong_3_252",
+   "wrong_3_040"
+  ],
+  "evidence":"P1 checks `if ele not in lst:` and P3 checks `if i not in lst:` while iterating over `lst`, so the condition is never met."
+ },
+ {
+  "round":1,
+  "group":5,
+  "size":12,
+  "id":"h2",
+  "description":"Appending elements to the input list instead of the output list, leaving the returned output list empty.",
+  "program_ids":[
+   "wrong_3_233"
+  ],
+  "evidence":"P2 calls `lst.append(i)` inside the loop, but returns `new_lst` which is initialized to `[]` and never modified."
+ },
+ {
+  "round":1,
+  "group":5,
+  "size":12,
+  "id":"h3",
+  "description":"Overwriting the input parameter or iterating over an empty output list, preventing any loop iterations.",
+  "program_ids":[
+   "wrong_3_231",
+   "wrong_3_054"
+  ],
+  "evidence":"P4 resets `lst = []` before the loop, and P5 attempts `for lst in new_lst:` where `new_lst` is `[]`, so neither loop executes."
+ },
+ {
+  "round":1,
+  "group":5,
+  "size":12,
+  "id":"h4",
+  "description":"Inverting the membership condition by checking if the element is already in the output list rather than not in it.",
+  "program_ids":[
+   "wrong_3_001"
+  ],
+  "evidence":"P6 uses `if i in output:`, which evaluates to False on the first encounter of any element because `output` starts empty."
+ },
+ {
+  "round":1,
+  "group":2,
+  "size":19,
+  "id":"loop_variable_mismatch",
+  "description":"The program uses a variable name in the loop body that does not match the variable declared in the loop header.",
+  "program_ids":[
+   "wrong_3_055",
+   "wrong_3_290"
+  ],
+  "evidence":"In P1, the loop header assigns elements to 'new_lst' but the loop body references 'i'. In P4, the loop variable is 'e' but 'element' is passed to 'is_same'."
+ },
+ {
+  "round":1,
+  "group":2,
+  "size":19,
+  "id":"identifier_typo",
+  "description":"The program contains a typo in a variable or function name reference.",
+  "program_ids":[
+   "wrong_3_029",
+   "wrong_3_284"
+  ],
+  "evidence":"In P2, 'remove_mutiple' is called instead of the defined 'remove_multiple'. In P3, 'ls' is referenced instead of 'lst'."
+ },
+ {
+  "round":1,
+  "group":2,
+  "size":19,
+  "id":"invalid_method_syntax",
+  "description":"The program attempts to call list methods as standalone functions or uses invalid reversed dot-notation.",
+  "program_ids":[
+   "wrong_3_260",
+   "wrong_3_205"
+  ],
+  "evidence":"In P5, 'count(element)' is called as a global function rather than 'lst.count(element)'. In P6, 'remove.lst(...)' is called instead of 'lst.remove(...)', referencing an undefined variable 'remove'."
+ },
+ {
+  "round":1,
+  "group":6,
+  "size":11,
+  "id":"unhandled-empty-list",
+  "description":"Assumes the input list is non-empty by referencing lst[0] or starting loop iteration at index 1 without guarding against empty inputs, causing an IndexError on [], but correctly removes duplicates for non-empty lists.",
+  "program_ids":[
+   "wrong_3_276",
+   "wrong_3_202",
+   "wrong_3_246",
+   "wrong_3_108",
+   "wrong_3_127"
+  ],
+  "evidence":"P1, P2, P5, and P6 initialize their accumulator or iteration using lst[0] before checking if the list is empty. P3 starts its index at 1 and tests i != len(lst), which evaluates to 1 != 0 (True) on an empty list, causing an IndexError when indexing lst[1]."
+ },
+ {
+  "round":1,
+  "group":6,
+  "size":11,
+  "id":"only-filters-first-element",
+  "description":"Compares all subsequent elements against only the first element (lst[0]), failing to detect and remove duplicates of non-first elements.",
+  "program_ids":[
+   "wrong_3_182"
+  ],
+  "evidence":"In P4, variable i is set to lst[0] once and never updated. The loop checks if i == lst[j], skipping only elements equal to lst[0], while appending all other duplicate values."
+ },
+ {
+  "round":1,
+  "group":3,
+  "size":16,
+  "id":"H1",
+  "description":"Iterating over the built-in type 'list' instead of the function parameter 'lst'.",
+  "program_ids":[
+   "wrong_3_136",
+   "wrong_3_270"
+  ],
+  "evidence":"P1 and P4 both use 'for item in list' or 'for i in list', which raises TypeError because list is a type, not an iterable instance."
+ },
+ {
+  "round":1,
+  "group":3,
+  "size":16,
+  "id":"H2",
+  "description":"Misusing range() or loop constructs by passing a list to range() or iterating over an integer.",
+  "program_ids":[
+   "wrong_3_009",
+   "wrong_3_236"
+  ],
+  "evidence":"P2 calls range(lst) passing a list instead of an integer, and P3 uses 'for i in l' where l is an integer representing len(lst)."
+ },
+ {
+  "round":1,
+  "group":3,
+  "size":16,
+  "id":"H3",
+  "description":"Iterating over the in-place return value of list.reverse(), which evaluates to None.",
+  "program_ids":[
+   "wrong_3_266"
+  ],
+  "evidence":"P5 assigns listtt = listt.reverse() and iterates over listtt, which raises TypeError because list.reverse() returns None."
+ },
+ {
+  "round":1,
+  "group":3,
+  "size":16,
+  "id":"H4",
+  "description":"Attempting to extend a list using the += operator with an integer operand.",
+  "program_ids":[
+   "wrong_3_168"
+  ],
+  "evidence":"P6 executes 'a += repeat' where a is a list and repeat is an integer from range(), which raises TypeError."
+ },
+ {
+  "round":1,
+  "group":7,
+  "size":9,
+  "id":"H1",
+  "description":"Mutating the list in place while iterating over bounds based on the original list length, leading to index out-of-bounds errors when duplicates are removed.",
+  "program_ids":[
+   "wrong_3_172",
+   "wrong_3_301",
+   "wrong_3_174",
+   "wrong_3_010"
+  ],
+  "evidence":"When processing lists with duplicate values, removing elements shortens the list while loop counters continue up to the original length, causing IndexError."
+ },
+ {
+  "round":1,
+  "group":7,
+  "size":9,
+  "id":"H2",
+  "description":"Attempting to access an uninitialized empty list as a lookup array\/hash table, causing an immediate out-of-range indexing error.",
+  "program_ids":[
+   "wrong_3_248"
+  ],
+  "evidence":"P4 initializes hashtable = [] and attempts to access hashtable[lst[i]], which raises an IndexError on the first element of any non-empty list."
+ },
+ {
+  "round":1,
+  "group":7,
+  "size":9,
+  "id":"H3",
+  "description":"Self-comparing elements in nested index loops (counter1 == counter2) and removing them via slicing, causing the list to shrink even when all elements are unique.",
+  "program_ids":[
+   "wrong_3_195"
+  ],
+  "evidence":"For any element at index i, lst[counter1] == lst[counter2] evaluates to True when counter1 == counter2, triggering slicing and reducing list length regardless of duplicates."
+ },
+ {
+  "round":1,
+  "group":0,
+  "size":58,
+  "id":"H1",
+  "description":"Expecting in-place list modification methods (append, remove, reverse) to return a modified list rather than None.",
+  "program_ids":[
+   "wrong_3_185",
+   "wrong_3_179",
+   "wrong_3_193"
+  ],
+  "evidence":"P1 assigns the result of removed.append(e) back to removed, setting it to None; P2 attempts to concatenate lst[:n+1] with lst[n+1:].remove(lst[n]); P5 assigns the result of lst.reverse() to rev_lst."
+ },
+ {
+  "round":1,
+  "group":0,
+  "size":58,
+  "id":"H2",
+  "description":"Attempting to concatenate an integer element directly with a list using + instead of wrapping the element in a list.",
+  "program_ids":[
+   "wrong_3_084"
+  ],
+  "evidence":"P3 evaluates lst[0] + remove_extras(lst[1:]), which attempts to add an integer to a list."
+ },
+ {
+  "round":1,
+  "group":0,
+  "size":58,
+  "id":"H3",
+  "description":"Referencing a list method (new.copy) without invoking it with parentheses.",
+  "program_ids":[
+   "wrong_3_216"
+  ],
+  "evidence":"P4 executes lst = new.copy, storing the method object itself in lst, which causes a TypeError on len(lst) in the next iteration."
+ },
+ {
+  "round":1,
+  "group":0,
+  "size":58,
+  "id":"H4",
+  "description":"Using a boolean expression as the iterable in a for-loop header.",
+  "program_ids":[
+   "wrong_3_012"
+  ],
+  "evidence":"P6 writes for i in lst and not result, which evaluates to a boolean (True) for non-empty lst and empty result."
+ },
+ {
+  "round":1,
+  "group":8,
+  "size":9,
+  "id":"acc_var_typo",
+  "description":"Referencing an uninitialized or misspelled variable intended for the result list.",
+  "program_ids":[
+   "wrong_3_032",
+   "wrong_3_289"
+  ],
+  "evidence":"P1 references uninitialized sumx inside the loop; P2 initializes new_list but attempts to return misspelled new_lst."
+ },
+ {
+  "round":1,
+  "group":8,
+  "size":9,
+  "id":"assignment_as_equality",
+  "description":"Using comparison operator (==) instead of assignment operator (=) for variable initialization.",
+  "program_ids":[
+   "wrong_3_036"
+  ],
+  "evidence":"P4 attempts to initialize output using output == [], causing output to remain undefined."
+ },
+ {
+  "round":1,
+  "group":8,
+  "size":9,
+  "id":"misspelled_builtins_or_params",
+  "description":"Typographical errors in standard builtin function names or parameter names.",
+  "program_ids":[
+   "wrong_3_255",
+   "wrong_3_099"
+  ],
+  "evidence":"P5 calls non-existent function lists instead of list; P6 attempts to iterate over undefined st instead of lst."
+ },
+ {
+  "round":1,
+  "group":8,
+  "size":9,
+  "id":"unrelated_code",
+  "description":"Copying code from a different task that references undefined global variables.",
+  "program_ids":[
+   "wrong_3_267"
+  ],
+  "evidence":"P3 references seq and index which are neither defined in the scope nor passed as parameters."
+ },
+ {
+  "round":1,
+  "group":1,
+  "size":27,
+  "id":"sorting-first",
+  "description":"Sorts the input list prior to deduplication, which destroys the original sequence order of first occurrences.",
+  "program_ids":[
+   "wrong_3_209",
+   "wrong_3_206",
+   "wrong_3_258",
+   "wrong_3_180",
+   "wrong_3_204"
+  ],
+  "evidence":"All five programs explicitly invoke lst.sort() at the beginning of the function."
+ },
+ {
+  "round":1,
+  "group":1,
+  "size":27,
+  "id":"set-conversion",
+  "description":"Converts the list to a set to remove duplicates, which does not guarantee preserving the original insertion order.",
+  "program_ids":[
+   "wrong_3_025"
+  ],
+  "evidence":"P2 uses list(set(lst)) to construct the return value."
+ },
+ {
+  "round":1,
+  "group":4,
+  "size":16,
+  "id":"in_place_mutation_during_iteration",
+  "description":"Mutating the list in-place while iterating over it (or its indices) using lst.remove(), which causes skipped elements, invalid loop bounds, or index errors.",
+  "program_ids":[
+   "wrong_3_147",
+   "wrong_3_212",
+   "wrong_3_190",
+   "wrong_3_158"
+  ],
+  "evidence":"In P1, P3, P5, and P6, lst.remove() is called on the list currently being iterated over. In P5, shrinking the list length while using range(len(lst)-1) results in an IndexError on inputs with adjacent duplicates."
+ },
+ {
+  "round":1,
+  "group":4,
+  "size":16,
+  "id":"recursive_keep_last",
+  "description":"Recursively dropping the head element whenever it appears in the tail, which retains the last occurrence of duplicate elements rather than the first.",
+  "program_ids":[
+   "wrong_3_085"
+  ],
+  "evidence":"P2 checks if lst[0] in lst[1:] and excludes lst[0] when true, causing the function to discard earlier occurrences and keep only the last occurrence of each element."
+ },
+ {
+  "round":1,
+  "group":4,
+  "size":16,
+  "id":"staged_removal_by_value",
+  "description":"Collecting duplicate values into a secondary list and then calling lst.remove() for each duplicate value, which removes early occurrences first.",
+  "program_ids":[
+   "wrong_3_293"
+  ],
+  "evidence":"P4 appends duplicate values to a 'remove' list and calls lst.remove(i) for each item in 'remove'. Because lst.remove() targets the first matching value in the list, earlier occurrences are removed instead of later ones."
+ },
+ {
+  "round":1,
+  "group":10,
+  "size":8,
+  "id":"return-original-list",
+  "description":"Returning the original input list `lst` instead of the newly constructed list.",
+  "program_ids":[
+   "wrong_3_295",
+   "wrong_3_080"
+  ],
+  "evidence":"Both P5 and P6 correctly build a list without duplicates in a local variable (`keep` or `new_lst`), but end with `return lst`."
+ },
+ {
+  "round":1,
+  "group":10,
+  "size":8,
+  "id":"incorrect-loop-condition",
+  "description":"Using a condition that compares the list object with element values instead of checking element membership.",
+  "program_ids":[
+   "wrong_3_057",
+   "wrong_3_111"
+  ],
+  "evidence":"P1 checks `if lst not in new_lst` (checking if the full list is an element) and P4 checks `if x != final` (comparing integer x to list final), both of which are always True."
+ },
+ {
+  "round":1,
+  "group":10,
+  "size":8,
+  "id":"missing-parentheses-on-pop",
+  "description":"Referencing `new_lst.pop` as a method attribute without invocation parentheses, so no elements are removed.",
+  "program_ids":[
+   "wrong_3_146"
+  ],
+  "evidence":"P3 writes `new_lst.pop` instead of calling `new_lst.pop()`, leaving duplicate elements in `new_lst`."
+ },
+ {
+  "round":1,
+  "group":10,
+  "size":8,
+  "id":"reinitializing-accumulator-in-recursion",
+  "description":"Re-initializing the local accumulator `new_lst = []` inside the recursive function body.",
+  "program_ids":[
+   "wrong_3_254"
+  ],
+  "evidence":"P2 resets `new_lst` to `[]` at the start of every recursive step, so `lst[0] in new_lst` is always False."
+ },
+ {
+  "round":1,
+  "group":9,
+  "size":8,
+  "id":"H1",
+  "description":"Returns the result of in-place list operation list.reverse(), which evaluates to None.",
+  "program_ids":[
+   "wrong_3_076"
+  ],
+  "evidence":"P1 ends with 'return list.reverse()'. In Python, list.reverse() modifies the list in place and returns None."
+ },
+ {
+  "round":1,
+  "group":9,
+  "size":8,
+  "id":"H2",
+  "description":"Missing a return statement at the end of the function body or along the main execution path, resulting in an implicit None return.",
+  "program_ids":[
+   "wrong_3_298",
+   "wrong_3_159"
+  ],
+  "evidence":"P4 lacks a return statement entirely. P2 has 'return new' inside the loop, but it is placed after an 'else: continue' branch that is always triggered because 'new' remains empty, so execution reaches the end of the function without returning."
+ },
+ {
+  "round":1,
+  "group":9,
+  "size":8,
+  "id":"H3",
+  "description":"Recursive approach lacks a return statement for the base case (when the list has no remaining duplicates), causing the base case to return None.",
+  "program_ids":[
+   "wrong_3_142",
+   "wrong_3_143"
+  ],
+  "evidence":"P3 and P5 both return the result of a recursive call when a duplicate is removed, but when no duplicates are found, the loops terminate without hitting a return statement, returning None."
+ },
+ {
+  "round":2,
+  "group":2,
+  "size":18,
+  "id":"H1",
+  "description":"Using an undefined or mismatched variable name inside the loop body (e.g., using 'i' when unassigned, 'element' instead of loop variable 'e', or 'new_list' instead of 'new_lst').",
+  "program_ids":[
+   "wrong_3_055",
+   "wrong_3_290",
+   "wrong_3_003"
+  ],
+  "evidence":"In P1, 'i' is referenced without being defined. In P4, 'element' is passed to 'is_same' instead of loop variable 'e'. In P6, 'new_list.append' is called instead of the defined 'new_lst'."
+ },
+ {
+  "round":2,
+  "group":2,
+  "size":18,
+  "id":"H2",
+  "description":"Misspelling the container variable name ('ls' instead of 'lst') in a slice expression.",
+  "program_ids":[
+   "wrong_3_284"
+  ],
+  "evidence":"In P3, the code attempts to slice 'ls[x+1:]' instead of 'lst[x+1:]'."
+ },
+ {
+  "round":2,
+  "group":2,
+  "size":18,
+  "id":"H3",
+  "description":"Misspelling the call to a user-defined helper function.",
+  "program_ids":[
+   "wrong_3_029"
+  ],
+  "evidence":"In P2, 'remove_extras' calls 'remove_mutiple(i, lst)', misspelling the defined function 'remove_multiple'."
+ },
+ {
+  "round":2,
+  "group":2,
+  "size":18,
+  "id":"H4",
+  "description":"Calling a list method as a standalone global function.",
+  "program_ids":[
+   "wrong_3_260"
+  ],
+  "evidence":"In P5, 'count(element)' is called as a global function rather than invoking the method 'lst.count(element)'."
+ },
+ {
+  "round":2,
+  "group":0,
+  "size":48,
+  "id":"type_error_adding_int_to_list",
+  "description":"Attempting to concatenate an integer element directly to a list object using + or += without wrapping the integer in a list.",
+  "program_ids":[
+   "wrong_3_247",
+   "wrong_3_084"
+  ],
+  "evidence":"P1 executes new_lst += lst[i] where lst[i] is an int, while P2 attempts lst[0] + remove_extras(...) where lst[0] is an int."
+ },
+ {
+  "round":2,
+  "group":0,
+  "size":48,
+  "id":"misusing_void_list_methods",
+  "description":"Assuming mutator list methods such as reverse() or remove() return a modified list rather than returning None.",
+  "program_ids":[
+   "wrong_3_193",
+   "wrong_3_157"
+  ],
+  "evidence":"P3 assigns rev_lst = lst.reverse() and tries to index rev_lst, while P6 assigns test_lst = lst.remove(i) and tries to perform a membership test on test_lst."
+ },
+ {
+  "round":2,
+  "group":0,
+  "size":48,
+  "id":"syntax_and_logic_iterable_errors",
+  "description":"Reassigning variables to method references without calling them or iterating over boolean expressions instead of iterables.",
+  "program_ids":[
+   "wrong_3_216",
+   "wrong_3_012"
+  ],
+  "evidence":"P4 assigns lst = new.copy missing parentheses, causing len(lst) to fail on a function object, while P5 uses for i in lst and not result, which evaluates to a boolean."
+ },
+ {
+  "round":3,
+  "group":7,
+  "size":9,
+  "id":"h1",
+  "description":"Unconditionally indexes the first element lst[0] at initialization without checking if the list is empty.",
+  "program_ids":[
+   "wrong_3_065",
+   "wrong_3_005",
+   "wrong_3_108",
+   "wrong_3_171"
+  ],
+  "evidence":"P1, P4, P5, and P6 initialize their result structures with lst[0] before executing any loops or checks, causing an IndexError when lst is empty."
+ },
+ {
+  "round":3,
+  "group":7,
+  "size":9,
+  "id":"h2",
+  "description":"Places the empty list guard check after initializing a variable with lst[0].",
+  "program_ids":[
+   "wrong_3_202"
+  ],
+  "evidence":"P2 includes an explicit `if lst == []: return []` check, but executes `new_lst = [lst[0]]` prior to the check, raising an IndexError on empty lists before reaching the guard."
+ },
+ {
+  "round":3,
+  "group":7,
+  "size":9,
+  "id":"h3",
+  "description":"Initializes loop index to 1 and uses loop condition `i != len(lst)`, causing an out-of-bounds access for empty lists.",
+  "program_ids":[
+   "wrong_3_246"
+  ],
+  "evidence":"P3 sets `i = 1` and uses `while i != len(lst):`. When lst is empty, `len(lst)` is 0 so `1 != 0` evaluates to True, leading to `lst[1]` which raises an IndexError."
+ },
+ {
+  "round":3,
+  "group":2,
+  "size":17,
+  "id":"set_conversion_loses_order",
+  "description":"Converts the list to a set to remove duplicate elements, which fails to preserve the order of first appearance.",
+  "program_ids":[
+   "wrong_3_041",
+   "wrong_3_025"
+  ],
+  "evidence":"Both P1 and P2 execute list(set(lst)), returning order-scrambled lists such as [1, 3, 4, 5] instead of [3, 4, 5, 1] for input [3, 4, 5, 1, 3]."
+ },
+ {
+  "round":3,
+  "group":5,
+  "size":10,
+  "id":"sorting-before-deduplication",
+  "description":"The programs sort the input list before removing duplicates, causing the output list to be returned in ascending order rather than preserving the relative order of first occurrences.",
+  "program_ids":[
+   "wrong_3_180",
+   "wrong_3_050",
+   "wrong_3_258",
+   "wrong_3_209",
+   "wrong_3_204",
+   "wrong_3_206"
+  ],
+  "evidence":"All programs begin with lst.sort(). For unsorted inputs with duplicates such as [1, 5, 1, 1, 3, 2] or [3, 4, 5, 1, 3], the programs return [1, 2, 3, 5] and [1, 3, 4, 5] respectively, instead of preserving original order ([1, 5, 3, 2] and [3, 4, 5, 1])."
+ },
+ {
+  "round":3,
+  "group":8,
+  "size":9,
+  "id":"H1",
+  "description":"Mutating the list during iteration using list.remove() removes earlier occurrences instead of later ones because remove() targets the first matching element from the left.",
+  "program_ids":[
+   "wrong_3_079",
+   "wrong_3_212",
+   "wrong_3_203",
+   "wrong_3_158"
+  ],
+  "evidence":"In P1, P3, P5, and P6, list.remove() is called inside a loop over the list. Since list.remove() removes the first occurrence found from the left, early occurrences are deleted while later occurrences remain."
+ },
+ {
+  "round":3,
+  "group":8,
+  "size":9,
+  "id":"H2",
+  "description":"Using recursion to check if the leading element exists in the tail discards earlier occurrences whenever duplicates exist.",
+  "program_ids":[
+   "wrong_3_085"
+  ],
+  "evidence":"P2 checks if lst[0] is present in lst[1:]. If it is present, lst[0] is omitted from the result, effectively discarding all occurrences except the final one."
+ },
+ {
+  "round":3,
+  "group":8,
+  "size":9,
+  "id":"H3",
+  "description":"Recording extra occurrences in a separate list and calling list.remove() for each recorded duplicate removes earlier occurrences.",
+  "program_ids":[
+   "wrong_3_293"
+  ],
+  "evidence":"P4 populates a 'remove' list with elements encountered after their first appearance, then calls lst.remove(i) for each item in 'remove'. Since remove() deletes from the left, the initial occurrences are deleted instead of the trailing duplicates."
+ }
+]
