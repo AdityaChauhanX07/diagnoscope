@@ -30,6 +30,7 @@ export function Mistakes() {
   const targets = review.mistakes.map((p) => ({ group: p.group, cause: p.likely_cause }));
   const sizes = review.smaller.map((p) => p.size);
   const drafted = total > 0;
+  const covered = review.mistakes.reduce((sum, p) => sum + p.size + groupSize(review.parts(p)), 0);
 
   return (
     <div className="page">
@@ -64,33 +65,37 @@ export function Mistakes() {
         </details>
       </header>
 
+      <dl className="summary-strip">
+        <div>
+          <dt>Failing submissions</dt>
+          <dd>{counts.grouped.toLocaleString()}</dd>
+        </div>
+        <div>
+          <dt>{drafted ? "Mistakes to review" : "Groups"}</dt>
+          <dd>{drafted ? total : counts.finalGroups}</dd>
+        </div>
+        {drafted && (
+          <div>
+            <dt>Covered by these mistakes</dt>
+            <dd>
+              {covered}
+              <span className="unit">{Math.round((100 * covered) / counts.grouped)}%</span>
+            </dd>
+          </div>
+        )}
+        {drafted && (
+          <div>
+            <dt>Messages approved</dt>
+            <dd>
+              {done}
+              <span className="unit">of {total}</span>
+            </dd>
+          </div>
+        )}
+      </dl>
+
       {drafted && (
         <>
-          <section className="card review-bar" aria-label="Review progress">
-            <div className="review-progress">
-              <p>
-                <strong>
-                  {done} of {total}
-                </strong>{" "}
-                messages approved
-              </p>
-              <div
-                className="meter"
-                role="progressbar"
-                aria-label="Messages approved"
-                aria-valuemin={0}
-                aria-valuemax={total}
-                aria-valuenow={done}
-              >
-                <span style={{ width: `${total ? (100 * done) / total : 0}%` }} />
-              </div>
-              <p className="small muted">Saved in this browser only.</p>
-            </div>
-            <button className="button primary" disabled={!done} onClick={review.exportCsv}>
-              Export {done ? plural(done, "message") : "messages"} as CSV
-            </button>
-          </section>
-
           <div className="toolbar">
             <div className="segmented" role="group" aria-label="Show">
               {(
@@ -109,7 +114,7 @@ export function Mistakes() {
                 </button>
               ))}
             </div>
-            <span className="small muted">Largest first</span>
+            <span className="small muted push-right">Largest first</span>
           </div>
 
           {shown.length > 0 ? (
@@ -205,15 +210,16 @@ function MistakeRow({
   const proven = p.evidence_checked && i >= 0 && i < p.signature.length;
   return (
     <li>
-      <Link to={paths.mistake(data.question, p.group)} className="mistake-row">
-        <span className={`status ${approved ? "done" : ""}`}>
-          {approved ? (
-            <>
-              <Check /> Approved
-            </>
-          ) : (
-            "To review"
-          )}
+      <Link
+        to={paths.mistake(data.question, p.group)}
+        className={`mistake-row ${approved ? "approved" : ""}`}
+      >
+        <span className="mistake-size">
+          <strong>{size}</strong>
+          <span className="small muted">{size === 1 ? "submission" : "submissions"}</span>
+          <span className="share" aria-hidden="true">
+            <span style={{ width: `${Math.min(100, (100 * size) / data.counts.grouped)}%` }} />
+          </span>
         </span>
         <span className="mistake-main">
           <span className="mistake-cause">{headline(p.likely_cause)}</span>
@@ -229,12 +235,19 @@ function MistakeRow({
             </span>
           )}
         </span>
-        <span className="mistake-size">
-          <strong>{size}</strong>
-          <span className="small muted">{size === 1 ? "submission" : "submissions"}</span>
-          <span className="share" aria-hidden="true">
-            <span style={{ width: `${Math.min(100, (100 * size) / data.counts.grouped)}%` }} />
+        <span className="mistake-end">
+          <span className={`status ${approved ? "done" : ""}`}>
+            {approved ? (
+              <>
+                <Check /> Approved
+              </>
+            ) : (
+              "To review"
+            )}
           </span>
+          <svg className="chevron" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+          </svg>
         </span>
       </Link>
     </li>

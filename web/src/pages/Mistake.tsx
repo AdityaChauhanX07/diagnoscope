@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router";
 import { Behavior, Check, Warn } from "../components/Behavior";
 import { Code, RepairDiff } from "../components/Code";
@@ -59,27 +59,36 @@ export function Mistake() {
   return (
     <div className="page">
       <nav className="mistake-nav" aria-label="Mistakes">
-        <span className="crumbs small">
-          <Link to={paths.mistakes(q)}>All mistakes</Link> / {index + 1} of {review.mistakes.length}
-        </span>
-        <span className="toolbar">
-          {prev && (
-            <Link className="button" to={paths.mistake(q, prev.group)}>
-              Previous
-            </Link>
-          )}
-          {next && (
-            <Link className="button" to={paths.mistake(q, next.group)}>
-              Next
-            </Link>
-          )}
+        <Link to={paths.mistakes(q)} className="back-link">
+          <Arrow left /> All mistakes
+        </Link>
+        <span className="pager">
+          <span className="small muted">
+            Mistake {index + 1} of {review.mistakes.length}
+          </span>
+          <PagerLink to={prev && paths.mistake(q, prev.group)} label="Previous mistake">
+            <Arrow left />
+          </PagerLink>
+          <PagerLink to={next && paths.mistake(q, next.group)} label="Next mistake">
+            <Arrow />
+          </PagerLink>
         </span>
       </nav>
 
-      <header className="page-head">
-        <p className="eyebrow">
-          {plural(size, "submission")} · fails {failed} of {p.signature.length} tests
-        </p>
+      <header className="mistake-head">
+        <div className="mistake-meta">
+          <span className="badge">{plural(size, "submission")}</span>
+          <span className="badge">
+            fails {failed} of {p.signature.length} tests
+          </span>
+          {draft.approved ? (
+            <span className="badge good">
+              <Check /> Approved
+            </span>
+          ) : (
+            <span className="badge accent">To review</span>
+          )}
+        </div>
         <h1 className="mistake-title">{headline(p.likely_cause)}</h1>
         <p className="small muted">
           Drafted by {p.model}
@@ -90,29 +99,39 @@ export function Mistake() {
 
       <div className="pattern">
         <div className="pattern-side">
-          <section className="card pattern-side" aria-labelledby="proof">
-            <h2 id="proof" className="card-title">
-              Proof
-            </h2>
+          <section className="card proof-card" aria-labelledby="proof">
+            <div className="card-title-row">
+              <h2 id="proof" className="card-title">
+                The test that proves it
+              </h2>
+              {p.evidence_test && <Checked ok={p.evidence_checked} />}
+            </div>
             {p.evidence_test ? (
-              <div className="pattern-side">
-                <div className="evidence">
-                  <span className="call">{p.evidence_test}</span>
-                  <Checked ok={p.evidence_checked} />
-                </div>
+              <>
+                <p className="call proof-call">{p.evidence_test}</p>
                 {p.evidence_checked && (
                   <ProofResult call={p.evidence_test} pattern={p} data={data} />
                 )}
-              </div>
+              </>
             ) : (
               <p className="small muted">The draft names no test.</p>
             )}
           </section>
 
-          <section className="card pattern-side" aria-labelledby="message">
-            <label id="message" className="card-title" htmlFor={`hint-${group}`}>
-              Message to these students
-            </label>
+          <section className="card message-card" aria-labelledby="message">
+            <div className="card-title-row">
+              <label id="message" className="card-title" htmlFor={`hint-${group}`}>
+                Message to these students
+              </label>
+              {draft.text !== undefined && (
+                <button
+                  className="link-button"
+                  onClick={() => review.update(group, { text: undefined })}
+                >
+                  Restore the draft
+                </button>
+              )}
+            </div>
             <textarea
               id={`hint-${group}`}
               className="textarea"
@@ -126,51 +145,6 @@ export function Mistake() {
                 <Checked ok={p.try_checked} />
               </div>
             )}
-            <div className="toolbar">
-              <button
-                className={`button ${draft.approved ? "" : "primary"}`}
-                onClick={() => review.update(group, { approved: !draft.approved })}
-              >
-                {draft.approved ? "Withdraw approval" : "Approve"}
-              </button>
-              {draft.approved && (
-                <span className="badge good">
-                  <Check /> approved
-                </span>
-              )}
-              {draft.approved && next && (
-                <Link className="button push-right" to={paths.mistake(q, next.group)}>
-                  Next mistake
-                </Link>
-              )}
-            </div>
-            <div className="toolbar">
-              {draft.text !== undefined && (
-                <button
-                  className="link-button"
-                  onClick={() => review.update(group, { text: undefined })}
-                >
-                  Restore the draft
-                </button>
-              )}
-              {targets.length > 0 && (
-                <select
-                  className="select merge-select"
-                  aria-label="Merge into another mistake"
-                  value=""
-                  onChange={(e) => review.merge(group, Number(e.target.value))}
-                >
-                  <option value="" disabled>
-                    Same message as…
-                  </option>
-                  {targets.map((t) => (
-                    <option key={t.group} value={t.group}>
-                      {truncate(headline(t.likely_cause))}
-                    </option>
-                  ))}
-                </select>
-              )}
-            </div>
             {parts.length > 0 && (
               <div className="merged">
                 <span className="small muted">Also sent to:</span>
@@ -185,6 +159,57 @@ export function Mistake() {
                     </button>
                   </span>
                 ))}
+              </div>
+            )}
+            <div className="message-actions">
+              {draft.approved ? (
+                <>
+                  {next && (
+                    <Link className="button primary" to={paths.mistake(q, next.group)}>
+                      Next mistake <Arrow />
+                    </Link>
+                  )}
+                  <button
+                    className="button"
+                    onClick={() => review.update(group, { approved: false })}
+                  >
+                    Withdraw approval
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button
+                    className="button primary"
+                    onClick={() => review.update(group, { approved: true })}
+                  >
+                    <Check /> Approve message
+                  </button>
+                  {next && (
+                    <Link className="button" to={paths.mistake(q, next.group)}>
+                      Skip for now
+                    </Link>
+                  )}
+                </>
+              )}
+            </div>
+            {targets.length > 0 && (
+              <div className="merge-row">
+                <span className="small muted">Same words fit another mistake?</span>
+                <select
+                  className="select merge-select"
+                  aria-label="Merge into another mistake"
+                  value=""
+                  onChange={(e) => review.merge(group, Number(e.target.value))}
+                >
+                  <option value="" disabled>
+                    Send its message instead…
+                  </option>
+                  {targets.map((t) => (
+                    <option key={t.group} value={t.group}>
+                      {truncate(headline(t.likely_cause))}
+                    </option>
+                  ))}
+                </select>
               </div>
             )}
           </section>
@@ -278,13 +303,13 @@ function ProofResult({
   if (i < 0 || i >= pattern.signature.length) return null;
   return (
     <dl className="proof">
-      <div>
+      <div className="proof-got">
         <dt className="small muted">These submissions return</dt>
         <dd>
           <Behavior value={pattern.signature[i]} />
         </dd>
       </div>
-      <div>
+      <div className="proof-want">
         <dt className="small muted">The reference returns</dt>
         <dd>
           <Behavior value={data.tests[i].expected} />
@@ -293,3 +318,36 @@ function ProofResult({
     </dl>
   );
 }
+
+function PagerLink({
+  to,
+  label,
+  children,
+}: {
+  to: string | undefined;
+  label: string;
+  children: ReactNode;
+}) {
+  return to ? (
+    <Link className="icon-button" to={to} aria-label={label}>
+      {children}
+    </Link>
+  ) : (
+    <span className="icon-button disabled" aria-hidden="true">
+      {children}
+    </span>
+  );
+}
+
+const Arrow = ({ left }: { left?: boolean }) => (
+  <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+    <path
+      d={left ? "M13 8H3.5M7.5 3.5 3 8l4.5 4.5" : "M3 8h9.5M8.5 3.5 13 8l-4.5 4.5"}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
