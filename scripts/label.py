@@ -7,10 +7,10 @@ q and pick up where you left off.
     python scripts/label.py                    # the full 90-program sample
     python scripts/label.py --question 5
     python scripts/label.py --limit 20 --out eval/labels_r2.csv   # second rater
+    python scripts/label.py --redo-unsure      # revisit programs marked unsure
 """
 
 import argparse
-import csv
 import difflib
 import os
 import re
@@ -30,6 +30,7 @@ parser = argparse.ArgumentParser(
 parser.add_argument("--question", type=int, choices=[3, 5])
 parser.add_argument("--out", type=Path, default=EVAL / "labels.csv")
 parser.add_argument("--limit", type=int, help="stop after this many programs per question")
+parser.add_argument("--redo-unsure", action="store_true", help="relabel programs marked unsure")
 args = parser.parse_args()
 
 if sys.platform == "win32":
@@ -74,23 +75,29 @@ if args.question:
 if args.limit:
     sample = sample.groupby("question").head(args.limit)
 
-done = set()
-if args.out.exists():
-    done = set(pd.read_csv(args.out).program_id)
-else:
-    with args.out.open("w", newline="") as f:
-        csv.writer(f).writerow(FIELDS)
+HOW_TO = """
+For each program: read the code (and the repair, if it helps), decide which
+mistake it makes, and type the number of the matching pattern. Type u only if
+you really can't tell. Notes are optional; press Enter to skip them.
+"""
 
-todo = sample[~sample.program_id.isin(done)]
+if args.out.exists():
+    labels = pd.read_csv(args.out, dtype={"note": str}, keep_default_na=False)
+else:
+    labels = pd.DataFrame(columns=FIELDS)
+
+redo = set(labels.program_id[labels.label == "unsure"]) if args.redo_unsure else set()
+todo = sample[~sample.program_id.isin(set(labels.program_id) - redo)]
 labeled = len(sample) - len(todo)
 print(f"{labeled} labeled, {len(todo)} to go -> {args.out}")
+print(HOW_TO)
 
 for q, rows in todo.groupby("question"):
     question = load_question(q)
     sources = load_programs([q]).set_index("program_id").source
     repairs = load_repairs(q)
     codes = taxonomy[q]
-    menu = "  ".join(f"{i}:{code}" for i, (code, _) in enumerate(codes, 1))
+    menu = "\n".join(f"  {i:>2}  {code:<24}{name}" for i, (code, name) in enumerate(codes, 1))
 
     print(paint(f"\n=== Question {q}: {question.title}", "1"))
     print(question.description)
@@ -101,10 +108,10 @@ for q, rows in todo.groupby("question"):
             print(f"{n:3} {line}")
         print(paint("\nRefactory repair:", "1"))
         print(repair_diff(repairs.loc[pid]))
-        print(f"\n{menu}\n  u:unsure  s:skip  q:quit")
+        print(f"\nWhich mistake does this program make?\n{menu}")
 
         while True:
-            answer = input("label> ").strip().lower()
+            answer = input("number (u = can't tell, s = skip, q = quit)> ").strip().lower()
             if answer == "q":
                 sys.exit(0)
             if answer == "s":
@@ -119,13 +126,15 @@ for q, rows in todo.groupby("question"):
             if answer in {code for code, _ in codes}:
                 label = answer
                 break
-            print("  pick a number, a code name, u, s or q")
+            print(f"  type a number from 1 to {len(codes)}, or u, s or q")
 
         if label is None:
             continue
-        note = input("note> ").strip()
-        with args.out.open("a", newline="") as f:
-            csv.writer(f).writerow([q, pid, label, note])
+        print(f"  -> {label}")
+        note = input("note, optional (Enter to skip)> ").strip()
+        row = pd.DataFrame([[q, pid, label, note]], columns=FIELDS)
+        labels = pd.concat([labels[labels.program_id != pid], row], ignore_index=True)
+        labels.sort_values(["question", "program_id"]).to_csv(args.out, index=False)
         labeled += 1
 
 print(f"\n{labeled} of {len(sample)} labeled in {args.out}")
