@@ -53,7 +53,7 @@ if args.out.exists():
     ratings = pd.read_csv(args.out, keep_default_na=False)
 else:
     ratings = pd.DataFrame(columns=FIELDS)
-done = set(zip(ratings.question, ratings.group))
+done = set(zip(ratings.question, ratings.group, strict=True))
 
 HOW_TO = """
 Rate whether you would send this draft, as written, to every student in the

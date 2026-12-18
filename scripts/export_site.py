@@ -189,7 +189,7 @@ for number in args.questions:
             folder, buggy.set_index("program_id").source, load_repairs(number)
         ),
         "flags": flags_for(question, cands, correct),
-        "sources": dict(zip(buggy.program_id, buggy.source)),
+        "sources": dict(zip(buggy.program_id, buggy.source, strict=True)),
         "evaluation": json.loads(eval_path.read_text()) if eval_path.exists() else None,
     }
     OUT.mkdir(parents=True, exist_ok=True)
