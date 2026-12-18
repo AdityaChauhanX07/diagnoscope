@@ -20,6 +20,23 @@ python scripts/download_data.py
 pytest
 ```
 
+Student programs are only ever run in a child process with CPU, memory and
+time limits (`diagnoscope/harness.py`). Batch runs over the whole dataset go
+through a container with no network and a read-only filesystem:
+
+```bash
+scripts/sandbox.sh scripts/<script>.py
+```
+
+## Evaluation labels
+
+90 buggy attempts (50 from Duplicate elimination, 40 from Top-K, seed 42) are
+labeled by hand against `eval/taxonomy.md` before any grouping is run:
+
+```bash
+python scripts/label.py
+```
+
 ## Data
 
 Diagnoscope is developed and evaluated on the public
