@@ -80,6 +80,20 @@ export interface Flag {
   examples: { call: string; expected: Behavior; observed: Behavior }[];
 }
 
+export interface BannedUse {
+  id: string;
+  correct: boolean;
+  lines: number[]; // one-based
+  source: string;
+}
+
+export interface Banned {
+  names: string[];
+  attempts: BannedUse[];
+  // Attempts that mention a banned name without reaching the built-in.
+  lookalikes: number;
+}
+
 export interface Scores {
   precision: number;
   recall: number;
@@ -125,6 +139,7 @@ export interface QuestionData {
   nodes: SplitNode[];
   patterns: Pattern[];
   flags: Flag[];
+  banned: Banned | null;
   // Source of every grouped attempt, by id.
   sources: Record<string, string>;
   evaluation: Evaluation | null;

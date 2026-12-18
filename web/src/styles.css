@@ -921,6 +921,22 @@ details.disclosure > summary::-webkit-details-marker {
   font-size: 13px;
 }
 
+.banned {
+  margin-top: 16px;
+}
+
+.banned > p {
+  max-width: 760px;
+}
+
+.banned-lines {
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+}
+
 .checks {
   list-style: none;
   margin: 14px 0 0;
