@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router";
 import { useIndex } from "../data";
 
@@ -48,7 +48,7 @@ export function Shell() {
     <>
       <header className="topbar">
         <div className="topbar-inner">
-          <Link to="/" className="brand">
+          <Link to="/" className="brand" aria-label="Diagnoscope home">
             <img src="/favicon.svg" alt="" />
             <span>Diagnoscope</span>
           </Link>
@@ -95,7 +95,9 @@ export function Shell() {
         </div>
       </header>
       <main>
-        <Outlet />
+        <Suspense fallback={<div className="page" aria-busy="true" />}>
+          <Outlet />
+        </Suspense>
       </main>
       <footer className="footer">
         <div className="footer-inner">

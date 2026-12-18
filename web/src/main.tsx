@@ -5,20 +5,26 @@ import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/500.css";
 import "./styles.css";
 
-import { StrictMode } from "react";
+import { lazy, StrictMode, type ComponentType } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Route, Routes } from "react-router";
 import { Shell } from "./components/Shell";
-import { About } from "./pages/About";
-import { Compare } from "./pages/Compare";
-import { Evaluation } from "./pages/Evaluation";
-import { Flags } from "./pages/Flags";
 import { Home } from "./pages/Home";
 import { NotFound } from "./pages/NotFound";
-import { Patterns } from "./pages/Patterns";
 import { QuestionLayout } from "./pages/QuestionLayout";
-import { SplitView } from "./pages/SplitView";
-import { TestCard } from "./pages/TestCard";
+
+// Each page loads on first visit, so the home page doesn't pay for charts and
+// syntax highlighting.
+const page = <K extends string>(load: () => Promise<Record<K, ComponentType>>, name: K) =>
+  lazy(() => load().then((module) => ({ default: module[name] })));
+
+const About = page(() => import("./pages/About"), "About");
+const Compare = page(() => import("./pages/Compare"), "Compare");
+const Evaluation = page(() => import("./pages/Evaluation"), "Evaluation");
+const Flags = page(() => import("./pages/Flags"), "Flags");
+const Patterns = page(() => import("./pages/Patterns"), "Patterns");
+const SplitView = page(() => import("./pages/SplitView"), "SplitView");
+const TestCard = page(() => import("./pages/TestCard"), "TestCard");
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
