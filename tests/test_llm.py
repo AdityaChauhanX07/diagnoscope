@@ -19,8 +19,9 @@ def fake_api(monkeypatch, tmp_path):
     def post(url, json, headers, timeout):
         sent.append(json)
         status, text = replies.pop(0)
-        payload = {"choices": [{"message": {"content": text}}]}
-        return httpx.Response(status, json=payload)
+        if status != 200:
+            return httpx.Response(status, text=text)
+        return httpx.Response(status, json={"choices": [{"message": {"content": text}}]})
 
     monkeypatch.setattr(llm.httpx, "post", post)
     monkeypatch.setattr(llm.time, "sleep", lambda s: None)
@@ -54,6 +55,16 @@ def test_overload_is_retried(fake_api):
     replies += [(503, ""), (429, ""), (200, '{"a": 5, "b": 6}')]
     assert llm.ask("p", Pair) == Pair(a=5, b=6)
     assert len(sent) == 3
+
+
+def test_rate_limit_waits_as_long_as_the_server_asks(fake_api, monkeypatch):
+    replies, _ = fake_api
+    waits = []
+    monkeypatch.setattr(llm.time, "sleep", waits.append)
+    quota = "Quota exceeded for metric ... Please retry in 37.2s."
+    replies += [(429, quota), (503, "overloaded"), (200, '{"a": 1, "b": 1}')]
+    llm.ask("p", Pair)
+    assert waits == [pytest.approx(38.2), 20]
 
 
 def test_missing_key(monkeypatch, tmp_path):

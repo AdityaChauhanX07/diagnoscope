@@ -13,6 +13,7 @@ are not stored, since they contain dataset code.
 import hashlib
 import json
 import os
+import re
 import time
 from pathlib import Path
 from typing import TypeVar
@@ -26,6 +27,10 @@ CACHE_DIR = Path(__file__).resolve().parents[1] / "cache" / "llm"
 
 # Gemini answers 503 under load and 429 on free-tier rate limits; both pass.
 RETRY_STATUS = {429, 500, 502, 503, 504}
+# A 429 says how long the quota window has left, as "Please retry in 37.2s."
+# and as a RetryInfo detail.
+RETRY_HINT = re.compile(r'retry in ([\d.]+)s|"retryDelay": ?"(\d+)s"')
+MAX_WAIT = 120
 
 T = TypeVar("T", bound=BaseModel)
 
@@ -47,7 +52,7 @@ def _post(messages, schema: type[BaseModel], model: str) -> str:
         },
     }
     resp = None
-    for attempt in range(6):
+    for attempt in range(8):
         try:
             resp = httpx.post(
                 f"{BASE_URL}/chat/completions",
@@ -59,12 +64,19 @@ def _post(messages, schema: type[BaseModel], model: str) -> str:
             resp = None
         if resp is not None and resp.status_code not in RETRY_STATUS:
             break
-        time.sleep(min(90, 10 * 2**attempt))
+        time.sleep(_wait(resp, attempt))
     if resp is None:
         raise LLMError(f"{model} could not be reached")
     if resp.status_code != 200:
-        raise LLMError(f"{model} returned {resp.status_code}: {resp.text[:300]}")
+        raise LLMError(f"{model} returned {resp.status_code}: {' '.join(resp.text.split())[:600]}")
     return resp.json()["choices"][0]["message"]["content"]
+
+
+def _wait(resp, attempt: int) -> float:
+    hint = RETRY_HINT.search(resp.text) if resp is not None else None
+    if hint:
+        return min(MAX_WAIT, float(hint.group(1) or hint.group(2)) + 1)
+    return min(MAX_WAIT, 10 * 2**attempt)
 
 
 def ask(prompt: str, schema: type[T], model: str = MODEL) -> T:
