@@ -1679,19 +1679,58 @@ details.disclosure > summary::-webkit-details-marker {
 
 .compare-pickers {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
-  gap: 20px;
-  align-items: end;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 16px 20px;
+  align-items: center;
 }
 
-.picker .select {
+.picker {
+  display: grid;
+  gap: 6px;
+}
+
+.picker .select,
+.picker .input {
   width: 100%;
 }
 
+.compare-pickers .swap {
+  margin-top: 22px;
+}
+
 .compare-actions {
+  grid-column: 1 / -1;
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.compare-summary {
+  margin: 4px 0 0;
+  max-width: 760px;
+  line-height: 1.55;
+}
+
+.apart-later {
+  margin-left: 8px;
+  color: var(--ink-2);
+}
+
+.side-head {
+  display: grid;
+  gap: 2px;
+  margin-bottom: 12px;
+}
+
+.side-head h2 {
+  font-size: 15px;
+}
+
+.side-head p {
+  margin: 0;
 }
 
 .compare-code {
@@ -2533,6 +2572,11 @@ mark.diff-key {
 }
 
 @media (max-width: 960px) {
+  .compare-pickers .swap {
+    margin: 0;
+    justify-self: center;
+    transform: rotate(90deg);
+  }
   .split-layout,
   .split-cards,
   .compare-pickers,

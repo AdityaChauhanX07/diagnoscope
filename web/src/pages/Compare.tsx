@@ -1,12 +1,17 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { finalGroups, splitPairs } from "../attempts";
-import { Behavior, Verdict } from "../components/Behavior";
+import { Behavior, Diff, Verdict } from "../components/Behavior";
 import { Code } from "../components/Code";
-import { plural } from "../format";
+import { Ticked } from "../components/Title";
+import { mistakeTitle, plural, sentence } from "../format";
 import type { Pattern, QuestionData } from "../types";
 import { assignmentLabel, paths } from "../paths";
 import { useData } from "./QuestionLayout";
+
+// Option text can't hold markup, so titles drop their backticks there.
+const groupName = (g: Pattern) =>
+  g.likely_cause ? mistakeTitle(g).replaceAll("`", "") : `Undrafted group ${g.group}`;
 
 export function Compare() {
   const data = useData();
@@ -21,50 +26,54 @@ export function Compare() {
   const pairIndex = pairs.findIndex((p) => p.a === a && p.b === b);
 
   const choose = (side: "a" | "b", id: string) => {
-    const next = { a: a ?? "", b: b ?? "", [side]: id };
-    setParams(next, { replace: true });
+    setParams({ a: a ?? "", b: b ?? "", [side]: id }, { replace: true });
   };
-  const showPair = (i: number) => {
-    const pair = pairs[(i + pairs.length) % pairs.length];
+  const nextPair = () => {
+    const pair = pairs[(pairIndex + 1) % pairs.length];
     setParams({ a: pair.a, b: pair.b }, { replace: true });
   };
 
   return (
     <div className="page">
       <header className="page-head">
-        <p className="eyebrow">{assignmentLabel(data.question)} · Compare</p>
-        <h1>Same failed tests, different mistakes</h1>
+        <p className="eyebrow">{assignmentLabel(data.question)} · Compare submissions</p>
+        <h1>Compare two submissions</h1>
         <p className="lede">
-          Pick two submissions to see what each returns on every test. Submissions that fail the
-          course's tests in exactly the same way get the same autograder feedback, even when their
-          bugs differ.
+          See what two submissions return on every test, and the first test that tells them apart.
         </p>
       </header>
 
       <div className="card compare-pickers">
-        <Picker
-          label="Submission A"
-          value={a}
-          groups={data.patterns}
-          onChange={(id) => choose("a", id)}
-        />
-        <Picker
-          label="Submission B"
-          value={b}
-          groups={data.patterns}
-          onChange={(id) => choose("b", id)}
-        />
-        <div className="compare-actions">
-          <span className="small muted">Pairs that an added test split</span>
-          <div className="toolbar">
-            <button className="button" onClick={() => showPair(pairIndex - 1)}>
-              Previous pair
+        <Picker side="A" value={a} data={data} onChange={(id) => choose("a", id)} />
+        <button
+          className="icon-button swap"
+          onClick={() => setParams({ a: b ?? "", b: a ?? "" }, { replace: true })}
+          aria-label="Swap A and B"
+          title="Swap A and B"
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+            <path
+              d="M2.5 5.5h10M10 3l2.5 2.5L10 8M13.5 10.5h-10M6 8l-2.5 2.5L6 13"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
+        <Picker side="B" value={b} data={data} onChange={(id) => choose("b", id)} />
+        {pairs.length > 0 && (
+          <div className="compare-actions">
+            <button className="button" onClick={nextPair}>
+              Show an interesting pair
             </button>
-            <button className="button" onClick={() => showPair(pairIndex + 1)}>
-              Next pair
-            </button>
+            <span className="small muted">
+              {pairIndex >= 0 ? `Pair ${pairIndex + 1} of ${pairs.length}: ` : ""}
+              submissions the course's tests can't tell apart but an added test can
+            </span>
           </div>
-        </div>
+        )}
       </div>
 
       {a && b && groupA && groupB && (
@@ -81,37 +90,75 @@ export function Compare() {
 }
 
 function Picker({
-  label,
+  side,
   value,
-  groups,
+  data,
   onChange,
 }: {
-  label: string;
+  side: "A" | "B";
   value?: string;
-  groups: Pattern[];
+  data: QuestionData;
   onChange: (id: string) => void;
 }) {
-  const id = `pick-${label.at(-1)}`;
+  const [query, setQuery] = useState("");
+  const sorted = useMemo(
+    () => [...data.patterns].sort((x, y) => y.size - x.size || x.group - y.group),
+    [data.patterns],
+  );
+  const hits = matching(sorted, query);
+  // A swap or a suggested pair can pick something the filter hides; list it anyway.
+  const current = sorted.find((g) => g.members.includes(value ?? ""));
+  const shown =
+    current && !hits.some((g) => g.members.includes(value ?? "")) ? [current, ...hits] : hits;
+  const id = `pick-${side}`;
+
+  const filter = (text: string) => {
+    setQuery(text);
+    // The select can't show a value it no longer lists, so move to the first match.
+    const hits = matching(sorted, text);
+    if (hits.length && !hits.some((g) => g.members.includes(value ?? ""))) {
+      onChange(hits[0].members[0]);
+    }
+  };
+
   return (
     <div className="picker">
       <label className="field-label" htmlFor={id}>
-        {label}
+        Submission {side}
       </label>
+      <input
+        type="search"
+        className="input"
+        placeholder="Filter by mistake or ID"
+        aria-label={`Filter the submissions for ${side}`}
+        value={query}
+        onChange={(e) => filter(e.target.value)}
+      />
       <select id={id} className="select" value={value} onChange={(e) => onChange(e.target.value)}>
-        {[...groups]
-          .sort((x, y) => y.size - x.size || x.group - y.group)
-          .map((g) => (
-            <optgroup key={g.group} label={`Group ${g.group} · ${plural(g.size, "submission")}`}>
-              {g.members.map((m) => (
-                <option key={m} value={m}>
-                  {m}
-                </option>
-              ))}
-            </optgroup>
-          ))}
+        {shown.map((g) => (
+          <optgroup key={g.group} label={`${groupName(g)} (${g.size})`}>
+            {g.members.map((m) => (
+              <option key={m} value={m}>
+                {m}
+              </option>
+            ))}
+          </optgroup>
+        ))}
       </select>
+      {query.trim() && !hits.length && <p className="small muted">Nothing matches “{query}”.</p>}
     </div>
   );
+}
+
+/** Groups whose mistake matches the query, or failing that, the members whose ID does. */
+function matching(groups: Pattern[], query: string): Pattern[] {
+  const needle = query.trim().toLowerCase();
+  if (!needle) return groups;
+  return groups.flatMap((g) => {
+    if (groupName(g).toLowerCase().includes(needle)) return [g];
+    const members = g.members.filter((m) => m.toLowerCase().includes(needle));
+    return members.length ? [{ ...g, members }] : [];
+  });
 }
 
 function Verdicts({
@@ -134,16 +181,31 @@ function Verdicts({
   else if (first < 0)
     summary =
       "These two behave the same on every test, including the added ones, so they share a group.";
-  else if (first < original) summary = "The course's own tests already tell these two apart.";
   else {
-    const round = first - original + 1;
-    summary = (
+    const apart = (
       <>
-        On the course's {original} tests these two return exactly the same thing, so an autograder
-        sends them the same feedback.{" "}
-        <Link to={paths.test(data.question, round)}>Test {round}</Link> tells them apart.
+        A {sentence(sigA[first])}, B {sentence(sigB[first])}.
       </>
     );
+    if (first < original) {
+      summary = (
+        <>
+          The course's own tests already tell these two apart. On{" "}
+          <code>{data.tests[first].call}</code>, {apart}
+        </>
+      );
+    } else {
+      const round = first - original + 1;
+      summary = (
+        <>
+          Same result on all {original} course tests, so an autograder sends both the same feedback.{" "}
+          <Link to={paths.test(data.question, round)}>
+            Added test {round}, <code>{data.tests[first].call}</code>
+          </Link>
+          , tells them apart: {apart}
+        </>
+      );
+    }
   }
 
   return (
@@ -151,7 +213,7 @@ function Verdicts({
       <div className="card-head">
         <div>
           <h2 id="compare-tests">What each returns</h2>
-          <p className="muted small">{summary}</p>
+          <p className="compare-summary">{summary}</p>
         </div>
       </div>
       <div className="table-scroll">
@@ -168,14 +230,13 @@ function Verdicts({
             {data.tests.map((test, i) => {
               const apart = sigA[i] !== sigB[i];
               return (
-                <tr key={test.call} className={apart ? "highlight" : ""}>
+                <tr key={test.call} className={i === first ? "highlight" : ""}>
                   <td>
                     <span className="call">{test.call}</span>
                     <div className="small muted">
                       {test.original ? "course test" : `added test ${i - original + 1}`}
-                      {apart && i === first && (
-                        <span className="badge accent apart">tells them apart</span>
-                      )}
+                      {i === first && <span className="badge accent apart">tells them apart</span>}
+                      {apart && i !== first && <span className="apart-later">also differs</span>}
                     </div>
                   </td>
                   <td>
@@ -184,7 +245,7 @@ function Verdicts({
                   {[sigA[i], sigB[i]].map((got, side) => (
                     <td key={side}>
                       <div className="behavior-compare">
-                        <Behavior value={got} />
+                        <Diff value={got} against={test.expected} />
                         <Verdict match={got === test.expected} />
                       </div>
                     </td>
@@ -195,6 +256,10 @@ function Verdicts({
           </tbody>
         </table>
       </div>
+      <p className="small muted">
+        <mark className="diff-key">Marked</mark> items differ from the reference's at the same
+        place.
+      </p>
     </section>
   );
 }
@@ -212,18 +277,20 @@ function Side({
 }) {
   return (
     <section className="card" aria-label={`Submission ${label}`}>
-      <div className="card-head">
+      <div className="side-head">
         <h2 className="mono">
           {label} · {id}
         </h2>
-        <span className="small muted">
+        <p className="small">
           {group.likely_cause ? (
-            <Link to={paths.mistake(data.question, group.group)}>Group {group.group}</Link>
+            <Link to={paths.mistake(data.question, group.group)}>
+              <Ticked text={mistakeTitle(group)} />
+            </Link>
           ) : (
-            `Group ${group.group}`
-          )}{" "}
-          · {plural(group.size, "submission")}
-        </span>
+            <span className="muted">Undrafted group {group.group}</span>
+          )}
+          <span className="muted"> · {plural(group.size, "submission")}</span>
+        </p>
       </div>
       <Code source={data.sources[id]} />
     </section>
