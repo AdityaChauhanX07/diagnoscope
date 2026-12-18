@@ -1,0 +1,5 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "schema": "PatternReply",
+ "reply": "{\n  \"likely_cause\": \"The code creates an infinite loop or runs past the time limit because it repeatedly mutates the input list during iteration or fails to reduce the list length properly in certain test cases.\",\n  \"evidence_test\": \"top_k([9, 9, 4, 9, 7, 9, 3, 1, 6], 5)\",\n  \"confidence\": \"high\",\n  \"hint\": \"When working with loops that process and modify collections, it is easy to accidentally skip elements or create conditions where the loop never terminates. Try running your function with a small input and check if the loop finishes successfully. What happens to the items in your list after each iteration?\",\n  \"try_this\": \"top_k([4, 5, 2, 3, 1, 6], 3)\",\n  \"question\": \"Does your loop properly shrink the list until it becomes empty, or do certain elements cause it to run indefinitely?\"\n}"
+}

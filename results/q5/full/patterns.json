@@ -1,0 +1,1844 @@
+[
+ {
+  "group":0,
+  "size":6,
+  "rare":false,
+  "signature":[
+   "E:NameError",
+   "E:NameError",
+   "E:NameError",
+   "E:NameError",
+   "E:NameError",
+   "V:[]",
+   "E:NameError"
+  ],
+  "sample":[
+   "wrong_5_044",
+   "wrong_5_012",
+   "wrong_5_004"
+  ],
+  "likely_cause":"The code attempts to reference a variable that was never defined or initialized within the function scope, resulting in a NameError.",
+  "evidence_test":"top_k([4, 5], 1)",
+  "confidence":"high",
+  "hint":"When writing functions, make sure every variable name you use in your loops and conditions has been correctly defined. Try testing your function with a small input like top_k([4, 5], 1) and see if it runs without crashing. Can you check if all the variable names you typed match the parameters you received?",
+  "try_this":"top_k([4, 5], 1)",
+  "question":"Are all the variable names used inside your function spelled exactly the same way as the parameters?",
+  "evidence_checked":true,
+  "try_checked":true,
+  "members":[
+   "wrong_5_002",
+   "wrong_5_004",
+   "wrong_5_012",
+   "wrong_5_013",
+   "wrong_5_017",
+   "wrong_5_044"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":1,
+  "size":5,
+  "rare":false,
+  "signature":[
+   "TIMEOUT",
+   "TIMEOUT",
+   "TIMEOUT",
+   "TIMEOUT",
+   "TIMEOUT",
+   "V:[]",
+   "TIMEOUT"
+  ],
+  "sample":[
+   "wrong_5_027",
+   "wrong_5_043",
+   "wrong_5_028"
+  ],
+  "likely_cause":"The code creates an infinite loop or runs past the time limit because it repeatedly mutates the input list during iteration or fails to reduce the list length properly in certain test cases.",
+  "evidence_test":"top_k([9, 9, 4, 9, 7, 9, 3, 1, 6], 5)",
+  "confidence":"high",
+  "hint":"When working with loops that process and modify collections, it is easy to accidentally skip elements or create conditions where the loop never terminates. Try running your function with a small input and check if the loop finishes successfully. What happens to the items in your list after each iteration?",
+  "try_this":"top_k([4, 5, 2, 3, 1, 6], 3)",
+  "question":"Does your loop properly shrink the list until it becomes empty, or do certain elements cause it to run indefinitely?",
+  "evidence_checked":true,
+  "try_checked":true,
+  "members":[
+   "wrong_5_027",
+   "wrong_5_028",
+   "wrong_5_043",
+   "wrong_5_051",
+   "wrong_5_078"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":2,
+  "size":4,
+  "rare":false,
+  "signature":[
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "V:[]",
+   "E:TypeError"
+  ],
+  "sample":[
+   "wrong_5_011",
+   "wrong_5_088",
+   "wrong_5_066"
+  ],
+  "likely_cause":"The code attempts to access each element as a nested structure using subscripting like item[1], which fails with a TypeError because the input is a list of simple integers instead of pairs or tuples.",
+  "evidence_test":"top_k([9, 8, 4, 5, 7, 2, 3, 1, 6], 5)",
+  "confidence":"high",
+  "hint":"Your sorting logic treats every number in the input list as if it contains multiple parts, like a pair or a tuple, by using index access on it. However, the input is just a standard list of integers. Try running your function with a simple list of numbers to see what happens when you attempt to access an element inside an integer.",
+  "try_this":"top_k([4, 5], 1)",
+  "question":"What kind of data structure does your code expect each element in the input list to be, and what is it actually receiving?",
+  "evidence_checked":true,
+  "try_checked":true,
+  "members":[
+   "wrong_5_011",
+   "wrong_5_026",
+   "wrong_5_066",
+   "wrong_5_088"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":3,
+  "size":4,
+  "rare":false,
+  "signature":[
+   "V:[9, 9, 9, 9, 7]",
+   "V:[9, 8, 7, 6, 5]",
+   "V:[6, 5, 4, 3, 2, 1]",
+   "V:[6, 5, 4]",
+   "V:[6, 5, 4, 3, 2, 1]",
+   "V:[]",
+   "V:[5]"
+  ],
+  "sample":[
+   "wrong_5_006",
+   "wrong_5_035",
+   "wrong_5_030"
+  ],
+  "likely_cause":"The code processes the input list and collects elements until the loop finishes or breaks, but fails to check if k is zero before starting or completing the extraction process.",
+  "evidence_test":"top_k([4, 5, 2, 3, 1, 6], 0)",
+  "confidence":"high",
+  "hint":"When working with functions that accept a count of elements to return, it is important to handle edge cases where the requested count is zero. Try running your code with an empty extraction limit and see what it currently produces compared to an empty list. How might you check for this case right at the beginning of your function?",
+  "try_this":"top_k([4, 5, 2, 3, 1, 6], 0)",
+  "question":"What should your function return if k is zero, and does your code check for this condition before starting its loop?",
+  "evidence_checked":true,
+  "try_checked":true,
+  "members":[
+   "wrong_5_006",
+   "wrong_5_030",
+   "wrong_5_034",
+   "wrong_5_035"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":4,
+  "size":4,
+  "rare":false,
+  "signature":[
+   "V:[]",
+   "V:[]",
+   "V:[]",
+   "V:[]",
+   "V:[]",
+   "V:[]",
+   "V:[]"
+  ],
+  "sample":[
+   "wrong_5_077",
+   "wrong_5_090",
+   "wrong_5_087"
+  ],
+  "likely_cause":"The code processes the input list to find the top elements but returns an empty list instead of the accumulated results because it slices or references the original list after it has been completely emptied.",
+  "evidence_test":"top_k([4, 5], 1)",
+  "confidence":"high",
+  "hint":"Try running your function with a small input and check what variable you are returning at the end. The task asks your function to return the top k elements in descending order, but your return statement might be looking at the wrong place after the loop finishes. What happens to the original list items as your loop runs?",
+  "try_this":"top_k([4, 5], 1)",
+  "question":"Where are the elements stored as you find them, and what does the original list look like by the time the function reaches the return statement?",
+  "evidence_checked":true,
+  "try_checked":true,
+  "members":[
+   "wrong_5_077",
+   "wrong_5_083",
+   "wrong_5_087",
+   "wrong_5_090"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":5,
+  "size":3,
+  "rare":false,
+  "signature":[
+   "E:IndexError",
+   "E:IndexError",
+   "E:IndexError",
+   "E:IndexError",
+   "V:[]",
+   "V:[]",
+   "E:IndexError"
+  ],
+  "sample":[
+   "wrong_5_037",
+   "wrong_5_069",
+   "wrong_5_085"
+  ],
+  "likely_cause":"The code enters a loop condition based on shrinking the length of the input list, causing an IndexError or premature termination when extracting elements.",
+  "evidence_test":"top_k([4, 5, 2, 3, 1, 6], 3)",
+  "confidence":"high",
+  "hint":"When removing elements from your input list during each iteration, checking the changing length of the list in your loop condition can cause unexpected errors or incorrect indexing. Try running your function with a smaller example and see what happens to the length of the list as you remove items. What happens to your loop condition when the list gets shorter?",
+  "try_this":"top_k([4, 5, 2, 3, 1, 6], 3)",
+  "question":"How does modifying the length of the input list inside your loop affect the termination condition you are using?",
+  "evidence_checked":true,
+  "try_checked":true,
+  "members":[
+   "wrong_5_037",
+   "wrong_5_069",
+   "wrong_5_085"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":6,
+  "size":3,
+  "rare":false,
+  "signature":[
+   "E:NameError",
+   "E:NameError",
+   "E:NameError",
+   "E:NameError",
+   "E:NameError",
+   "E:NameError",
+   "E:NameError"
+  ],
+  "sample":[
+   "wrong_5_046",
+   "wrong_5_052",
+   "wrong_5_067"
+  ],
+  "likely_cause":"The code raises a NameError because it uses variable names or functions that have not been defined in the scope of the program.",
+  "evidence_test":"top_k([9, 9, 4, 9, 7, 9, 3, 1, 6], 5)",
+  "confidence":"high",
+  "hint":"It looks like Python is complaining about a missing name or definition when trying to run your function. Double-check all of your variable names and helper functions to make sure they are properly created and spelled before you use them. Try running one of the test cases to see where the error pops up.",
+  "try_this":"top_k([4, 5, 2, 3, 1, 6], 3)",
+  "question":"Are all the variables and helper functions you used actually defined and spelled correctly in your code?",
+  "evidence_checked":true,
+  "try_checked":true,
+  "members":[
+   "wrong_5_046",
+   "wrong_5_052",
+   "wrong_5_067"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":7,
+  "size":3,
+  "rare":false,
+  "signature":[
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "V:[]",
+   "V:[]",
+   "E:TypeError"
+  ],
+  "sample":[
+   "wrong_5_021",
+   "wrong_5_023",
+   "wrong_5_024"
+  ],
+  "likely_cause":"The code raises a TypeError because it attempts to index or access methods using square brackets instead of parentheses.",
+  "evidence_test":"top_k([9, 9, 4, 9, 7, 9, 3, 1, 6], 5)",
+  "confidence":"high",
+  "hint":"When calling methods like append and remove, Python expects parentheses rather than square brackets. Try running your function with a small input list and check how you are calling your list methods. What punctuation should you use when calling a method to execute it?",
+  "try_this":"top_k([4, 5], 1)",
+  "question":"Are you using square brackets or parentheses when calling your list methods?",
+  "evidence_checked":true,
+  "try_checked":true,
+  "members":[
+   "wrong_5_021",
+   "wrong_5_023",
+   "wrong_5_024"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":8,
+  "size":3,
+  "rare":false,
+  "signature":[
+   "V:[9, 9, 9, 9, 7, 6]",
+   "V:[9, 8, 7, 6, 5, 4]",
+   "E:ValueError",
+   "V:[6, 5, 4, 3]",
+   "V:[6]",
+   "E:ValueError",
+   "V:[5, 4]"
+  ],
+  "sample":[
+   "wrong_5_001",
+   "wrong_5_080",
+   "wrong_5_107"
+  ],
+  "likely_cause":"The code repeats the selection process one time too many because the loop condition includes the starting value or runs for an extra iteration.",
+  "evidence_test":"top_k([4, 5], 1)",
+  "confidence":"high",
+  "hint":"When you are asked to find a specific count of items, it is easy to accidentally include a boundary condition that adds an extra element. Try testing your function with a small list and a small value for k. What does your function return when you ask for just 1 top value from a list of 2 numbers?",
+  "try_this":"top_k([4, 5], 1)",
+  "question":"How many items are added to your result list by the time your loop finishes?",
+  "evidence_checked":true,
+  "try_checked":true,
+  "members":[
+   "wrong_5_001",
+   "wrong_5_080",
+   "wrong_5_107"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":9,
+  "size":3,
+  "rare":false,
+  "signature":[
+   "V:[9, 9, 9, 9, 7, 6]",
+   "V:[9, 8, 7, 6, 5, 4]",
+   "V:[6, 5, 4, 3, 2, 1]",
+   "V:[6, 5, 4, 3]",
+   "V:[6]",
+   "V:[]",
+   "V:[5, 4]"
+  ],
+  "sample":[
+   "wrong_5_008",
+   "wrong_5_018",
+   "wrong_5_097"
+  ],
+  "likely_cause":"The code sorts all elements in the list in descending order and then slices the result up to index k plus one instead of index k.",
+  "evidence_test":"top_k([4, 5], 1)",
+  "confidence":"high",
+  "hint":"Sometimes slicing the final list goes a bit too far and includes an extra element at the end. Try running one of the test cases where k is smaller than the total number of elements to see how many items are actually returned. What do you notice about the length of your returned list compared to the value of k?",
+  "try_this":"top_k([4, 5], 1)",
+  "question":"How many elements does your function return when you only ask for 1 top value?",
+  "evidence_checked":true,
+  "try_checked":true,
+  "members":[
+   "wrong_5_008",
+   "wrong_5_018",
+   "wrong_5_097"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":10,
+  "size":3,
+  "rare":false,
+  "signature":[
+   "V:[9, 9, 9]",
+   "V:[9, 8, 7]",
+   "V:[6, 5, 4]",
+   "V:[6, 5, 4]",
+   "V:[6, 5, 4]",
+   "V:[]",
+   "V:[5, 4]"
+  ],
+  "sample":[
+   "wrong_5_062",
+   "wrong_5_093",
+   "wrong_5_105"
+  ],
+  "likely_cause":"The code hardcodes the return slice limit to three elements regardless of the value of the parameter k.",
+  "evidence_test":"top_k([9, 8, 4, 5, 7, 2, 3, 1, 6], 5)",
+  "confidence":"high",
+  "hint":"Your functions correctly find and sort the largest elements from the list, but they always return just the first three items. Take a close look at how you are slicing your final result before returning it. What happens when you test your function with a different value for k, such as 5?",
+  "try_this":"top_k([9, 8, 4, 5, 7, 2, 3, 1, 6], 5)",
+  "question":"Which variable determines how many items should be included in the final returned list?",
+  "evidence_checked":true,
+  "try_checked":true,
+  "members":[
+   "wrong_5_062",
+   "wrong_5_093",
+   "wrong_5_105"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":11,
+  "size":2,
+  "rare":true,
+  "signature":[
+   "E:IndexError",
+   "E:IndexError",
+   "E:IndexError",
+   "E:IndexError",
+   "E:IndexError",
+   "E:IndexError",
+   "E:IndexError"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_042",
+   "wrong_5_092"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":12,
+  "size":2,
+  "rare":true,
+  "signature":[
+   "E:IndexError",
+   "E:IndexError",
+   "E:IndexError",
+   "E:IndexError",
+   "E:IndexError",
+   "V:[]",
+   "E:IndexError"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_031",
+   "wrong_5_049"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":13,
+  "size":2,
+  "rare":true,
+  "signature":[
+   "E:NameError",
+   "E:NameError",
+   "E:NameError",
+   "E:NameError",
+   "V:[]",
+   "V:[]",
+   "E:NameError"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_063",
+   "wrong_5_086"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":14,
+  "size":2,
+  "rare":true,
+  "signature":[
+   "E:ValueError",
+   "E:ValueError",
+   "E:ValueError",
+   "E:ValueError",
+   "E:ValueError",
+   "E:ValueError",
+   "E:ValueError"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_071",
+   "wrong_5_075"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":15,
+  "size":2,
+  "rare":true,
+  "signature":[
+   "E:ValueError",
+   "E:ValueError",
+   "E:ValueError",
+   "E:ValueError",
+   "V:None",
+   "V:None",
+   "E:ValueError"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_102",
+   "wrong_5_103"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":16,
+  "size":2,
+  "rare":true,
+  "signature":[
+   "E:ValueError",
+   "E:ValueError",
+   "E:ValueError",
+   "E:ValueError",
+   "V:[]",
+   "V:[]",
+   "E:ValueError"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_070",
+   "wrong_5_076"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":17,
+  "size":2,
+  "rare":true,
+  "signature":[
+   "V:[6, 1, 1, 1, 1]",
+   "V:[6, 1, 1, 1, 1]",
+   "V:[6, 1, 1, 1, 1, 1]",
+   "V:[6, 1, 1]",
+   "V:[]",
+   "V:[]",
+   "V:[5]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_094",
+   "wrong_5_095"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":18,
+  "size":2,
+  "rare":true,
+  "signature":[
+   "V:[9, 9, 9, 7, 6]",
+   "V:[8, 7, 6, 5, 4]",
+   "E:ValueError",
+   "V:[5, 4, 3]",
+   "V:[]",
+   "V:[]",
+   "V:[4]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_019",
+   "wrong_5_020"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":19,
+  "size":2,
+  "rare":true,
+  "signature":[
+   "V:[9, 9, 9, 9, 7, 6]",
+   "V:[9, 8, 7, 6, 5, 4]",
+   "E:IndexError",
+   "V:[6, 5, 4, 3]",
+   "V:[6]",
+   "E:IndexError",
+   "V:[5, 4]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_045",
+   "wrong_5_108"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":20,
+  "size":2,
+  "rare":true,
+  "signature":[
+   "V:[9, 9, 9, 9, 7, 6]",
+   "V:[9, 8, 7, 6, 5, 4]",
+   "E:ValueError",
+   "V:[6, 5, 4, 3]",
+   "V:[6]",
+   "V:None",
+   "V:[5, 4]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_081",
+   "wrong_5_082"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":21,
+  "size":2,
+  "rare":true,
+  "signature":[
+   "V:[9, 9, 9, 9, 7, 6]",
+   "V:[9, 8, 7, 6, 5]",
+   "V:[6, 5, 4, 3, 2, 1]",
+   "V:[6, 5, 4, 3]",
+   "V:[]",
+   "V:[]",
+   "V:[5]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_073",
+   "wrong_5_074"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":22,
+  "size":2,
+  "rare":true,
+  "signature":[
+   "V:[9, 9, 9, 9, 7]",
+   "TIMEOUT",
+   "TIMEOUT",
+   "TIMEOUT",
+   "V:[]",
+   "V:[]",
+   "TIMEOUT"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_064",
+   "wrong_5_072"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":23,
+  "size":2,
+  "rare":true,
+  "signature":[
+   "V:[9, 9, 9, 9]",
+   "V:[9, 8, 7, 7]",
+   "V:[6, 4, 3, 2]",
+   "V:[6, 4, 3, 2]",
+   "V:[6, 4, 3, 2]",
+   "V:[]",
+   "V:[5, 0]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_038",
+   "wrong_5_039"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":24,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "E:IndexError",
+   "E:IndexError",
+   "E:IndexError",
+   "E:IndexError",
+   "V:[]",
+   "V:[]",
+   "V:[]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_068"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":25,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "E:IndexError",
+   "TIMEOUT",
+   "E:IndexError",
+   "E:IndexError",
+   "E:IndexError",
+   "V:[]",
+   "TIMEOUT"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_048"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":26,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "E:NameError",
+   "E:NameError",
+   "V:[]",
+   "E:NameError",
+   "E:NameError",
+   "V:[]",
+   "E:NameError"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_009"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":27,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "E:NameError",
+   "E:NameError",
+   "E:TypeError"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_022"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":28,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_029"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":29,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "V:[4, 5, 2, 3, 1, 6]",
+   "V:[]",
+   "E:TypeError"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_084"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":30,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "V:[]",
+   "E:IndexError",
+   "E:TypeError"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_053"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":31,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "E:TypeError",
+   "V:[]",
+   "V:[]",
+   "V:[]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_065"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":32,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "E:UnboundLocalError",
+   "E:UnboundLocalError",
+   "E:UnboundLocalError",
+   "E:UnboundLocalError",
+   "E:UnboundLocalError",
+   "E:UnboundLocalError",
+   "E:UnboundLocalError"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_101"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":33,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "E:ValueError",
+   "E:ValueError",
+   "E:ValueError",
+   "E:ValueError",
+   "E:ValueError",
+   "V:[]",
+   "V:[4]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_033"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":34,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "E:ValueError",
+   "E:ValueError",
+   "V:[6]",
+   "E:ValueError",
+   "E:ValueError",
+   "V:[]",
+   "V:[5, 4]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_007"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":35,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "TIMEOUT",
+   "TIMEOUT",
+   "E:IndexError",
+   "E:IndexError",
+   "E:IndexError",
+   "V:[]",
+   "TIMEOUT"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_047"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":36,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:None",
+   "V:None",
+   "V:None",
+   "V:None",
+   "V:None",
+   "V:None",
+   "V:None"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_104"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":37,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[1, 3, 4, 6, 7]",
+   "V:[1, 2, 3, 4, 5]",
+   "V:[1, 2, 3, 4, 5, 6]",
+   "V:[1, 2, 3]",
+   "V:[]",
+   "V:[]",
+   "V:[4]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_079"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":38,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[1, 3, 4, 6]",
+   "V:[1, 2, 3, 4]",
+   "V:[1, 2, 3, 4, 5]",
+   "V:[1, 2]",
+   "V:[]",
+   "V:[]",
+   "V:[]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_106"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":39,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[4, 7, 3, 1, 6]",
+   "V:[4, 5, 2, 3, 1]",
+   "V:[1]",
+   "V:[4, 2, 3, 1]",
+   "E:ValueError",
+   "E:ValueError",
+   "V:[4, 5]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_098"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":40,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[6, 1, 3, 7, 4]",
+   "V:[6, 1, 3, 2, 7]",
+   "V:[1, 3, 2, 4, 5, 6]",
+   "V:[1, 3, 2]",
+   "V:[]",
+   "V:[]",
+   "V:[4]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_060"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":41,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[6, 1, 3, 9, 9]",
+   "V:[6, 1, 3, 2, 7]",
+   "V:[6, 1, 3, 2, 5, 4]",
+   "V:[6, 1, 3]",
+   "V:[6, 1, 3, 2, 5, 4]",
+   "V:[]",
+   "V:[5]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_005"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":42,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[6, 1, 3, 9, 9]",
+   "V:[6, 1, 3, 2, 7]",
+   "V:[6, 1, 3, 2, 5, 4]",
+   "V:[6, 1, 3]",
+   "V:[]",
+   "V:[]",
+   "V:[5]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_032"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":43,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[9, 9, 4, 9, 7]",
+   "V:[9, 8, 4, 5, 7]",
+   "V:[4, 5, 2, 3, 1, 6]",
+   "V:[4, 5, 2]",
+   "V:[]",
+   "V:[]",
+   "V:[4]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_025"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":44,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[9, 9, 6, 4, 9]",
+   "V:[9, 8, 6, 4, 5]",
+   "V:[6, 4, 5, 2, 3, 1]",
+   "V:[6, 4, 5]",
+   "V:[]",
+   "V:[]",
+   "V:[5]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_056"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":45,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[9, 9, 6, 9, 9]",
+   "V:[9, 8, 6, 7, 5]",
+   "V:[6, 5, 4, 3, 2, 1]",
+   "V:[6, 5, 4]",
+   "V:[]",
+   "V:[]",
+   "V:[5]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_061"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":46,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[9, 9, 9, 7, 9]",
+   "V:[9, 8, 5, 7, 4]",
+   "V:[5, 4, 3, 2, 6, 1]",
+   "V:[5, 4, 3]",
+   "V:[]",
+   "V:[]",
+   "V:[5]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_096"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":47,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[9, 9, 9, 9, 4]",
+   "V:[9, 8, 4, 5, 7]",
+   "V:[5, 6, 4, 2, 3, 1]",
+   "V:[5, 6, 4]",
+   "V:[]",
+   "V:[]",
+   "V:[5]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_014"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":48,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[9, 9, 9, 9, 6]",
+   "V:[9, 6, 1, 3, 2]",
+   "V:[6, 5, 4, 1, 3, 2]",
+   "V:[6, 5, 4]",
+   "V:[]",
+   "V:[]",
+   "V:[5]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_015"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":49,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[9, 9, 9, 9, 6]",
+   "V:[9, 6, 1, 3, 2]",
+   "V:[6, 5, 4, 1, 3]",
+   "V:[6, 5, 4]",
+   "V:[]",
+   "V:[]",
+   "V:[5]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_016"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":50,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[9, 9, 9, 9, 7, 6]",
+   "V:[9, 8, 7, 6, 5, 4]",
+   "E:ValueError",
+   "V:[6, 5, 4, 3]",
+   "V:[6]",
+   "E:ValueError",
+   "V:[4, 5]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_100"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":51,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[9, 9, 9, 9, 7, 6]",
+   "V:[9, 8, 7, 7, 7, 6]",
+   "V:[6, 4, 3, 2, 1, 1]",
+   "V:[6, 4, 3, 2]",
+   "V:[6]",
+   "V:[]",
+   "V:[5, 0]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_040"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":52,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[9, 9, 9, 9, 7]",
+   "V:[9, 8, 7, 6, 5]",
+   "E:IndexError",
+   "V:[6, 5, 4]",
+   "V:[]",
+   "E:IndexError",
+   "V:[5]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_055"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":53,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[9, 9, 9, 9, 7]",
+   "V:[9, 8, 7, 6, 5]",
+   "V:[6, 5, 4, 3, 2, 1]",
+   "V:[6, 5, 4]",
+   "V:None",
+   "V:None",
+   "V:[5]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_057"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":54,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[9, 9, 9, 9, 7]",
+   "V:[9, 8, 7, 6, 5]",
+   "V:[6, 5, 4, 3, 2, 1]",
+   "V:[6, 5, 4]",
+   "V:[4, 5, 2, 3, 1, 6]",
+   "V:[]",
+   "V:[5]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_036"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":55,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[9, 9, 9, 9, 7]",
+   "V:[9, 8, 7, 6, 5]",
+   "V:[6, 5, 4, 3, 2]",
+   "V:[6, 5, 4, 3, 2]",
+   "V:[6, 5, 4, 3, 2]",
+   "V:[]",
+   "V:[5, 4]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_003"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":56,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[9, 9, 9, 9, 7]",
+   "V:[9, 8, 7, 7, 7]",
+   "V:[6, 4, 3, 2, 1, 1]",
+   "V:[6, 4, 3]",
+   "V:[]",
+   "V:[]",
+   "V:[5]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_041"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":57,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[9, 9, 9, 9, 9]",
+   "V:[9, 9, 9, 9, 9]",
+   "V:[4, 4, 4, 4, 4, 4]",
+   "V:[4, 4, 4]",
+   "V:[]",
+   "E:IndexError",
+   "V:[4]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_091"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":58,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[9, 9, 9, 9, 9]",
+   "V:[9, 9, 9, 9, 9]",
+   "V:[6, 5, 5, 5, 5, 4]",
+   "V:[6, 5, 5]",
+   "V:[]",
+   "V:[]",
+   "V:[5]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_050"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":59,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[9, 9, 9, 9, 9]",
+   "V:[9, 9, 9, 9, 9]",
+   "V:[6, 6, 6, 6, 6, 6]",
+   "V:[6, 6, 6]",
+   "V:[]",
+   "E:IndexError",
+   "V:[5]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_054"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":60,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[9, 9, 9, 9, 9]",
+   "V:[9, 9, 9, 9, 9]",
+   "V:[6, 6, 6, 6, 6, 6]",
+   "V:[6, 6, 6]",
+   "V:[]",
+   "V:[]",
+   "V:[5]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_058"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":61,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[9, 9, 9, 9]",
+   "V:[9, 8, 7, 6]",
+   "V:[]",
+   "V:[6, 5, 4]",
+   "V:[6, 5, 4, 3, 2, 1]",
+   "V:[]",
+   "V:[5]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_010"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":62,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[9]",
+   "V:[9]",
+   "V:[6]",
+   "V:[6]",
+   "E:ValueError",
+   "E:ValueError",
+   "V:[4, 5]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_099"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":63,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[9]",
+   "V:[9]",
+   "V:[6]",
+   "V:[6]",
+   "V:None",
+   "V:None",
+   "V:[5]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_089"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ },
+ {
+  "group":64,
+  "size":1,
+  "rare":true,
+  "signature":[
+   "V:[None, None, None, None, None]",
+   "V:[None, None, None, None, None]",
+   "V:[None, None, None, None, None, None]",
+   "V:[None, None, None]",
+   "V:[]",
+   "V:[]",
+   "V:[None]"
+  ],
+  "sample":null,
+  "likely_cause":null,
+  "evidence_test":null,
+  "confidence":null,
+  "hint":null,
+  "try_this":null,
+  "question":null,
+  "evidence_checked":null,
+  "try_checked":null,
+  "members":[
+   "wrong_5_059"
+  ],
+  "model":"gemini-3.5-flash-lite"
+ }
+]

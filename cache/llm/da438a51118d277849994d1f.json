@@ -1,0 +1,5 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "schema": "PatternReply",
+ "reply": "{\n  \"likely_cause\": \"The code repeats the selection process one time too many because the loop condition includes the starting value or runs for an extra iteration.\",\n  \"evidence_test\": \"top_k([4, 5], 1)\",\n  \"confidence\": \"high\",\n  \"hint\": \"When you are asked to find a specific count of items, it is easy to accidentally include a boundary condition that adds an extra element. Try testing your function with a small list and a small value for k. What does your function return when you ask for just 1 top value from a list of 2 numbers?\",\n  \"try_this\": \"top_k([4, 5], 1)\",\n  \"question\": \"How many items are added to your result list by the time your loop finishes?\"\n}"
+}

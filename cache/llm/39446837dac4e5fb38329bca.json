@@ -1,0 +1,5 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "schema": "PatternReply",
+ "reply": "{\n  \"likely_cause\": \"The code sorts all elements in the list in descending order and then slices the result up to index k plus one instead of index k.\",\n  \"evidence_test\": \"top_k([4, 5], 1)\",\n  \"confidence\": \"high\",\n  \"hint\": \"Sometimes slicing the final list goes a bit too far and includes an extra element at the end. Try running one of the test cases where k is smaller than the total number of elements to see how many items are actually returned. What do you notice about the length of your returned list compared to the value of k?\",\n  \"try_this\": \"top_k([4, 5], 1)\",\n  \"question\": \"How many elements does your function return when you only ask for 1 top value?\"\n}"
+}

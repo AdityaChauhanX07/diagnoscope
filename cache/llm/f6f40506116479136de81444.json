@@ -1,0 +1,5 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "schema": "PatternReply",
+ "reply": "{\n  \"likely_cause\": \"The code processes the input list and collects elements until the loop finishes or breaks, but fails to check if k is zero before starting or completing the extraction process.\",\n  \"evidence_test\": \"top_k([4, 5, 2, 3, 1, 6], 0)\",\n  \"confidence\": \"high\",\n  \"hint\": \"When working with functions that accept a count of elements to return, it is important to handle edge cases where the requested count is zero. Try running your code with an empty extraction limit and see what it currently produces compared to an empty list. How might you check for this case right at the beginning of your function?\",\n  \"try_this\": \"top_k([4, 5, 2, 3, 1, 6], 0)\",\n  \"question\": \"What should your function return if k is zero, and does your code check for this condition before starting its loop?\"\n}"
+}

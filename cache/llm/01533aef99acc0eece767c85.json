@@ -1,0 +1,5 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "schema": "PatternReply",
+ "reply": "{\n  \"likely_cause\": \"The code raises a NameError because it uses variable names or functions that have not been defined in the scope of the program.\",\n  \"evidence_test\": \"top_k([9, 9, 4, 9, 7, 9, 3, 1, 6], 5)\",\n  \"confidence\": \"high\",\n  \"hint\": \"It looks like Python is complaining about a missing name or definition when trying to run your function. Double-check all of your variable names and helper functions to make sure they are properly created and spelled before you use them. Try running one of the test cases to see where the error pops up.\",\n  \"try_this\": \"top_k([4, 5, 2, 3, 1, 6], 3)\",\n  \"question\": \"Are all the variables and helper functions you used actually defined and spelled correctly in your code?\"\n}"
+}
