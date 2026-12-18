@@ -5,7 +5,7 @@
   --sunken: #f2f2f4;
   --ink: #191919;
   --ink-2: #5f5f66;
-  --ink-3: #8a8a92;
+  --ink-3: #6b6b73;
   --line: #e7e7ea;
   --axis: #c2c2c8;
   --ring: rgba(11, 11, 11, 0.1);
@@ -54,7 +54,7 @@
     --sunken: #111113;
     --ink: #efefef;
     --ink-2: #a3a3ab;
-    --ink-3: #74747c;
+    --ink-3: #8e8e96;
     --line: #2c2c31;
     --axis: #47474d;
     --ring: rgba(255, 255, 255, 0.1);
@@ -89,7 +89,7 @@
   --sunken: #111113;
   --ink: #efefef;
   --ink-2: #a3a3ab;
-  --ink-3: #74747c;
+  --ink-3: #8e8e96;
   --line: #2c2c31;
   --axis: #47474d;
   --ring: rgba(255, 255, 255, 0.1);
@@ -203,6 +203,7 @@ button {
 
 .brand {
   display: flex;
+  min-height: 40px;
   align-items: center;
   gap: 10px;
   color: var(--ink);
@@ -276,6 +277,11 @@ button {
 
 .icon-button:hover {
   color: var(--ink);
+}
+
+main {
+  /* Keeps the footer below the fold while a page loads, so it doesn't jump. */
+  min-height: calc(100vh - 56px);
 }
 
 .page {
@@ -368,7 +374,7 @@ button {
 
 .assignments {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
   gap: 16px;
 }
 
@@ -414,7 +420,7 @@ button {
 
 .split-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr));
   gap: 16px;
   align-items: start;
 }
@@ -453,6 +459,7 @@ button {
 
 .card-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 16px;
@@ -756,6 +763,7 @@ details.disclosure > summary::-webkit-details-marker {
 
 .stepper input[type="range"] {
   flex: 1;
+  height: 32px;
   min-width: 160px;
   accent-color: var(--accent);
 }
@@ -942,7 +950,7 @@ details.disclosure > summary::-webkit-details-marker {
 
 .fate-notes {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
   gap: 4px 20px;
   margin: 12px 0;
 }
@@ -1218,7 +1226,7 @@ details.disclosure > summary::-webkit-details-marker {
   .compare-pickers,
   .compare-code,
   .pattern {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .panel {
     position: static;
@@ -1272,6 +1280,33 @@ details.disclosure > summary::-webkit-details-marker {
 
   .flow {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Touch screens get finger-sized controls. */
+@media (pointer: coarse) {
+  .button,
+  .select,
+  .icon-button {
+    min-height: 40px;
+  }
+  .icon-button {
+    width: 40px;
+  }
+  .segmented button {
+    min-height: 36px;
+  }
+  .link-button {
+    min-height: 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 16px;
+  }
+  .stat-value {
+    font-size: 22px;
   }
 }
 

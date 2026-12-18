@@ -143,7 +143,7 @@ export function SplitView() {
           </div>
           <details className="disclosure">
             <summary>Show this step as a table</summary>
-            <GroupTable row={rows[step] ?? []} data={data} />
+            <GroupTable row={rows[step] ?? []} data={data} onSelect={setSelected} />
           </details>
         </section>
 
@@ -251,7 +251,15 @@ function GroupPanel({
   );
 }
 
-function GroupTable({ row, data }: { row: Segment[]; data: QuestionData }) {
+function GroupTable({
+  row,
+  data,
+  onSelect,
+}: {
+  row: Segment[];
+  data: QuestionData;
+  onSelect: (segment: Segment) => void;
+}) {
   const round = row[0]?.round ?? 0;
   const newest = data.tests[data.counts.originalTests + round - 1];
   return (
@@ -274,7 +282,11 @@ function GroupTable({ row, data }: { row: Segment[]; data: QuestionData }) {
           } else detail = <Behavior value={node.signature.at(-1)!} />;
           return (
             <tr key={seg.key}>
-              <td>{seg.rare ? "Small groups" : `Group ${node.group}`}</td>
+              <td>
+                <button className="link-button" onClick={() => onSelect(seg)}>
+                  {seg.rare ? "Small groups" : `Group ${node.group}`}
+                </button>
+              </td>
               <td className="num">{seg.size}</td>
               <td>{detail}</td>
             </tr>

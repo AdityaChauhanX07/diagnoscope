@@ -5,8 +5,21 @@ import { useWidth } from "./hooks";
 
 const ROW = 40;
 const LABEL = 26;
+// Room for a row label whose test call needs a line of its own.
+const LABEL_TWO_LINES = 42;
 const GAP = 14;
 const MIN_LABEL_WIDTH = 30;
+// Rough glyph widths at the label size, for deciding where a call fits.
+const SANS_CHAR = 6.8;
+const MONO_CHAR = 7.6;
+
+const fits = (title: string, call: string, width: number) =>
+  title.length * SANS_CHAR + 8 + call.length * MONO_CHAR <= width;
+
+function clip(call: string, width: number) {
+  const room = Math.floor(width / MONO_CHAR);
+  return call.length > room ? `${call.slice(0, room - 1)}…` : call;
+}
 
 interface Props {
   rows: Segment[][];
@@ -37,7 +50,9 @@ export function Icicle({ rows, rowLabels, step, selected, onSelect }: Props) {
   const [tip, setTip] = useState<Tip | null>(null);
   const total = rows[0]?.reduce((sum, s) => sum + s.size, 0) ?? 1;
   const scale = width / total;
-  const height = rows.length * (LABEL + ROW + GAP);
+  const twoLines = rowLabels.some((l) => l.call && !fits(l.title, l.call, width));
+  const labelHeight = twoLines ? LABEL_TWO_LINES : LABEL;
+  const height = rows.length * (labelHeight + ROW + GAP);
 
   return (
     <div ref={ref} style={{ position: "relative" }}>
@@ -49,16 +64,22 @@ export function Icicle({ rows, rowLabels, step, selected, onSelect }: Props) {
         aria-label="Groups of buggy attempts after each added test"
       >
         {rows.map((row, r) => {
-          const y = r * (LABEL + ROW + GAP);
+          const y = r * (labelHeight + ROW + GAP);
+          const { title, call } = rowLabels[r];
           return (
             <g key={r} className={`row ${r > step ? "hidden" : ""}`} aria-hidden={r > step}>
               <text x={0} y={y + 16} className="row-label">
-                {rowLabels[r].title}
-                {rowLabels[r].call && (
-                  <tspan className="row-call" dx={8}>
-                    {rowLabels[r].call}
-                  </tspan>
-                )}
+                {title}
+                {call &&
+                  (twoLines ? (
+                    <tspan className="row-call" x={0} dy={17}>
+                      {clip(call, width)}
+                    </tspan>
+                  ) : (
+                    <tspan className="row-call" dx={8}>
+                      {call}
+                    </tspan>
+                  ))}
               </text>
               {row.map((seg) => {
                 const x = seg.x * scale + 1;
@@ -69,7 +90,7 @@ export function Icicle({ rows, rowLabels, step, selected, onSelect }: Props) {
                     <rect
                       className={`seg ${selected === seg.key ? "selected" : ""}`}
                       x={x}
-                      y={y + LABEL}
+                      y={y + labelHeight}
                       width={w}
                       height={ROW}
                       rx={Math.min(4, w / 2)}
@@ -97,7 +118,7 @@ export function Icicle({ rows, rowLabels, step, selected, onSelect }: Props) {
                       <text
                         className="seg-label"
                         x={x + 8}
-                        y={y + LABEL + ROW / 2 + 4}
+                        y={y + labelHeight + ROW / 2 + 4}
                         fill={seg.split ? "var(--on-accent)" : "var(--ink)"}
                       >
                         {seg.size}
