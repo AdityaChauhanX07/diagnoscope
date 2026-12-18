@@ -337,7 +337,10 @@ function PatternCard({
                   ))}
                 </div>
               </div>
-              <Code source={sample.source} changed={changed} />
+              <Code
+                source={sample.source}
+                marked={changed && { lines: changed, label: "changed by the repair" }}
+              />
               {changed && changed.size > 0 && (
                 <p className="small muted legend">
                   <span>

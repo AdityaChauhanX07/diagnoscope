@@ -728,7 +728,7 @@ details.disclosure > summary::-webkit-details-marker {
   background: var(--critical-wash);
 }
 
-.code-line.changed {
+.code-line.marked {
   background: var(--warning-wash);
   box-shadow: inset 3px 0 0 var(--warning);
 }

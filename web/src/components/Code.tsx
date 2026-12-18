@@ -12,8 +12,13 @@ const THEME: PrismTheme = {
   ],
 };
 
-/** Python source, with the lines in changed marked. */
-export function Code({ source, changed }: { source: string; changed?: Set<number> }) {
+interface Marks {
+  lines: Set<number>; // zero-based
+  label: string; // read out before each marked line
+}
+
+/** Python source, with some lines highlighted. */
+export function Code({ source, marked }: { source: string; marked?: Marks }) {
   return (
     <Highlight code={source.replace(/\s+$/, "")} language="python" theme={THEME}>
       {({ tokens, getLineProps, getTokenProps }) => (
@@ -22,9 +27,9 @@ export function Code({ source, changed }: { source: string; changed?: Set<number
             <span
               key={i}
               {...getLineProps({ line })}
-              className={`code-line ${changed?.has(i) ? "changed" : ""}`}
+              className={`code-line ${marked?.lines.has(i) ? "marked" : ""}`}
             >
-              {changed?.has(i) && <span className="sr-only">changed by the repair: </span>}
+              {marked?.lines.has(i) && <span className="sr-only">{marked.label}: </span>}
               {line.map((token, j) => (
                 <span key={j} {...getTokenProps({ token })} />
               ))}
