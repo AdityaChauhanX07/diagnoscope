@@ -36,14 +36,14 @@
  },
  "M2": {
   "tests_added": 0,
-  "k_matched_to": "A1",
-  "groups": 89,
+  "k_matched_to": "M4",
+  "groups": 90,
   "scores": {
    "labels": {
-    "precision": 0.9787234042553191,
-    "recall": 0.0925553319919517,
-    "f1": 0.16911764705882354,
-    "ari": 0.10647719314099813,
+    "precision": 0.9777777777777777,
+    "recall": 0.08853118712273642,
+    "f1": 0.16236162361623616,
+    "ari": 0.10185394528600497,
     "labeled": 50,
     "mixed": [
      10
@@ -51,10 +51,10 @@
     "resolved": []
    },
    "causes": {
-    "precision": 0.7872340425531915,
-    "recall": 0.4457831325301205,
-    "f1": 0.5692307692307692,
-    "ari": 0.5470392477946225,
+    "precision": 0.7777777777777778,
+    "recall": 0.42168674698795183,
+    "f1": 0.546875,
+    "ari": 0.524208129645751,
     "labeled": 50,
     "mixed": [
      0,
@@ -100,6 +100,77 @@
      10
     ],
     "resolved": 1
+   }
+  }
+ },
+ "M4": {
+  "tests_added": 3,
+  "f1_by_tests_added": {
+   "labels": [
+    0.23716814159292035,
+    0.20540540540540542,
+    0.19237749546279492,
+    0.19237749546279492
+   ],
+   "causes": [
+    0.5827814569536424,
+    0.6099290780141844,
+    0.6277372262773723,
+    0.6277372262773723
+   ]
+  },
+  "selected_from": {
+   "random": 2,
+   "llm": 1
+  },
+  "candidates": {
+   "llm": {
+    "duplicate": 12,
+    "flagged": 4,
+    "ok": 6,
+    "redundant": 2
+   },
+   "mutation": {
+    "duplicate": 0,
+    "flagged": 7,
+    "ok": 9,
+    "redundant": 5
+   },
+   "random": {
+    "duplicate": 18,
+    "flagged": 59,
+    "ok": 83,
+    "redundant": 10
+   }
+  },
+  "stop_reason": "no candidate separates enough pairs",
+  "groups": 90,
+  "scores": {
+   "labels": {
+    "precision": 0.9814814814814815,
+    "recall": 0.10663983903420524,
+    "f1": 0.19237749546279492,
+    "ari": 0.1226044142997172,
+    "labeled": 50,
+    "mixed": [
+     10
+    ],
+    "resolved": []
+   },
+   "causes": {
+    "precision": 0.7962962962962963,
+    "recall": 0.5180722891566265,
+    "f1": 0.6277372262773723,
+    "ari": 0.6067316710835259,
+    "labeled": 50,
+    "mixed": [
+     0,
+     1,
+     10
+    ],
+    "resolved": [
+     1
+    ]
    }
   }
  },
