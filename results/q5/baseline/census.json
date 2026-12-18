@@ -1,0 +1,842 @@
+{
+ "question": 5,
+ "distinct_tests": 5,
+ "buggy": 108,
+ "groups": 55,
+ "large_groups": 1,
+ "gate_1": {
+  "pass": false,
+  "large": 1,
+  "mixed": 0
+ },
+ "gate_1_causes": null,
+ "correct_disagreeing": [],
+ "wrong_but_passing": [],
+ "summary": [
+  {
+   "group": 0,
+   "size": 9,
+   "labeled": 3,
+   "patterns": {
+    "crash": 3
+   },
+   "causes": {},
+   "signature": [
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError"
+   ]
+  },
+  {
+   "group": 1,
+   "size": 6,
+   "labeled": 3,
+   "patterns": {
+    "off-by-one-k": 3
+   },
+   "causes": {},
+   "signature": [
+    "V:[9, 9, 9, 9, 7, 6]",
+    "V:[9, 8, 7, 6, 5, 4]",
+    "E:ValueError",
+    "V:[6, 5, 4, 3]",
+    "V:[6]"
+   ]
+  },
+  {
+   "group": 2,
+   "size": 5,
+   "labeled": 2,
+   "patterns": {
+    "crash": 2
+   },
+   "causes": {},
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError"
+   ]
+  },
+  {
+   "group": 3,
+   "size": 5,
+   "labeled": 2,
+   "patterns": {
+    "crash": 2
+   },
+   "causes": {},
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 4,
+   "size": 5,
+   "labeled": 2,
+   "patterns": {
+    "no-termination": 2
+   },
+   "causes": {},
+   "signature": [
+    "TIMEOUT",
+    "TIMEOUT",
+    "TIMEOUT",
+    "TIMEOUT",
+    "TIMEOUT"
+   ]
+  },
+  {
+   "group": 5,
+   "size": 4,
+   "labeled": 0,
+   "patterns": {},
+   "causes": {},
+   "signature": [
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError"
+   ]
+  },
+  {
+   "group": 6,
+   "size": 4,
+   "labeled": 0,
+   "patterns": {},
+   "causes": {},
+   "signature": [
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 7,
+   "size": 4,
+   "labeled": 1,
+   "patterns": {
+    "other": 1
+   },
+   "causes": {},
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "V:[9, 8, 7, 6, 5]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[6, 5, 4]",
+    "V:[6, 5, 4, 3, 2, 1]"
+   ]
+  },
+  {
+   "group": 8,
+   "size": 4,
+   "labeled": 2,
+   "patterns": {
+    "lost-result": 1,
+    "ignores-k": 1
+   },
+   "causes": {},
+   "signature": [
+    "V:[]",
+    "V:[]",
+    "V:[]",
+    "V:[]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 9,
+   "size": 3,
+   "labeled": 0,
+   "patterns": {},
+   "causes": {},
+   "signature": [
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError"
+   ]
+  },
+  {
+   "group": 10,
+   "size": 3,
+   "labeled": 2,
+   "patterns": {
+    "off-by-one-k": 2
+   },
+   "causes": {},
+   "signature": [
+    "V:[9, 9, 9, 9, 7, 6]",
+    "V:[9, 8, 7, 6, 5, 4]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[6, 5, 4, 3]",
+    "V:[6]"
+   ]
+  },
+  {
+   "group": 11,
+   "size": 3,
+   "labeled": 2,
+   "patterns": {
+    "ignores-k": 2
+   },
+   "causes": {},
+   "signature": [
+    "V:[9, 9, 9]",
+    "V:[9, 8, 7]",
+    "V:[6, 5, 4]",
+    "V:[6, 5, 4]",
+    "V:[6, 5, 4]"
+   ]
+  },
+  {
+   "group": 12,
+   "size": 2,
+   "labeled": 0,
+   "patterns": {},
+   "causes": {},
+   "signature": [
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 13,
+   "size": 2,
+   "labeled": 1,
+   "patterns": {
+    "crash": 1
+   },
+   "causes": {},
+   "signature": [
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "V:None"
+   ]
+  },
+  {
+   "group": 14,
+   "size": 2,
+   "labeled": 2,
+   "patterns": {
+    "crash": 2
+   },
+   "causes": {},
+   "signature": [
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 15,
+   "size": 2,
+   "labeled": 2,
+   "patterns": {
+    "duplicates": 2
+   },
+   "causes": {},
+   "signature": [
+    "V:[6, 1, 1, 1, 1]",
+    "V:[6, 1, 1, 1, 1]",
+    "V:[6, 1, 1, 1, 1, 1]",
+    "V:[6, 1, 1]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 16,
+   "size": 2,
+   "labeled": 1,
+   "patterns": {
+    "max-search": 1
+   },
+   "causes": {},
+   "signature": [
+    "V:[9, 9, 9, 7, 6]",
+    "V:[8, 7, 6, 5, 4]",
+    "E:ValueError",
+    "V:[5, 4, 3]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 17,
+   "size": 2,
+   "labeled": 0,
+   "patterns": {},
+   "causes": {},
+   "signature": [
+    "V:[9, 9, 9, 9, 7, 6]",
+    "V:[9, 8, 7, 6, 5, 4]",
+    "E:IndexError",
+    "V:[6, 5, 4, 3]",
+    "V:[6]"
+   ]
+  },
+  {
+   "group": 18,
+   "size": 2,
+   "labeled": 1,
+   "patterns": {
+    "off-by-one-k": 1
+   },
+   "causes": {},
+   "signature": [
+    "V:[9, 9, 9, 9, 7, 6]",
+    "V:[9, 8, 7, 6, 5]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[6, 5, 4, 3]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 19,
+   "size": 2,
+   "labeled": 1,
+   "patterns": {
+    "no-termination": 1
+   },
+   "causes": {},
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "TIMEOUT",
+    "TIMEOUT",
+    "TIMEOUT",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 20,
+   "size": 2,
+   "labeled": 2,
+   "patterns": {
+    "duplicates": 2
+   },
+   "causes": {},
+   "signature": [
+    "V:[9, 9, 9, 9, 9]",
+    "V:[9, 9, 9, 9, 9]",
+    "V:[6, 6, 6, 6, 6, 6]",
+    "V:[6, 6, 6]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 21,
+   "size": 2,
+   "labeled": 0,
+   "patterns": {},
+   "causes": {},
+   "signature": [
+    "V:[9, 9, 9, 9]",
+    "V:[9, 8, 7, 7]",
+    "V:[6, 4, 3, 2]",
+    "V:[6, 4, 3, 2]",
+    "V:[6, 4, 3, 2]"
+   ]
+  },
+  {
+   "group": 22,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "causes": {},
+   "signature": [
+    "E:IndexError",
+    "TIMEOUT",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError"
+   ]
+  },
+  {
+   "group": 23,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "causes": {},
+   "signature": [
+    "E:NameError",
+    "E:NameError",
+    "V:[]",
+    "E:NameError",
+    "E:NameError"
+   ]
+  },
+  {
+   "group": 24,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "causes": {},
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:NameError"
+   ]
+  },
+  {
+   "group": 25,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "causes": {},
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "V:[4, 5, 2, 3, 1, 6]"
+   ]
+  },
+  {
+   "group": 26,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "causes": {},
+   "signature": [
+    "E:UnboundLocalError",
+    "E:UnboundLocalError",
+    "E:UnboundLocalError",
+    "E:UnboundLocalError",
+    "E:UnboundLocalError"
+   ]
+  },
+  {
+   "group": 27,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "causes": {},
+   "signature": [
+    "E:ValueError",
+    "E:ValueError",
+    "V:[6]",
+    "E:ValueError",
+    "E:ValueError"
+   ]
+  },
+  {
+   "group": 28,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "causes": {},
+   "signature": [
+    "TIMEOUT",
+    "TIMEOUT",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError"
+   ]
+  },
+  {
+   "group": 29,
+   "size": 1,
+   "labeled": 1,
+   "patterns": {
+    "lost-result": 1
+   },
+   "causes": {},
+   "signature": [
+    "V:None",
+    "V:None",
+    "V:None",
+    "V:None",
+    "V:None"
+   ]
+  },
+  {
+   "group": 30,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "causes": {},
+   "signature": [
+    "V:[1, 3, 4, 6, 7]",
+    "V:[1, 2, 3, 4, 5]",
+    "V:[1, 2, 3, 4, 5, 6]",
+    "V:[1, 2, 3]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 31,
+   "size": 1,
+   "labeled": 1,
+   "patterns": {
+    "off-by-one-k": 1
+   },
+   "causes": {},
+   "signature": [
+    "V:[1, 3, 4, 6]",
+    "V:[1, 2, 3, 4]",
+    "V:[1, 2, 3, 4, 5]",
+    "V:[1, 2]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 32,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "causes": {},
+   "signature": [
+    "V:[4, 7, 3, 1, 6]",
+    "V:[4, 5, 2, 3, 1]",
+    "V:[1]",
+    "V:[4, 2, 3, 1]",
+    "E:ValueError"
+   ]
+  },
+  {
+   "group": 33,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "causes": {},
+   "signature": [
+    "V:[6, 1, 3, 7, 4]",
+    "V:[6, 1, 3, 2, 7]",
+    "V:[1, 3, 2, 4, 5, 6]",
+    "V:[1, 3, 2]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 34,
+   "size": 1,
+   "labeled": 1,
+   "patterns": {
+    "max-search": 1
+   },
+   "causes": {},
+   "signature": [
+    "V:[6, 1, 3, 9, 9]",
+    "V:[6, 1, 3, 2, 7]",
+    "V:[6, 1, 3, 2, 5, 4]",
+    "V:[6, 1, 3]",
+    "V:[6, 1, 3, 2, 5, 4]"
+   ]
+  },
+  {
+   "group": 35,
+   "size": 1,
+   "labeled": 1,
+   "patterns": {
+    "max-search": 1
+   },
+   "causes": {},
+   "signature": [
+    "V:[6, 1, 3, 9, 9]",
+    "V:[6, 1, 3, 2, 7]",
+    "V:[6, 1, 3, 2, 5, 4]",
+    "V:[6, 1, 3]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 36,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "causes": {},
+   "signature": [
+    "V:[9, 9, 4, 9, 7]",
+    "V:[9, 8, 4, 5, 7]",
+    "V:[4, 5, 2, 3, 1, 6]",
+    "V:[4, 5, 2]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 37,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "causes": {},
+   "signature": [
+    "V:[9, 9, 6, 4, 9]",
+    "V:[9, 8, 6, 4, 5]",
+    "V:[6, 4, 5, 2, 3, 1]",
+    "V:[6, 4, 5]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 38,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "causes": {},
+   "signature": [
+    "V:[9, 9, 6, 9, 9]",
+    "V:[9, 8, 6, 7, 5]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[6, 5, 4]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 39,
+   "size": 1,
+   "labeled": 1,
+   "patterns": {
+    "max-search": 1
+   },
+   "causes": {},
+   "signature": [
+    "V:[9, 9, 9, 7, 9]",
+    "V:[9, 8, 5, 7, 4]",
+    "V:[5, 4, 3, 2, 6, 1]",
+    "V:[5, 4, 3]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 40,
+   "size": 1,
+   "labeled": 1,
+   "patterns": {
+    "max-search": 1
+   },
+   "causes": {},
+   "signature": [
+    "V:[9, 9, 9, 9, 4]",
+    "V:[9, 8, 4, 5, 7]",
+    "V:[5, 6, 4, 2, 3, 1]",
+    "V:[5, 6, 4]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 41,
+   "size": 1,
+   "labeled": 1,
+   "patterns": {
+    "max-search": 1
+   },
+   "causes": {},
+   "signature": [
+    "V:[9, 9, 9, 9, 6]",
+    "V:[9, 6, 1, 3, 2]",
+    "V:[6, 5, 4, 1, 3, 2]",
+    "V:[6, 5, 4]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 42,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "causes": {},
+   "signature": [
+    "V:[9, 9, 9, 9, 6]",
+    "V:[9, 6, 1, 3, 2]",
+    "V:[6, 5, 4, 1, 3]",
+    "V:[6, 5, 4]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 43,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "causes": {},
+   "signature": [
+    "V:[9, 9, 9, 9, 7, 6]",
+    "V:[9, 8, 7, 7, 7, 6]",
+    "V:[6, 4, 3, 2, 1, 1]",
+    "V:[6, 4, 3, 2]",
+    "V:[6]"
+   ]
+  },
+  {
+   "group": 44,
+   "size": 1,
+   "labeled": 1,
+   "patterns": {
+    "crash": 1
+   },
+   "causes": {},
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "V:[9, 8, 7, 6, 5]",
+    "E:IndexError",
+    "V:[6, 5, 4]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 45,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "causes": {},
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "V:[9, 8, 7, 6, 5]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[6, 5, 4]",
+    "V:None"
+   ]
+  },
+  {
+   "group": 46,
+   "size": 1,
+   "labeled": 1,
+   "patterns": {
+    "other": 1
+   },
+   "causes": {},
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "V:[9, 8, 7, 6, 5]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[6, 5, 4]",
+    "V:[4, 5, 2, 3, 1, 6]"
+   ]
+  },
+  {
+   "group": 47,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "causes": {},
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "V:[9, 8, 7, 6, 5]",
+    "V:[6, 5, 4, 3, 2]",
+    "V:[6, 5, 4, 3, 2]",
+    "V:[6, 5, 4, 3, 2]"
+   ]
+  },
+  {
+   "group": 48,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "causes": {},
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "V:[9, 8, 7, 7, 7]",
+    "V:[6, 4, 3, 2, 1, 1]",
+    "V:[6, 4, 3]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 49,
+   "size": 1,
+   "labeled": 1,
+   "patterns": {
+    "max-search": 1
+   },
+   "causes": {},
+   "signature": [
+    "V:[9, 9, 9, 9, 9]",
+    "V:[9, 9, 9, 9, 9]",
+    "V:[4, 4, 4, 4, 4, 4]",
+    "V:[4, 4, 4]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 50,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "causes": {},
+   "signature": [
+    "V:[9, 9, 9, 9, 9]",
+    "V:[9, 9, 9, 9, 9]",
+    "V:[6, 5, 5, 5, 5, 4]",
+    "V:[6, 5, 5]",
+    "V:[]"
+   ]
+  },
+  {
+   "group": 51,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "causes": {},
+   "signature": [
+    "V:[9, 9, 9, 9]",
+    "V:[9, 8, 7, 6]",
+    "V:[]",
+    "V:[6, 5, 4]",
+    "V:[6, 5, 4, 3, 2, 1]"
+   ]
+  },
+  {
+   "group": 52,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "causes": {},
+   "signature": [
+    "V:[9]",
+    "V:[9]",
+    "V:[6]",
+    "V:[6]",
+    "E:ValueError"
+   ]
+  },
+  {
+   "group": 53,
+   "size": 1,
+   "labeled": 1,
+   "patterns": {
+    "ignores-k": 1
+   },
+   "causes": {},
+   "signature": [
+    "V:[9]",
+    "V:[9]",
+    "V:[6]",
+    "V:[6]",
+    "V:None"
+   ]
+  },
+  {
+   "group": 54,
+   "size": 1,
+   "labeled": 0,
+   "patterns": {},
+   "causes": {},
+   "signature": [
+    "V:[None, None, None, None, None]",
+    "V:[None, None, None, None, None]",
+    "V:[None, None, None, None, None, None]",
+    "V:[None, None, None]",
+    "V:[]"
+   ]
+  }
+ ]
+}
