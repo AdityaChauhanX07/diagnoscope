@@ -1,3 +1,5 @@
+import json
+
 import httpx
 import pytest
 from pydantic import BaseModel
@@ -82,3 +84,16 @@ def test_missing_key(monkeypatch, tmp_path):
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     with pytest.raises(llm.LLMError, match="GEMINI_API_KEY"):
         llm.ask("p", Pair)
+
+
+def test_call_log_records_live_and_cached_calls(fake_api, monkeypatch, tmp_path):
+    replies, _ = fake_api
+    log = tmp_path / "calls.jsonl"
+    monkeypatch.setattr(llm, "CALL_LOG", str(log))
+    replies.append((200, '{"a": 1, "b": 2}'))
+    llm.ask("prompt", Pair)
+    llm.ask("prompt", Pair)
+    live, cached = [json.loads(line) for line in log.read_text().splitlines()]
+    assert (live["cached"], cached["cached"]) == (False, True)
+    assert live["prompt_chars"] == cached["prompt_chars"] == len("prompt")
+    assert live["usage"] == [{}] and live["seconds"] >= 0
