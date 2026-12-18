@@ -1,36 +1,55 @@
-import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router";
-import { Behavior, Check, Warn } from "../components/Behavior";
+import { useState } from "react";
+import { Link } from "react-router";
+import { Behavior, Check } from "../components/Behavior";
 import { Code } from "../components/Code";
-import { headline, plural, truncate } from "../format";
+import { Ticked } from "../components/Title";
+import { mistakeTitle, outcome, plural, shownTest } from "../format";
 import { assignmentLabel, paths } from "../paths";
-import { groupSize, useReview, type Drafts } from "../review";
+import { useReview } from "../review";
 import type { Pattern, QuestionData } from "../types";
 import { useData } from "./QuestionLayout";
+import { GroupSections } from "./Remaining";
 
 type Filter = "all" | "open" | "approved";
+
+type Sort = "size" | "small" | "confidence";
+const CONFIDENCE = { high: 0, medium: 1, low: 2 };
 
 export function Mistakes() {
   const data = useData();
   const review = useReview(data);
   const [filter, setFilter] = useState<Filter>("all");
-  const { hash } = useLocation();
-
-  useEffect(() => {
-    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ block: "start" });
-  }, [hash]);
+  const [query, setQuery] = useState("");
+  const [result, setResult] = useState("");
+  const [sort, setSort] = useState<Sort>("size");
 
   const { counts } = data;
   const total = review.mistakes.length;
   const done = review.approved.length;
-  const isApproved = (p: Pattern) => Boolean(review.drafts[p.group]?.approved);
-  const shown = review.mistakes.filter(
-    (p) => filter === "all" || (filter === "approved") === isApproved(p),
-  );
-  const targets = review.mistakes.map((p) => ({ group: p.group, cause: p.likely_cause }));
-  const sizes = review.smaller.map((p) => p.size);
   const drafted = total > 0;
-  const covered = review.mistakes.reduce((sum, p) => sum + p.size + groupSize(review.parts(p)), 0);
+  const { drafted: covered, remaining } = review.students;
+  const isApproved = (p: Pattern) => Boolean(review.drafts[p.group]?.approved);
+  const resultOf = (p: Pattern) => outcome(p.signature[shownTest(p, data.tests)]);
+  const results = [...new Set(review.mistakes.map(resultOf))].sort();
+
+  const words = query.trim().toLowerCase();
+  const matches = (p: Pattern) =>
+    !words ||
+    [mistakeTitle(p), p.likely_cause, review.message(p), ...p.members].some((text) =>
+      text?.toLowerCase().includes(words),
+    );
+  const shown = review.mistakes
+    .filter((p) => filter === "all" || (filter === "approved") === isApproved(p))
+    .filter((p) => !result || resultOf(p) === result)
+    .filter(matches)
+    .sort((a, b) =>
+      sort === "small"
+        ? review.reach(a) - review.reach(b)
+        : sort === "confidence"
+          ? CONFIDENCE[a.confidence ?? "low"] - CONFIDENCE[b.confidence ?? "low"]
+          : review.reach(b) - review.reach(a),
+    );
+  const narrowed = Boolean(words || result) || filter !== "all";
 
   return (
     <div className="page">
@@ -41,19 +60,17 @@ export function Mistakes() {
         <h1>{data.title}</h1>
         {drafted ? (
           <p className="lede">
-            {counts.grouped.toLocaleString()} submissions fail the course's{" "}
-            {plural(counts.originalTests, "test")}. Diagnoscope found {plural(total, "mistake")}{" "}
-            shared by enough students to answer with one message. Each comes with a test that proves
-            it and a drafted message; nothing reaches students until you approve it.
+            {plural(total, "mistake")} with drafted feedback cover {covered} of the{" "}
+            {counts.grouped.toLocaleString()} failing submissions. Check each against its verified
+            behaviour and approve the feedback; nothing reaches students before you do.
           </p>
         ) : (
           <p className="lede">
-            {counts.grouped.toLocaleString()} submissions fail the course's{" "}
-            {plural(counts.originalTests, "test")}. Diagnoscope sorted them into{" "}
-            {plural(counts.finalGroups, "group")} that fail in exactly the same way.{" "}
+            {counts.grouped.toLocaleString()} failing submissions sorted into{" "}
+            {plural(counts.finalGroups, "group")} that fail every test in exactly the same way.{" "}
             {data.model
-              ? "No group got a drafted message on this run."
-              : "This run didn't use a model, so no group has a drafted cause or message."}
+              ? "No group got drafted feedback on this run."
+              : "This run didn't use a model, so no group has a likely cause or drafted feedback."}
           </p>
         )}
         <details className="disclosure">
@@ -71,12 +88,12 @@ export function Mistakes() {
           <dd>{counts.grouped.toLocaleString()}</dd>
         </div>
         <div>
-          <dt>{drafted ? "Mistakes to review" : "Groups"}</dt>
+          <dt>{drafted ? "Mistakes" : "Groups"}</dt>
           <dd>{drafted ? total : counts.finalGroups}</dd>
         </div>
         {drafted && (
           <div>
-            <dt>Covered by these mistakes</dt>
+            <dt>Covered by drafted feedback</dt>
             <dd>
               {covered}
               <span className="unit">{Math.round((100 * covered) / counts.grouped)}%</span>
@@ -85,7 +102,7 @@ export function Mistakes() {
         )}
         {drafted && (
           <div>
-            <dt>Messages approved</dt>
+            <dt>Feedback approved</dt>
             <dd>
               {done}
               <span className="unit">of {total}</span>
@@ -94,9 +111,9 @@ export function Mistakes() {
         )}
       </dl>
 
-      {drafted && (
+      {drafted ? (
         <>
-          <div className="toolbar">
+          <div className="toolbar list-tools">
             <div className="segmented" role="group" aria-label="Show">
               {(
                 [
@@ -114,7 +131,37 @@ export function Mistakes() {
                 </button>
               ))}
             </div>
-            <span className="small muted push-right">Largest first</span>
+            <input
+              className="input search"
+              type="search"
+              placeholder="Search titles, feedback, IDs"
+              aria-label="Search mistakes"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+            {results.length > 1 && (
+              <select
+                className="select"
+                aria-label="Result"
+                value={result}
+                onChange={(e) => setResult(e.target.value)}
+              >
+                <option value="">Any result</option>
+                {results.map((r) => (
+                  <option key={r}>{r}</option>
+                ))}
+              </select>
+            )}
+            <select
+              className="select"
+              aria-label="Sort"
+              value={sort}
+              onChange={(e) => setSort(e.target.value as Sort)}
+            >
+              <option value="size">Largest first</option>
+              <option value="small">Smallest first</option>
+              <option value="confidence">Most confident first</option>
+            </select>
           </div>
 
           {shown.length > 0 ? (
@@ -125,71 +172,54 @@ export function Mistakes() {
                   pattern={p}
                   data={data}
                   approved={isApproved(p)}
-                  size={p.size + groupSize(review.parts(p))}
+                  size={review.reach(p)}
                 />
               ))}
             </ol>
           ) : (
-            <p className="empty">
-              {filter === "approved"
-                ? "No messages approved yet."
-                : "Every mistake has been reviewed."}
-            </p>
+            <div className="empty">
+              <p>
+                {narrowed && filter !== "approved"
+                  ? "No mistake matches."
+                  : filter === "approved"
+                    ? "No feedback approved yet. Open a mistake to read its evidence and approve its feedback."
+                    : "Every mistake has been reviewed."}
+              </p>
+              {narrowed && (
+                <button
+                  className="link-button"
+                  onClick={() => {
+                    setQuery("");
+                    setResult("");
+                    setFilter("all");
+                  }}
+                >
+                  Show all mistakes
+                </button>
+              )}
+            </div>
+          )}
+
+          {remaining > 0 && (
+            <div className="callout">
+              <div>
+                <strong>
+                  {plural(remaining, "submission")} {remaining === 1 ? "has" : "have"} no drafted
+                  feedback.
+                </strong>
+                <p className="small muted">
+                  Approving every mistake above still leaves these. They're in smaller groups and
+                  one-offs, where a teacher's eye does better than a drafted message.
+                </p>
+              </div>
+              <Link className="button" to={paths.remaining(data.question)}>
+                Review remaining
+              </Link>
+            </div>
           )}
         </>
-      )}
-
-      {review.smaller.length > 0 && (
-        <section className="card" aria-labelledby="smaller">
-          <div className="card-head">
-            <div>
-              <h2 id="smaller">{drafted ? "Smaller groups" : "Groups"}</h2>
-              <p className="muted small">
-                {plural(groupSize(review.smaller), "submission")} in{" "}
-                {plural(review.smaller.length, "group")} of {Math.min(...sizes)} to{" "}
-                {Math.max(...sizes)}. Each group fails in exactly the same way
-                {drafted
-                  ? ", but only the larger ones get a drafted message, to keep model calls few. Add a group to a mistake above when the same message fits."
-                  : "."}
-              </p>
-            </div>
-          </div>
-          <details className="disclosure" open={!drafted}>
-            <summary>Show the {drafted ? "smaller groups" : "groups"}</summary>
-            <GroupList
-              patterns={review.smaller}
-              data={data}
-              drafts={review.drafts}
-              targets={targets}
-              onMerge={review.merge}
-            />
-          </details>
-        </section>
-      )}
-
-      {review.rare.length > 0 && (
-        <section className="card" id="rare" aria-labelledby="rare-title">
-          <div className="card-head">
-            <div>
-              <h2 id="rare-title">One-off submissions</h2>
-              <p className="muted small">
-                {plural(groupSize(review.rare), "submission")} in{" "}
-                {plural(review.rare.length, "group")} of one or two. Too few to generalize from, so
-                they're worth reading one by one.
-              </p>
-            </div>
-          </div>
-          <details className="disclosure">
-            <summary>Show the one-off submissions</summary>
-            <GroupList
-              patterns={review.rare}
-              data={data}
-              drafts={review.drafts}
-              targets={targets}
-              onMerge={review.merge}
-            />
-          </details>
-        </section>
+      ) : (
+        <GroupSections data={data} review={review} />
       )}
     </div>
   );
@@ -206,8 +236,7 @@ function MistakeRow({
   approved: boolean;
   size: number;
 }) {
-  const i = data.tests.findIndex((t) => t.call === p.evidence_test);
-  const proven = p.evidence_checked && i >= 0 && i < p.signature.length;
+  const i = shownTest(p, data.tests);
   return (
     <li>
       <Link
@@ -222,16 +251,14 @@ function MistakeRow({
           </span>
         </span>
         <span className="mistake-main">
-          <span className="mistake-cause">{headline(p.likely_cause)}</span>
-          {proven ? (
+          <span className="mistake-name">
+            <Ticked text={mistakeTitle(p)} />
+          </span>
+          {i >= 0 && (
             <span className="mistake-proof small">
-              <span className="call">{p.evidence_test}</span>
-              <span className="muted">returns</span> <Behavior value={p.signature[i]} />
+              <span className="call">{data.tests[i].call}</span>
+              <span className="muted">gives</span> <Behavior value={p.signature[i]} />
               <span className="muted">instead of</span> <Behavior value={data.tests[i].expected} />
-            </span>
-          ) : (
-            <span className="mistake-proof small muted">
-              <Warn /> The drafted proof wasn't one of the tests run
             </span>
           )}
         </span>
@@ -251,100 +278,5 @@ function MistakeRow({
         </span>
       </Link>
     </li>
-  );
-}
-
-type Target = { group: number; cause?: string };
-
-function MergeSelect({
-  label,
-  targets,
-  onMerge,
-}: {
-  label: string;
-  targets: Target[];
-  onMerge: (into: number) => void;
-}) {
-  return (
-    <select
-      className="select merge-select"
-      aria-label={label}
-      value=""
-      onChange={(e) => onMerge(Number(e.target.value))}
-    >
-      <option value="" disabled>
-        Add to a mistake…
-      </option>
-      {targets.map((t) => (
-        <option key={t.group} value={t.group}>
-          {truncate(headline(t.cause))}
-        </option>
-      ))}
-    </select>
-  );
-}
-
-function GroupList({
-  patterns,
-  data,
-  drafts,
-  targets,
-  onMerge,
-}: {
-  patterns: Pattern[];
-  data: QuestionData;
-  drafts: Drafts;
-  targets: Target[];
-  onMerge: (group: number, into: number | undefined) => void;
-}) {
-  return (
-    <div className="table-scroll">
-      <table className="table">
-        <thead>
-          <tr>
-            <th className="num">Size</th>
-            <th>First failing test</th>
-            <th>Returns</th>
-            <th>Submissions</th>
-            {targets.length > 0 && <th>Message</th>}
-          </tr>
-        </thead>
-        <tbody>
-          {patterns.map((p) => {
-            const i = p.signature.findIndex((b, j) => b !== data.tests[j].expected);
-            const into = drafts[p.group]?.into;
-            return (
-              <tr key={p.group}>
-                <td className="num">{p.size}</td>
-                <td className="call">{data.tests[i]?.call}</td>
-                <td>{i >= 0 && <Behavior value={p.signature[i]} />}</td>
-                <td className="mono small muted">
-                  {p.members.slice(0, 4).join(", ")}
-                  {p.members.length > 4 && ` and ${p.members.length - 4} more`}
-                </td>
-                {targets.length > 0 && (
-                  <td>
-                    {into !== undefined ? (
-                      <span className="small">
-                        <Link to={paths.mistake(data.question, into)}>Added to a mistake</Link>{" "}
-                        <button className="link-button" onClick={() => onMerge(p.group, undefined)}>
-                          take out
-                        </button>
-                      </span>
-                    ) : (
-                      <MergeSelect
-                        label={`Add group ${p.group} to a mistake`}
-                        targets={targets}
-                        onMerge={(t) => onMerge(p.group, t)}
-                      />
-                    )}
-                  </td>
-                )}
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
   );
 }

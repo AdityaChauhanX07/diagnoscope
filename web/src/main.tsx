@@ -27,6 +27,7 @@ const Evaluation = page(() => import("./pages/Evaluation"), "Evaluation");
 const Flags = page(() => import("./pages/Flags"), "Flags");
 const Mistake = page(() => import("./pages/Mistake"), "Mistake");
 const Mistakes = page(() => import("./pages/Mistakes"), "Mistakes");
+const Remaining = page(() => import("./pages/Remaining"), "Remaining");
 const SplitView = page(() => import("./pages/SplitView"), "SplitView");
 const TestCard = page(() => import("./pages/TestCard"), "TestCard");
 
@@ -39,6 +40,7 @@ createRoot(document.getElementById("root")!).render(
           <Route path="q/:n" element={<QuestionLayout />}>
             <Route index element={<Mistakes />} />
             <Route path="mistakes/:group" element={<Mistake />} />
+            <Route path="remaining" element={<Remaining />} />
             <Route path="check" element={<Flags />} />
             <Route path="evidence" element={<EvidenceLayout />}>
               <Route index element={<SplitView />} />

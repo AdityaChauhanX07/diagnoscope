@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { Link, Outlet, useLocation, useNavigate } from "react-router";
 import { useIndex } from "../data";
 import { plural } from "../format";
@@ -26,17 +26,30 @@ export function Workspace({ data }: { data: QuestionData }) {
     .replace(/^\/mistakes\/.*/, "")
     .replace(/^\/evidence\/tests\/.*/, "/evidence");
 
+  const drafted = review.mistakes.length > 0;
   const reviewLinks: Item[] = [
     {
       to: paths.mistakes(q),
-      label: "Mistakes",
+      label: drafted ? "Mistakes" : "Groups",
       icon: <ListIcon />,
-      count: review.mistakes.length,
+      count: drafted ? review.mistakes.length : data.counts.finalGroups,
       active: rest === "" || rest.startsWith("/mistakes"),
     },
+    // Without drafts every group is listed under Groups already.
+    ...(drafted && review.students.remaining
+      ? [
+          {
+            to: paths.remaining(q),
+            label: "Remaining",
+            icon: <StackIcon />,
+            count: review.students.remaining,
+            active: rest === "/remaining",
+          },
+        ]
+      : []),
     {
       to: paths.check(q),
-      label: "Needs a look",
+      label: "Flagged submissions",
       icon: <FlagIcon />,
       count: data.counts.flagged,
       active: rest === "/check",
@@ -45,7 +58,7 @@ export function Workspace({ data }: { data: QuestionData }) {
   const evidenceLinks: Item[] = [
     {
       to: paths.evidence(q),
-      label: "Split view",
+      label: "Group splits",
       icon: <SplitIcon />,
       active: rest === "/evidence",
     },
@@ -62,7 +75,7 @@ export function Workspace({ data }: { data: QuestionData }) {
       : []),
     {
       to: paths.compare(q),
-      label: "Compare",
+      label: "Compare submissions",
       icon: <CompareIcon />,
       active: rest === "/evidence/compare",
     },
@@ -71,7 +84,7 @@ export function Workspace({ data }: { data: QuestionData }) {
       ? [
           {
             to: paths.accuracy(q),
-            label: "Accuracy",
+            label: "Evaluation",
             icon: <TargetIcon />,
             active: rest === "/evidence/accuracy",
           },
@@ -80,7 +93,6 @@ export function Workspace({ data }: { data: QuestionData }) {
   ];
 
   const total = review.mistakes.length;
-  const done = review.approved.length;
 
   return (
     <div className="workspace">
@@ -111,43 +123,88 @@ export function Workspace({ data }: { data: QuestionData }) {
           {reviewLinks.map((item) => (
             <SideLink key={item.label} item={item} />
           ))}
-          <p className="side-label">How we know</p>
+          <p className="side-label">Evidence</p>
           {evidenceLinks.map((item) => (
             <SideLink key={item.label} item={item} />
           ))}
         </nav>
 
-        {total > 0 && (
-          <div className="side-progress">
-            <p className="small">
-              <strong>
-                {done} of {total}
-              </strong>{" "}
-              messages approved
-            </p>
-            <div
-              className="meter"
-              role="progressbar"
-              aria-label="Messages approved"
-              aria-valuemin={0}
-              aria-valuemax={total}
-              aria-valuenow={done}
-            >
-              <span style={{ width: `${(100 * done) / total}%` }} />
-            </div>
-            <button className="button primary" disabled={!done} onClick={review.exportCsv}>
-              <DownloadIcon /> Export {done ? plural(done, "message") : "messages"}
-            </button>
-            <p className="side-note">CSV, one row per student. Saved in this browser only.</p>
-          </div>
-        )}
+        {total > 0 && <Progress review={review} total={data.counts.grouped} />}
       </aside>
       <div className="workspace-main">
-        <Outlet context={data} />
+        <Suspense fallback={<PageSkeleton />}>
+          <Outlet context={data} />
+        </Suspense>
       </div>
     </div>
   );
 }
+
+/** How far the review has come, in messages and in the students they reach. */
+function Progress({ review, total }: { review: ReturnType<typeof useReview>; total: number }) {
+  const done = review.approved.length;
+  const { approved, drafted, remaining } = review.students;
+  const width = (n: number) => `${(100 * n) / total}%`;
+  return (
+    <section className="side-progress" aria-label="Review progress">
+      <div>
+        <p className="side-stat">
+          <strong>{done}</strong> of {plural(review.mistakes.length, "message")} approved
+        </p>
+        <div
+          className="meter"
+          role="progressbar"
+          aria-label="Messages approved"
+          aria-valuemin={0}
+          aria-valuemax={review.mistakes.length}
+          aria-valuenow={done}
+        >
+          <span style={{ width: `${(100 * done) / review.mistakes.length}%` }} />
+        </div>
+      </div>
+      <div>
+        <p className="side-stat">
+          <strong>{approved}</strong> of {total} students reached
+        </p>
+        <div className="meter stacked" aria-hidden="true">
+          <span className="reached" style={{ width: width(approved) }} />
+          <span className="drafted" style={{ width: width(drafted - approved) }} />
+        </div>
+        <ul className="side-key">
+          <li>
+            <i className="reached" /> {approved} approved
+          </li>
+          <li>
+            <i className="drafted" /> {drafted - approved} drafted
+          </li>
+          <li>
+            <i /> {remaining} without feedback
+          </li>
+        </ul>
+      </div>
+      <button className="button primary" disabled={!done} onClick={review.exportCsv}>
+        <DownloadIcon /> Export feedback
+      </button>
+      <p className="side-note">
+        {done
+          ? `${plural(done, "message")} for ${plural(approved, "student")}, one CSV row each.`
+          : "Approve a message to export it."}{" "}
+        Saved in this browser only, not synced.
+      </p>
+    </section>
+  );
+}
+
+/** The shape of a page, shown while its code loads. */
+export const PageSkeleton = () => (
+  <div className="page skeleton" aria-busy="true" aria-label="Loading">
+    <span className="bone eyebrow-bone" />
+    <span className="bone title-bone" />
+    <span className="bone line-bone" />
+    <span className="bone block-bone" />
+    <span className="bone block-bone" />
+  </div>
+);
 
 function SideLink({ item }: { item: Item }) {
   return (
@@ -183,6 +240,13 @@ const Icon = ({ children }: { children: ReactNode }) => (
 const ListIcon = () => (
   <Icon>
     <path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01" />
+  </Icon>
+);
+
+const StackIcon = () => (
+  <Icon>
+    <path d="M2.5 5.5 8 3l5.5 2.5L8 8z" />
+    <path d="M2.5 8.5 8 11l5.5-2.5M2.5 11.5 8 14l5.5-2.5" />
   </Icon>
 );
 

@@ -193,7 +193,7 @@ function GroupPanel({
         <p className="muted small">
           {plural(segment.size, "submission")} in groups of one or two. They are too small to
           summarize and are listed as{" "}
-          <Link to={`${paths.mistakes(data.question)}#rare`}>one-off submissions</Link>.
+          <Link to={`${paths.remaining(data.question)}#rare`}>one-off submissions</Link>.
         </p>
       </div>
     );

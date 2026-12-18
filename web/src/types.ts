@@ -65,6 +65,8 @@ export interface Pattern {
   members: string[];
   sample: Sample[];
   model?: string;
+  // A few words naming likely_cause, for lists; older results have none.
+  title?: string;
   likely_cause?: string;
   evidence_test?: string;
   confidence?: "high" | "medium" | "low";

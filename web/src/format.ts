@@ -1,4 +1,4 @@
-import type { Behavior, Source } from "./types";
+import type { Behavior, Pattern, Source, TestCase } from "./types";
 
 export type BehaviorKind = "value" | "error" | "timeout" | "load" | "crash";
 
@@ -46,4 +46,27 @@ export const truncate = (text = "", max = 70) =>
 export function headline(cause = "") {
   const text = cause.replace(/^the code\s+/i, "");
   return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+/** A mistake's name in lists and headings: its short title, or for results
+ * written before titles existed, the cause sentence. */
+export const mistakeTitle = (p: Pattern) => p.title ?? headline(p.likely_cause);
+
+/** Which test shows a mistake: the drafted evidence when the group really ran
+ * it, otherwise the first test the group fails. */
+export function shownTest(p: Pattern, tests: TestCase[]) {
+  const i = tests.findIndex((t) => t.call === p.evidence_test);
+  if (p.evidence_checked && i >= 0 && i < p.signature.length) return i;
+  return p.signature.findIndex((b, j) => b !== tests[j]?.expected);
+}
+
+/** What a group does wrong in a word or two: the exception it raises, or how
+ * its output goes wrong. */
+export function outcome(behavior: Behavior | undefined): string {
+  if (!behavior) return "Other";
+  const { kind, text } = parseBehavior(behavior);
+  if (kind === "error") return text;
+  if (kind === "value") return "Wrong value";
+  if (kind === "timeout") return "Time limit";
+  return kind === "load" ? "Doesn't load" : "Crash";
 }

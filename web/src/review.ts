@@ -1,4 +1,5 @@
 import { useStored } from "./components/hooks";
+import { mistakeTitle } from "./format";
 import type { Pattern, QuestionData } from "./types";
 
 // A teacher's edits to one group: their message, approval, and the group it
@@ -49,6 +50,10 @@ export function useReview(data: QuestionData) {
   const approved = mistakes.filter((p) => drafts[p.group]?.approved);
   const parts = (p: Pattern) => data.patterns.filter((q) => into(q) === p.group);
   const message = (p: Pattern) => drafts[p.group]?.text ?? defaultMessage(p);
+  // Submissions a mistake's feedback goes to, counting groups merged into it.
+  const reach = (p: Pattern) => p.size + groupSize(parts(p));
+  const smaller = data.patterns.filter((p) => !p.rare && !p.likely_cause);
+  const rare = data.patterns.filter((p) => p.rare);
 
   const update = (group: number, change: Draft) =>
     setDrafts({ ...drafts, [group]: { ...drafts[group], ...change } });
@@ -65,10 +70,12 @@ export function useReview(data: QuestionData) {
   };
 
   const exportCsv = () => {
-    const lines = [["attempt_id", "group", "message"].join(",")];
+    const lines = [["submission_id", "group", "mistake", "feedback"].join(",")];
     for (const p of approved) {
       for (const q of [p, ...parts(p)]) {
-        for (const id of q.members) lines.push([id, p.group, message(p)].map(csvField).join(","));
+        for (const id of q.members) {
+          lines.push([id, p.group, mistakeTitle(p), message(p)].map(csvField).join(","));
+        }
       }
     }
     download(
@@ -77,13 +84,22 @@ export function useReview(data: QuestionData) {
     );
   };
 
+  const drafted = mistakes.reduce((sum, p) => sum + reach(p), 0);
   return {
     drafts,
     mistakes,
     approved,
-    smaller: data.patterns.filter((p) => !p.rare && !p.likely_cause),
-    rare: data.patterns.filter((p) => p.rare),
+    smaller,
+    rare,
     parts,
+    reach,
+    // Submissions under any drafted mistake, under an approved one, and in
+    // groups no mistake covers yet.
+    students: {
+      drafted,
+      approved: approved.reduce((sum, p) => sum + reach(p), 0),
+      remaining: data.counts.grouped - drafted,
+    },
     message,
     update,
     merge,
