@@ -1,0 +1,6008 @@
+{
+ "question": 0,
+ "title": "Top-K",
+ "description": "Write a function top_k that accepts a list of integers as the input and returns the greatest k number of values as a list, with its elements sorted in descending order. You may use any sorting algorithm you wish, but you are not allowed to use sort and sorted.",
+ "function": "top_k",
+ "reference": "def top_k(lst, k):\n    ls = []\n    for i in range(k):\n        ls.append(max(lst))\n        lst.remove(max(lst))\n    return ls",
+ "run": ".diagnoscope",
+ "stopReason": "no candidate separates enough pairs",
+ "model": "gemini-3.5-flash",
+ "counts": {
+  "attempts": 526,
+  "buggy": 108,
+  "passing": 0,
+  "grouped": 108,
+  "correct": 418,
+  "baselineGroups": 55,
+  "finalGroups": 66,
+  "originalTests": 5,
+  "testsAdded": 3,
+  "mistakes": 11,
+  "covered": 40,
+  "flagged": 20
+ },
+ "tests": [
+  {
+   "call": "top_k([9, 9, 4, 9, 7, 9, 3, 1, 6], 5)",
+   "expected": "V:[9, 9, 9, 9, 7]",
+   "original": true
+  },
+  {
+   "call": "top_k([9, 8, 4, 5, 7, 2, 3, 1, 6], 5)",
+   "expected": "V:[9, 8, 7, 6, 5]",
+   "original": true
+  },
+  {
+   "call": "top_k([4, 5, 2, 3, 1, 6], 6)",
+   "expected": "V:[6, 5, 4, 3, 2, 1]",
+   "original": true
+  },
+  {
+   "call": "top_k([4, 5, 2, 3, 1, 6], 3)",
+   "expected": "V:[6, 5, 4]",
+   "original": true
+  },
+  {
+   "call": "top_k([4, 5, 2, 3, 1, 6], 0)",
+   "expected": "V:[]",
+   "original": true
+  },
+  {
+   "call": "top_k([], 0)",
+   "expected": "V:[]",
+   "original": false
+  },
+  {
+   "call": "top_k([4, 5, 2, 3, 1, 6], 1)",
+   "expected": "V:[6]",
+   "original": false
+  },
+  {
+   "call": "top_k([4], 0)",
+   "expected": "V:[]",
+   "original": false
+  }
+ ],
+ "added": [
+  {
+   "round": 1,
+   "call": "top_k([], 0)",
+   "source": "mutation",
+   "separated": 41,
+   "gain": 28.0,
+   "status": "flagged",
+   "disagree": 17
+  },
+  {
+   "round": 2,
+   "call": "top_k([4, 5, 2, 3, 1, 6], 1)",
+   "source": "mutation",
+   "separated": 9,
+   "gain": 6.0,
+   "status": "flagged",
+   "disagree": 2
+  },
+  {
+   "round": 3,
+   "call": "top_k([4], 0)",
+   "source": "random",
+   "separated": 3,
+   "gain": 2.0,
+   "status": "ok",
+   "disagree": 0
+  }
+ ],
+ "candidates": {
+  "llm": {
+   "duplicate": 1,
+   "flagged": 0,
+   "ok": 0,
+   "redundant": 0,
+   "spec": 0
+  },
+  "mutation": {
+   "duplicate": 0,
+   "flagged": 7,
+   "ok": 3,
+   "redundant": 27,
+   "spec": 0
+  },
+  "random": {
+   "duplicate": 0,
+   "flagged": 1,
+   "ok": 1,
+   "redundant": 2,
+   "spec": 6
+  }
+ },
+ "nodes": [
+  {
+   "id": "0:0",
+   "round": 0,
+   "group": 0,
+   "size": 9,
+   "parent": null,
+   "signature": [
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError"
+   ]
+  },
+  {
+   "id": "0:1",
+   "round": 0,
+   "group": 1,
+   "size": 6,
+   "parent": null,
+   "signature": [
+    "V:[9, 9, 9, 9, 7, 6]",
+    "V:[9, 8, 7, 6, 5, 4]",
+    "E:ValueError",
+    "V:[6, 5, 4, 3]",
+    "V:[6]"
+   ]
+  },
+  {
+   "id": "0:2",
+   "round": 0,
+   "group": 2,
+   "size": 5,
+   "parent": null,
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError"
+   ]
+  },
+  {
+   "id": "0:3",
+   "round": 0,
+   "group": 3,
+   "size": 5,
+   "parent": null,
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "0:4",
+   "round": 0,
+   "group": 4,
+   "size": 5,
+   "parent": null,
+   "signature": [
+    "TIMEOUT",
+    "TIMEOUT",
+    "TIMEOUT",
+    "TIMEOUT",
+    "TIMEOUT"
+   ]
+  },
+  {
+   "id": "0:5",
+   "round": 0,
+   "group": 5,
+   "size": 4,
+   "parent": null,
+   "signature": [
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError"
+   ]
+  },
+  {
+   "id": "0:6",
+   "round": 0,
+   "group": 6,
+   "size": 4,
+   "parent": null,
+   "signature": [
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "0:7",
+   "round": 0,
+   "group": 7,
+   "size": 4,
+   "parent": null,
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "V:[9, 8, 7, 6, 5]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[6, 5, 4]",
+    "V:[6, 5, 4, 3, 2, 1]"
+   ]
+  },
+  {
+   "id": "0:8",
+   "round": 0,
+   "group": 8,
+   "size": 4,
+   "parent": null,
+   "signature": [
+    "V:[]",
+    "V:[]",
+    "V:[]",
+    "V:[]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "0:9",
+   "round": 0,
+   "group": 9,
+   "size": 3,
+   "parent": null,
+   "signature": [
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError"
+   ]
+  },
+  {
+   "id": "0:10",
+   "round": 0,
+   "group": 10,
+   "size": 3,
+   "parent": null,
+   "signature": [
+    "V:[9, 9, 9, 9, 7, 6]",
+    "V:[9, 8, 7, 6, 5, 4]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[6, 5, 4, 3]",
+    "V:[6]"
+   ]
+  },
+  {
+   "id": "0:11",
+   "round": 0,
+   "group": 11,
+   "size": 3,
+   "parent": null,
+   "signature": [
+    "V:[9, 9, 9]",
+    "V:[9, 8, 7]",
+    "V:[6, 5, 4]",
+    "V:[6, 5, 4]",
+    "V:[6, 5, 4]"
+   ]
+  },
+  {
+   "id": "0:12",
+   "round": 0,
+   "group": 12,
+   "size": 2,
+   "parent": null,
+   "signature": [
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "0:13",
+   "round": 0,
+   "group": 13,
+   "size": 2,
+   "parent": null,
+   "signature": [
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "V:None"
+   ]
+  },
+  {
+   "id": "0:14",
+   "round": 0,
+   "group": 14,
+   "size": 2,
+   "parent": null,
+   "signature": [
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "0:15",
+   "round": 0,
+   "group": 15,
+   "size": 2,
+   "parent": null,
+   "signature": [
+    "V:[6, 1, 1, 1, 1]",
+    "V:[6, 1, 1, 1, 1]",
+    "V:[6, 1, 1, 1, 1, 1]",
+    "V:[6, 1, 1]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "0:16",
+   "round": 0,
+   "group": 16,
+   "size": 2,
+   "parent": null,
+   "signature": [
+    "V:[9, 9, 9, 7, 6]",
+    "V:[8, 7, 6, 5, 4]",
+    "E:ValueError",
+    "V:[5, 4, 3]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "0:17",
+   "round": 0,
+   "group": 17,
+   "size": 2,
+   "parent": null,
+   "signature": [
+    "V:[9, 9, 9, 9, 7, 6]",
+    "V:[9, 8, 7, 6, 5, 4]",
+    "E:IndexError",
+    "V:[6, 5, 4, 3]",
+    "V:[6]"
+   ]
+  },
+  {
+   "id": "0:18",
+   "round": 0,
+   "group": 18,
+   "size": 2,
+   "parent": null,
+   "signature": [
+    "V:[9, 9, 9, 9, 7, 6]",
+    "V:[9, 8, 7, 6, 5]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[6, 5, 4, 3]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "0:19",
+   "round": 0,
+   "group": 19,
+   "size": 2,
+   "parent": null,
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "TIMEOUT",
+    "TIMEOUT",
+    "TIMEOUT",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "0:20",
+   "round": 0,
+   "group": 20,
+   "size": 2,
+   "parent": null,
+   "signature": [
+    "V:[9, 9, 9, 9, 9]",
+    "V:[9, 9, 9, 9, 9]",
+    "V:[6, 6, 6, 6, 6, 6]",
+    "V:[6, 6, 6]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "0:21",
+   "round": 0,
+   "group": 21,
+   "size": 2,
+   "parent": null,
+   "signature": [
+    "V:[9, 9, 9, 9]",
+    "V:[9, 8, 7, 7]",
+    "V:[6, 4, 3, 2]",
+    "V:[6, 4, 3, 2]",
+    "V:[6, 4, 3, 2]"
+   ]
+  },
+  {
+   "id": "0:22",
+   "round": 0,
+   "group": 22,
+   "size": 1,
+   "parent": null,
+   "signature": [
+    "E:IndexError",
+    "TIMEOUT",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError"
+   ]
+  },
+  {
+   "id": "0:23",
+   "round": 0,
+   "group": 23,
+   "size": 1,
+   "parent": null,
+   "signature": [
+    "E:NameError",
+    "E:NameError",
+    "V:[]",
+    "E:NameError",
+    "E:NameError"
+   ]
+  },
+  {
+   "id": "0:24",
+   "round": 0,
+   "group": 24,
+   "size": 1,
+   "parent": null,
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:NameError"
+   ]
+  },
+  {
+   "id": "0:25",
+   "round": 0,
+   "group": 25,
+   "size": 1,
+   "parent": null,
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "V:[4, 5, 2, 3, 1, 6]"
+   ]
+  },
+  {
+   "id": "0:26",
+   "round": 0,
+   "group": 26,
+   "size": 1,
+   "parent": null,
+   "signature": [
+    "E:UnboundLocalError",
+    "E:UnboundLocalError",
+    "E:UnboundLocalError",
+    "E:UnboundLocalError",
+    "E:UnboundLocalError"
+   ]
+  },
+  {
+   "id": "0:27",
+   "round": 0,
+   "group": 27,
+   "size": 1,
+   "parent": null,
+   "signature": [
+    "E:ValueError",
+    "E:ValueError",
+    "V:[6]",
+    "E:ValueError",
+    "E:ValueError"
+   ]
+  },
+  {
+   "id": "0:28",
+   "round": 0,
+   "group": 28,
+   "size": 1,
+   "parent": null,
+   "signature": [
+    "TIMEOUT",
+    "TIMEOUT",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError"
+   ]
+  },
+  {
+   "id": "0:29",
+   "round": 0,
+   "group": 29,
+   "size": 1,
+   "parent": null,
+   "signature": [
+    "V:None",
+    "V:None",
+    "V:None",
+    "V:None",
+    "V:None"
+   ]
+  },
+  {
+   "id": "0:30",
+   "round": 0,
+   "group": 30,
+   "size": 1,
+   "parent": null,
+   "signature": [
+    "V:[1, 3, 4, 6, 7]",
+    "V:[1, 2, 3, 4, 5]",
+    "V:[1, 2, 3, 4, 5, 6]",
+    "V:[1, 2, 3]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "0:31",
+   "round": 0,
+   "group": 31,
+   "size": 1,
+   "parent": null,
+   "signature": [
+    "V:[1, 3, 4, 6]",
+    "V:[1, 2, 3, 4]",
+    "V:[1, 2, 3, 4, 5]",
+    "V:[1, 2]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "0:32",
+   "round": 0,
+   "group": 32,
+   "size": 1,
+   "parent": null,
+   "signature": [
+    "V:[4, 7, 3, 1, 6]",
+    "V:[4, 5, 2, 3, 1]",
+    "V:[1]",
+    "V:[4, 2, 3, 1]",
+    "E:ValueError"
+   ]
+  },
+  {
+   "id": "0:33",
+   "round": 0,
+   "group": 33,
+   "size": 1,
+   "parent": null,
+   "signature": [
+    "V:[6, 1, 3, 7, 4]",
+    "V:[6, 1, 3, 2, 7]",
+    "V:[1, 3, 2, 4, 5, 6]",
+    "V:[1, 3, 2]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "0:34",
+   "round": 0,
+   "group": 34,
+   "size": 1,
+   "parent": null,
+   "signature": [
+    "V:[6, 1, 3, 9, 9]",
+    "V:[6, 1, 3, 2, 7]",
+    "V:[6, 1, 3, 2, 5, 4]",
+    "V:[6, 1, 3]",
+    "V:[6, 1, 3, 2, 5, 4]"
+   ]
+  },
+  {
+   "id": "0:35",
+   "round": 0,
+   "group": 35,
+   "size": 1,
+   "parent": null,
+   "signature": [
+    "V:[6, 1, 3, 9, 9]",
+    "V:[6, 1, 3, 2, 7]",
+    "V:[6, 1, 3, 2, 5, 4]",
+    "V:[6, 1, 3]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "0:36",
+   "round": 0,
+   "group": 36,
+   "size": 1,
+   "parent": null,
+   "signature": [
+    "V:[9, 9, 4, 9, 7]",
+    "V:[9, 8, 4, 5, 7]",
+    "V:[4, 5, 2, 3, 1, 6]",
+    "V:[4, 5, 2]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "0:37",
+   "round": 0,
+   "group": 37,
+   "size": 1,
+   "parent": null,
+   "signature": [
+    "V:[9, 9, 6, 4, 9]",
+    "V:[9, 8, 6, 4, 5]",
+    "V:[6, 4, 5, 2, 3, 1]",
+    "V:[6, 4, 5]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "0:38",
+   "round": 0,
+   "group": 38,
+   "size": 1,
+   "parent": null,
+   "signature": [
+    "V:[9, 9, 6, 9, 9]",
+    "V:[9, 8, 6, 7, 5]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[6, 5, 4]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "0:39",
+   "round": 0,
+   "group": 39,
+   "size": 1,
+   "parent": null,
+   "signature": [
+    "V:[9, 9, 9, 7, 9]",
+    "V:[9, 8, 5, 7, 4]",
+    "V:[5, 4, 3, 2, 6, 1]",
+    "V:[5, 4, 3]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "0:40",
+   "round": 0,
+   "group": 40,
+   "size": 1,
+   "parent": null,
+   "signature": [
+    "V:[9, 9, 9, 9, 4]",
+    "V:[9, 8, 4, 5, 7]",
+    "V:[5, 6, 4, 2, 3, 1]",
+    "V:[5, 6, 4]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "0:41",
+   "round": 0,
+   "group": 41,
+   "size": 1,
+   "parent": null,
+   "signature": [
+    "V:[9, 9, 9, 9, 6]",
+    "V:[9, 6, 1, 3, 2]",
+    "V:[6, 5, 4, 1, 3, 2]",
+    "V:[6, 5, 4]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "0:42",
+   "round": 0,
+   "group": 42,
+   "size": 1,
+   "parent": null,
+   "signature": [
+    "V:[9, 9, 9, 9, 6]",
+    "V:[9, 6, 1, 3, 2]",
+    "V:[6, 5, 4, 1, 3]",
+    "V:[6, 5, 4]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "0:43",
+   "round": 0,
+   "group": 43,
+   "size": 1,
+   "parent": null,
+   "signature": [
+    "V:[9, 9, 9, 9, 7, 6]",
+    "V:[9, 8, 7, 7, 7, 6]",
+    "V:[6, 4, 3, 2, 1, 1]",
+    "V:[6, 4, 3, 2]",
+    "V:[6]"
+   ]
+  },
+  {
+   "id": "0:44",
+   "round": 0,
+   "group": 44,
+   "size": 1,
+   "parent": null,
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "V:[9, 8, 7, 6, 5]",
+    "E:IndexError",
+    "V:[6, 5, 4]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "0:45",
+   "round": 0,
+   "group": 45,
+   "size": 1,
+   "parent": null,
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "V:[9, 8, 7, 6, 5]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[6, 5, 4]",
+    "V:None"
+   ]
+  },
+  {
+   "id": "0:46",
+   "round": 0,
+   "group": 46,
+   "size": 1,
+   "parent": null,
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "V:[9, 8, 7, 6, 5]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[6, 5, 4]",
+    "V:[4, 5, 2, 3, 1, 6]"
+   ]
+  },
+  {
+   "id": "0:47",
+   "round": 0,
+   "group": 47,
+   "size": 1,
+   "parent": null,
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "V:[9, 8, 7, 6, 5]",
+    "V:[6, 5, 4, 3, 2]",
+    "V:[6, 5, 4, 3, 2]",
+    "V:[6, 5, 4, 3, 2]"
+   ]
+  },
+  {
+   "id": "0:48",
+   "round": 0,
+   "group": 48,
+   "size": 1,
+   "parent": null,
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "V:[9, 8, 7, 7, 7]",
+    "V:[6, 4, 3, 2, 1, 1]",
+    "V:[6, 4, 3]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "0:49",
+   "round": 0,
+   "group": 49,
+   "size": 1,
+   "parent": null,
+   "signature": [
+    "V:[9, 9, 9, 9, 9]",
+    "V:[9, 9, 9, 9, 9]",
+    "V:[4, 4, 4, 4, 4, 4]",
+    "V:[4, 4, 4]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "0:50",
+   "round": 0,
+   "group": 50,
+   "size": 1,
+   "parent": null,
+   "signature": [
+    "V:[9, 9, 9, 9, 9]",
+    "V:[9, 9, 9, 9, 9]",
+    "V:[6, 5, 5, 5, 5, 4]",
+    "V:[6, 5, 5]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "0:51",
+   "round": 0,
+   "group": 51,
+   "size": 1,
+   "parent": null,
+   "signature": [
+    "V:[9, 9, 9, 9]",
+    "V:[9, 8, 7, 6]",
+    "V:[]",
+    "V:[6, 5, 4]",
+    "V:[6, 5, 4, 3, 2, 1]"
+   ]
+  },
+  {
+   "id": "0:52",
+   "round": 0,
+   "group": 52,
+   "size": 1,
+   "parent": null,
+   "signature": [
+    "V:[9]",
+    "V:[9]",
+    "V:[6]",
+    "V:[6]",
+    "E:ValueError"
+   ]
+  },
+  {
+   "id": "0:53",
+   "round": 0,
+   "group": 53,
+   "size": 1,
+   "parent": null,
+   "signature": [
+    "V:[9]",
+    "V:[9]",
+    "V:[6]",
+    "V:[6]",
+    "V:None"
+   ]
+  },
+  {
+   "id": "0:54",
+   "round": 0,
+   "group": 54,
+   "size": 1,
+   "parent": null,
+   "signature": [
+    "V:[None, None, None, None, None]",
+    "V:[None, None, None, None, None]",
+    "V:[None, None, None, None, None, None]",
+    "V:[None, None, None]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:0",
+   "round": 1,
+   "group": 0,
+   "size": 6,
+   "parent": "0:0",
+   "signature": [
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:1",
+   "round": 1,
+   "group": 1,
+   "size": 5,
+   "parent": "0:4",
+   "signature": [
+    "TIMEOUT",
+    "TIMEOUT",
+    "TIMEOUT",
+    "TIMEOUT",
+    "TIMEOUT",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:2",
+   "round": 1,
+   "group": 2,
+   "size": 4,
+   "parent": "0:6",
+   "signature": [
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "V:[]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:3",
+   "round": 1,
+   "group": 3,
+   "size": 4,
+   "parent": "0:2",
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:4",
+   "round": 1,
+   "group": 4,
+   "size": 4,
+   "parent": "0:3",
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "V:[]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:5",
+   "round": 1,
+   "group": 5,
+   "size": 4,
+   "parent": "0:1",
+   "signature": [
+    "V:[9, 9, 9, 9, 7, 6]",
+    "V:[9, 8, 7, 6, 5, 4]",
+    "E:ValueError",
+    "V:[6, 5, 4, 3]",
+    "V:[6]",
+    "E:ValueError"
+   ]
+  },
+  {
+   "id": "1:6",
+   "round": 1,
+   "group": 6,
+   "size": 4,
+   "parent": "0:7",
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "V:[9, 8, 7, 6, 5]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[6, 5, 4]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:7",
+   "round": 1,
+   "group": 7,
+   "size": 4,
+   "parent": "0:8",
+   "signature": [
+    "V:[]",
+    "V:[]",
+    "V:[]",
+    "V:[]",
+    "V:[]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:8",
+   "round": 1,
+   "group": 8,
+   "size": 3,
+   "parent": "0:0",
+   "signature": [
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError"
+   ]
+  },
+  {
+   "id": "1:9",
+   "round": 1,
+   "group": 9,
+   "size": 3,
+   "parent": "0:10",
+   "signature": [
+    "V:[9, 9, 9, 9, 7, 6]",
+    "V:[9, 8, 7, 6, 5, 4]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[6, 5, 4, 3]",
+    "V:[6]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:10",
+   "round": 1,
+   "group": 10,
+   "size": 3,
+   "parent": "0:11",
+   "signature": [
+    "V:[9, 9, 9]",
+    "V:[9, 8, 7]",
+    "V:[6, 5, 4]",
+    "V:[6, 5, 4]",
+    "V:[6, 5, 4]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:11",
+   "round": 1,
+   "group": 11,
+   "size": 2,
+   "parent": "0:5",
+   "signature": [
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError"
+   ]
+  },
+  {
+   "id": "1:12",
+   "round": 1,
+   "group": 12,
+   "size": 2,
+   "parent": "0:5",
+   "signature": [
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:13",
+   "round": 1,
+   "group": 13,
+   "size": 2,
+   "parent": "0:12",
+   "signature": [
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "V:[]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:14",
+   "round": 1,
+   "group": 14,
+   "size": 2,
+   "parent": "0:9",
+   "signature": [
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError"
+   ]
+  },
+  {
+   "id": "1:15",
+   "round": 1,
+   "group": 15,
+   "size": 2,
+   "parent": "0:13",
+   "signature": [
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "V:None",
+    "V:None"
+   ]
+  },
+  {
+   "id": "1:16",
+   "round": 1,
+   "group": 16,
+   "size": 2,
+   "parent": "0:14",
+   "signature": [
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "V:[]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:17",
+   "round": 1,
+   "group": 17,
+   "size": 2,
+   "parent": "0:15",
+   "signature": [
+    "V:[6, 1, 1, 1, 1]",
+    "V:[6, 1, 1, 1, 1]",
+    "V:[6, 1, 1, 1, 1, 1]",
+    "V:[6, 1, 1]",
+    "V:[]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:18",
+   "round": 1,
+   "group": 18,
+   "size": 2,
+   "parent": "0:16",
+   "signature": [
+    "V:[9, 9, 9, 7, 6]",
+    "V:[8, 7, 6, 5, 4]",
+    "E:ValueError",
+    "V:[5, 4, 3]",
+    "V:[]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:19",
+   "round": 1,
+   "group": 19,
+   "size": 2,
+   "parent": "0:17",
+   "signature": [
+    "V:[9, 9, 9, 9, 7, 6]",
+    "V:[9, 8, 7, 6, 5, 4]",
+    "E:IndexError",
+    "V:[6, 5, 4, 3]",
+    "V:[6]",
+    "E:IndexError"
+   ]
+  },
+  {
+   "id": "1:20",
+   "round": 1,
+   "group": 20,
+   "size": 2,
+   "parent": "0:1",
+   "signature": [
+    "V:[9, 9, 9, 9, 7, 6]",
+    "V:[9, 8, 7, 6, 5, 4]",
+    "E:ValueError",
+    "V:[6, 5, 4, 3]",
+    "V:[6]",
+    "V:None"
+   ]
+  },
+  {
+   "id": "1:21",
+   "round": 1,
+   "group": 21,
+   "size": 2,
+   "parent": "0:18",
+   "signature": [
+    "V:[9, 9, 9, 9, 7, 6]",
+    "V:[9, 8, 7, 6, 5]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[6, 5, 4, 3]",
+    "V:[]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:22",
+   "round": 1,
+   "group": 22,
+   "size": 2,
+   "parent": "0:19",
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "TIMEOUT",
+    "TIMEOUT",
+    "TIMEOUT",
+    "V:[]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:23",
+   "round": 1,
+   "group": 23,
+   "size": 2,
+   "parent": "0:21",
+   "signature": [
+    "V:[9, 9, 9, 9]",
+    "V:[9, 8, 7, 7]",
+    "V:[6, 4, 3, 2]",
+    "V:[6, 4, 3, 2]",
+    "V:[6, 4, 3, 2]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:24",
+   "round": 1,
+   "group": 24,
+   "size": 1,
+   "parent": "0:22",
+   "signature": [
+    "E:IndexError",
+    "TIMEOUT",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:25",
+   "round": 1,
+   "group": 25,
+   "size": 1,
+   "parent": "0:23",
+   "signature": [
+    "E:NameError",
+    "E:NameError",
+    "V:[]",
+    "E:NameError",
+    "E:NameError",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:26",
+   "round": 1,
+   "group": 26,
+   "size": 1,
+   "parent": "0:24",
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:NameError",
+    "E:NameError"
+   ]
+  },
+  {
+   "id": "1:27",
+   "round": 1,
+   "group": 27,
+   "size": 1,
+   "parent": "0:2",
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError"
+   ]
+  },
+  {
+   "id": "1:28",
+   "round": 1,
+   "group": 28,
+   "size": 1,
+   "parent": "0:25",
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "V:[4, 5, 2, 3, 1, 6]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:29",
+   "round": 1,
+   "group": 29,
+   "size": 1,
+   "parent": "0:3",
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "V:[]",
+    "E:IndexError"
+   ]
+  },
+  {
+   "id": "1:30",
+   "round": 1,
+   "group": 30,
+   "size": 1,
+   "parent": "0:26",
+   "signature": [
+    "E:UnboundLocalError",
+    "E:UnboundLocalError",
+    "E:UnboundLocalError",
+    "E:UnboundLocalError",
+    "E:UnboundLocalError",
+    "E:UnboundLocalError"
+   ]
+  },
+  {
+   "id": "1:31",
+   "round": 1,
+   "group": 31,
+   "size": 1,
+   "parent": "0:9",
+   "signature": [
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:32",
+   "round": 1,
+   "group": 32,
+   "size": 1,
+   "parent": "0:27",
+   "signature": [
+    "E:ValueError",
+    "E:ValueError",
+    "V:[6]",
+    "E:ValueError",
+    "E:ValueError",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:33",
+   "round": 1,
+   "group": 33,
+   "size": 1,
+   "parent": "0:28",
+   "signature": [
+    "TIMEOUT",
+    "TIMEOUT",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:34",
+   "round": 1,
+   "group": 34,
+   "size": 1,
+   "parent": "0:29",
+   "signature": [
+    "V:None",
+    "V:None",
+    "V:None",
+    "V:None",
+    "V:None",
+    "V:None"
+   ]
+  },
+  {
+   "id": "1:35",
+   "round": 1,
+   "group": 35,
+   "size": 1,
+   "parent": "0:30",
+   "signature": [
+    "V:[1, 3, 4, 6, 7]",
+    "V:[1, 2, 3, 4, 5]",
+    "V:[1, 2, 3, 4, 5, 6]",
+    "V:[1, 2, 3]",
+    "V:[]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:36",
+   "round": 1,
+   "group": 36,
+   "size": 1,
+   "parent": "0:31",
+   "signature": [
+    "V:[1, 3, 4, 6]",
+    "V:[1, 2, 3, 4]",
+    "V:[1, 2, 3, 4, 5]",
+    "V:[1, 2]",
+    "V:[]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:37",
+   "round": 1,
+   "group": 37,
+   "size": 1,
+   "parent": "0:32",
+   "signature": [
+    "V:[4, 7, 3, 1, 6]",
+    "V:[4, 5, 2, 3, 1]",
+    "V:[1]",
+    "V:[4, 2, 3, 1]",
+    "E:ValueError",
+    "E:ValueError"
+   ]
+  },
+  {
+   "id": "1:38",
+   "round": 1,
+   "group": 38,
+   "size": 1,
+   "parent": "0:33",
+   "signature": [
+    "V:[6, 1, 3, 7, 4]",
+    "V:[6, 1, 3, 2, 7]",
+    "V:[1, 3, 2, 4, 5, 6]",
+    "V:[1, 3, 2]",
+    "V:[]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:39",
+   "round": 1,
+   "group": 39,
+   "size": 1,
+   "parent": "0:34",
+   "signature": [
+    "V:[6, 1, 3, 9, 9]",
+    "V:[6, 1, 3, 2, 7]",
+    "V:[6, 1, 3, 2, 5, 4]",
+    "V:[6, 1, 3]",
+    "V:[6, 1, 3, 2, 5, 4]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:40",
+   "round": 1,
+   "group": 40,
+   "size": 1,
+   "parent": "0:35",
+   "signature": [
+    "V:[6, 1, 3, 9, 9]",
+    "V:[6, 1, 3, 2, 7]",
+    "V:[6, 1, 3, 2, 5, 4]",
+    "V:[6, 1, 3]",
+    "V:[]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:41",
+   "round": 1,
+   "group": 41,
+   "size": 1,
+   "parent": "0:36",
+   "signature": [
+    "V:[9, 9, 4, 9, 7]",
+    "V:[9, 8, 4, 5, 7]",
+    "V:[4, 5, 2, 3, 1, 6]",
+    "V:[4, 5, 2]",
+    "V:[]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:42",
+   "round": 1,
+   "group": 42,
+   "size": 1,
+   "parent": "0:37",
+   "signature": [
+    "V:[9, 9, 6, 4, 9]",
+    "V:[9, 8, 6, 4, 5]",
+    "V:[6, 4, 5, 2, 3, 1]",
+    "V:[6, 4, 5]",
+    "V:[]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:43",
+   "round": 1,
+   "group": 43,
+   "size": 1,
+   "parent": "0:38",
+   "signature": [
+    "V:[9, 9, 6, 9, 9]",
+    "V:[9, 8, 6, 7, 5]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[6, 5, 4]",
+    "V:[]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:44",
+   "round": 1,
+   "group": 44,
+   "size": 1,
+   "parent": "0:39",
+   "signature": [
+    "V:[9, 9, 9, 7, 9]",
+    "V:[9, 8, 5, 7, 4]",
+    "V:[5, 4, 3, 2, 6, 1]",
+    "V:[5, 4, 3]",
+    "V:[]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:45",
+   "round": 1,
+   "group": 45,
+   "size": 1,
+   "parent": "0:40",
+   "signature": [
+    "V:[9, 9, 9, 9, 4]",
+    "V:[9, 8, 4, 5, 7]",
+    "V:[5, 6, 4, 2, 3, 1]",
+    "V:[5, 6, 4]",
+    "V:[]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:46",
+   "round": 1,
+   "group": 46,
+   "size": 1,
+   "parent": "0:41",
+   "signature": [
+    "V:[9, 9, 9, 9, 6]",
+    "V:[9, 6, 1, 3, 2]",
+    "V:[6, 5, 4, 1, 3, 2]",
+    "V:[6, 5, 4]",
+    "V:[]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:47",
+   "round": 1,
+   "group": 47,
+   "size": 1,
+   "parent": "0:42",
+   "signature": [
+    "V:[9, 9, 9, 9, 6]",
+    "V:[9, 6, 1, 3, 2]",
+    "V:[6, 5, 4, 1, 3]",
+    "V:[6, 5, 4]",
+    "V:[]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:48",
+   "round": 1,
+   "group": 48,
+   "size": 1,
+   "parent": "0:43",
+   "signature": [
+    "V:[9, 9, 9, 9, 7, 6]",
+    "V:[9, 8, 7, 7, 7, 6]",
+    "V:[6, 4, 3, 2, 1, 1]",
+    "V:[6, 4, 3, 2]",
+    "V:[6]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:49",
+   "round": 1,
+   "group": 49,
+   "size": 1,
+   "parent": "0:44",
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "V:[9, 8, 7, 6, 5]",
+    "E:IndexError",
+    "V:[6, 5, 4]",
+    "V:[]",
+    "E:IndexError"
+   ]
+  },
+  {
+   "id": "1:50",
+   "round": 1,
+   "group": 50,
+   "size": 1,
+   "parent": "0:45",
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "V:[9, 8, 7, 6, 5]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[6, 5, 4]",
+    "V:None",
+    "V:None"
+   ]
+  },
+  {
+   "id": "1:51",
+   "round": 1,
+   "group": 51,
+   "size": 1,
+   "parent": "0:46",
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "V:[9, 8, 7, 6, 5]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[6, 5, 4]",
+    "V:[4, 5, 2, 3, 1, 6]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:52",
+   "round": 1,
+   "group": 52,
+   "size": 1,
+   "parent": "0:47",
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "V:[9, 8, 7, 6, 5]",
+    "V:[6, 5, 4, 3, 2]",
+    "V:[6, 5, 4, 3, 2]",
+    "V:[6, 5, 4, 3, 2]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:53",
+   "round": 1,
+   "group": 53,
+   "size": 1,
+   "parent": "0:48",
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "V:[9, 8, 7, 7, 7]",
+    "V:[6, 4, 3, 2, 1, 1]",
+    "V:[6, 4, 3]",
+    "V:[]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:54",
+   "round": 1,
+   "group": 54,
+   "size": 1,
+   "parent": "0:49",
+   "signature": [
+    "V:[9, 9, 9, 9, 9]",
+    "V:[9, 9, 9, 9, 9]",
+    "V:[4, 4, 4, 4, 4, 4]",
+    "V:[4, 4, 4]",
+    "V:[]",
+    "E:IndexError"
+   ]
+  },
+  {
+   "id": "1:55",
+   "round": 1,
+   "group": 55,
+   "size": 1,
+   "parent": "0:50",
+   "signature": [
+    "V:[9, 9, 9, 9, 9]",
+    "V:[9, 9, 9, 9, 9]",
+    "V:[6, 5, 5, 5, 5, 4]",
+    "V:[6, 5, 5]",
+    "V:[]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:56",
+   "round": 1,
+   "group": 56,
+   "size": 1,
+   "parent": "0:20",
+   "signature": [
+    "V:[9, 9, 9, 9, 9]",
+    "V:[9, 9, 9, 9, 9]",
+    "V:[6, 6, 6, 6, 6, 6]",
+    "V:[6, 6, 6]",
+    "V:[]",
+    "E:IndexError"
+   ]
+  },
+  {
+   "id": "1:57",
+   "round": 1,
+   "group": 57,
+   "size": 1,
+   "parent": "0:20",
+   "signature": [
+    "V:[9, 9, 9, 9, 9]",
+    "V:[9, 9, 9, 9, 9]",
+    "V:[6, 6, 6, 6, 6, 6]",
+    "V:[6, 6, 6]",
+    "V:[]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:58",
+   "round": 1,
+   "group": 58,
+   "size": 1,
+   "parent": "0:51",
+   "signature": [
+    "V:[9, 9, 9, 9]",
+    "V:[9, 8, 7, 6]",
+    "V:[]",
+    "V:[6, 5, 4]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "1:59",
+   "round": 1,
+   "group": 59,
+   "size": 1,
+   "parent": "0:52",
+   "signature": [
+    "V:[9]",
+    "V:[9]",
+    "V:[6]",
+    "V:[6]",
+    "E:ValueError",
+    "E:ValueError"
+   ]
+  },
+  {
+   "id": "1:60",
+   "round": 1,
+   "group": 60,
+   "size": 1,
+   "parent": "0:53",
+   "signature": [
+    "V:[9]",
+    "V:[9]",
+    "V:[6]",
+    "V:[6]",
+    "V:None",
+    "V:None"
+   ]
+  },
+  {
+   "id": "1:61",
+   "round": 1,
+   "group": 61,
+   "size": 1,
+   "parent": "0:54",
+   "signature": [
+    "V:[None, None, None, None, None]",
+    "V:[None, None, None, None, None]",
+    "V:[None, None, None, None, None, None]",
+    "V:[None, None, None]",
+    "V:[]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "2:0",
+   "round": 2,
+   "group": 0,
+   "size": 6,
+   "parent": "1:0",
+   "signature": [
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "V:[]",
+    "E:NameError"
+   ]
+  },
+  {
+   "id": "2:1",
+   "round": 2,
+   "group": 1,
+   "size": 5,
+   "parent": "1:1",
+   "signature": [
+    "TIMEOUT",
+    "TIMEOUT",
+    "TIMEOUT",
+    "TIMEOUT",
+    "TIMEOUT",
+    "V:[]",
+    "TIMEOUT"
+   ]
+  },
+  {
+   "id": "2:2",
+   "round": 2,
+   "group": 2,
+   "size": 4,
+   "parent": "1:3",
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "V:[]",
+    "E:TypeError"
+   ]
+  },
+  {
+   "id": "2:3",
+   "round": 2,
+   "group": 3,
+   "size": 4,
+   "parent": "1:6",
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "V:[9, 8, 7, 6, 5]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[6, 5, 4]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[]",
+    "V:[6]"
+   ]
+  },
+  {
+   "id": "2:4",
+   "round": 2,
+   "group": 4,
+   "size": 4,
+   "parent": "1:7",
+   "signature": [
+    "V:[]",
+    "V:[]",
+    "V:[]",
+    "V:[]",
+    "V:[]",
+    "V:[]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "2:5",
+   "round": 2,
+   "group": 5,
+   "size": 3,
+   "parent": "1:2",
+   "signature": [
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "V:[]",
+    "V:[]",
+    "E:IndexError"
+   ]
+  },
+  {
+   "id": "2:6",
+   "round": 2,
+   "group": 6,
+   "size": 3,
+   "parent": "1:8",
+   "signature": [
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError"
+   ]
+  },
+  {
+   "id": "2:7",
+   "round": 2,
+   "group": 7,
+   "size": 3,
+   "parent": "1:4",
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "V:[]",
+    "V:[]",
+    "E:TypeError"
+   ]
+  },
+  {
+   "id": "2:8",
+   "round": 2,
+   "group": 8,
+   "size": 3,
+   "parent": "1:5",
+   "signature": [
+    "V:[9, 9, 9, 9, 7, 6]",
+    "V:[9, 8, 7, 6, 5, 4]",
+    "E:ValueError",
+    "V:[6, 5, 4, 3]",
+    "V:[6]",
+    "E:ValueError",
+    "V:[6, 5]"
+   ]
+  },
+  {
+   "id": "2:9",
+   "round": 2,
+   "group": 9,
+   "size": 3,
+   "parent": "1:9",
+   "signature": [
+    "V:[9, 9, 9, 9, 7, 6]",
+    "V:[9, 8, 7, 6, 5, 4]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[6, 5, 4, 3]",
+    "V:[6]",
+    "V:[]",
+    "V:[6, 5]"
+   ]
+  },
+  {
+   "id": "2:10",
+   "round": 2,
+   "group": 10,
+   "size": 3,
+   "parent": "1:10",
+   "signature": [
+    "V:[9, 9, 9]",
+    "V:[9, 8, 7]",
+    "V:[6, 5, 4]",
+    "V:[6, 5, 4]",
+    "V:[6, 5, 4]",
+    "V:[]",
+    "V:[6, 5, 4]"
+   ]
+  },
+  {
+   "id": "2:11",
+   "round": 2,
+   "group": 11,
+   "size": 2,
+   "parent": "1:11",
+   "signature": [
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError"
+   ]
+  },
+  {
+   "id": "2:12",
+   "round": 2,
+   "group": 12,
+   "size": 2,
+   "parent": "1:12",
+   "signature": [
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "V:[]",
+    "E:IndexError"
+   ]
+  },
+  {
+   "id": "2:13",
+   "round": 2,
+   "group": 13,
+   "size": 2,
+   "parent": "1:13",
+   "signature": [
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "V:[]",
+    "V:[]",
+    "E:NameError"
+   ]
+  },
+  {
+   "id": "2:14",
+   "round": 2,
+   "group": 14,
+   "size": 2,
+   "parent": "1:14",
+   "signature": [
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError"
+   ]
+  },
+  {
+   "id": "2:15",
+   "round": 2,
+   "group": 15,
+   "size": 2,
+   "parent": "1:15",
+   "signature": [
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "V:None",
+    "V:None",
+    "E:ValueError"
+   ]
+  },
+  {
+   "id": "2:16",
+   "round": 2,
+   "group": 16,
+   "size": 2,
+   "parent": "1:16",
+   "signature": [
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "V:[]",
+    "V:[]",
+    "E:ValueError"
+   ]
+  },
+  {
+   "id": "2:17",
+   "round": 2,
+   "group": 17,
+   "size": 2,
+   "parent": "1:17",
+   "signature": [
+    "V:[6, 1, 1, 1, 1]",
+    "V:[6, 1, 1, 1, 1]",
+    "V:[6, 1, 1, 1, 1, 1]",
+    "V:[6, 1, 1]",
+    "V:[]",
+    "V:[]",
+    "V:[6]"
+   ]
+  },
+  {
+   "id": "2:18",
+   "round": 2,
+   "group": 18,
+   "size": 2,
+   "parent": "1:18",
+   "signature": [
+    "V:[9, 9, 9, 7, 6]",
+    "V:[8, 7, 6, 5, 4]",
+    "E:ValueError",
+    "V:[5, 4, 3]",
+    "V:[]",
+    "V:[]",
+    "V:[5]"
+   ]
+  },
+  {
+   "id": "2:19",
+   "round": 2,
+   "group": 19,
+   "size": 2,
+   "parent": "1:19",
+   "signature": [
+    "V:[9, 9, 9, 9, 7, 6]",
+    "V:[9, 8, 7, 6, 5, 4]",
+    "E:IndexError",
+    "V:[6, 5, 4, 3]",
+    "V:[6]",
+    "E:IndexError",
+    "V:[6, 5]"
+   ]
+  },
+  {
+   "id": "2:20",
+   "round": 2,
+   "group": 20,
+   "size": 2,
+   "parent": "1:20",
+   "signature": [
+    "V:[9, 9, 9, 9, 7, 6]",
+    "V:[9, 8, 7, 6, 5, 4]",
+    "E:ValueError",
+    "V:[6, 5, 4, 3]",
+    "V:[6]",
+    "V:None",
+    "V:[6, 5]"
+   ]
+  },
+  {
+   "id": "2:21",
+   "round": 2,
+   "group": 21,
+   "size": 2,
+   "parent": "1:21",
+   "signature": [
+    "V:[9, 9, 9, 9, 7, 6]",
+    "V:[9, 8, 7, 6, 5]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[6, 5, 4, 3]",
+    "V:[]",
+    "V:[]",
+    "V:[6]"
+   ]
+  },
+  {
+   "id": "2:22",
+   "round": 2,
+   "group": 22,
+   "size": 2,
+   "parent": "1:22",
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "TIMEOUT",
+    "TIMEOUT",
+    "TIMEOUT",
+    "V:[]",
+    "V:[]",
+    "TIMEOUT"
+   ]
+  },
+  {
+   "id": "2:23",
+   "round": 2,
+   "group": 23,
+   "size": 2,
+   "parent": "1:23",
+   "signature": [
+    "V:[9, 9, 9, 9]",
+    "V:[9, 8, 7, 7]",
+    "V:[6, 4, 3, 2]",
+    "V:[6, 4, 3, 2]",
+    "V:[6, 4, 3, 2]",
+    "V:[]",
+    "V:[6, 4, 3, 2]"
+   ]
+  },
+  {
+   "id": "2:24",
+   "round": 2,
+   "group": 24,
+   "size": 1,
+   "parent": "1:2",
+   "signature": [
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "V:[]",
+    "V:[]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "2:25",
+   "round": 2,
+   "group": 25,
+   "size": 1,
+   "parent": "1:24",
+   "signature": [
+    "E:IndexError",
+    "TIMEOUT",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "V:[]",
+    "E:IndexError"
+   ]
+  },
+  {
+   "id": "2:26",
+   "round": 2,
+   "group": 26,
+   "size": 1,
+   "parent": "1:25",
+   "signature": [
+    "E:NameError",
+    "E:NameError",
+    "V:[]",
+    "E:NameError",
+    "E:NameError",
+    "V:[]",
+    "E:NameError"
+   ]
+  },
+  {
+   "id": "2:27",
+   "round": 2,
+   "group": 27,
+   "size": 1,
+   "parent": "1:26",
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:NameError",
+    "E:NameError",
+    "E:TypeError"
+   ]
+  },
+  {
+   "id": "2:28",
+   "round": 2,
+   "group": 28,
+   "size": 1,
+   "parent": "1:27",
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError"
+   ]
+  },
+  {
+   "id": "2:29",
+   "round": 2,
+   "group": 29,
+   "size": 1,
+   "parent": "1:28",
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "V:[4, 5, 2, 3, 1, 6]",
+    "V:[]",
+    "E:TypeError"
+   ]
+  },
+  {
+   "id": "2:30",
+   "round": 2,
+   "group": 30,
+   "size": 1,
+   "parent": "1:29",
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "V:[]",
+    "E:IndexError",
+    "E:TypeError"
+   ]
+  },
+  {
+   "id": "2:31",
+   "round": 2,
+   "group": 31,
+   "size": 1,
+   "parent": "1:4",
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "V:[]",
+    "V:[]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "2:32",
+   "round": 2,
+   "group": 32,
+   "size": 1,
+   "parent": "1:30",
+   "signature": [
+    "E:UnboundLocalError",
+    "E:UnboundLocalError",
+    "E:UnboundLocalError",
+    "E:UnboundLocalError",
+    "E:UnboundLocalError",
+    "E:UnboundLocalError",
+    "E:UnboundLocalError"
+   ]
+  },
+  {
+   "id": "2:33",
+   "round": 2,
+   "group": 33,
+   "size": 1,
+   "parent": "1:31",
+   "signature": [
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "V:[]",
+    "E:ValueError"
+   ]
+  },
+  {
+   "id": "2:34",
+   "round": 2,
+   "group": 34,
+   "size": 1,
+   "parent": "1:32",
+   "signature": [
+    "E:ValueError",
+    "E:ValueError",
+    "V:[6]",
+    "E:ValueError",
+    "E:ValueError",
+    "V:[]",
+    "E:ValueError"
+   ]
+  },
+  {
+   "id": "2:35",
+   "round": 2,
+   "group": 35,
+   "size": 1,
+   "parent": "1:33",
+   "signature": [
+    "TIMEOUT",
+    "TIMEOUT",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "V:[]",
+    "E:IndexError"
+   ]
+  },
+  {
+   "id": "2:36",
+   "round": 2,
+   "group": 36,
+   "size": 1,
+   "parent": "1:34",
+   "signature": [
+    "V:None",
+    "V:None",
+    "V:None",
+    "V:None",
+    "V:None",
+    "V:None",
+    "V:None"
+   ]
+  },
+  {
+   "id": "2:37",
+   "round": 2,
+   "group": 37,
+   "size": 1,
+   "parent": "1:35",
+   "signature": [
+    "V:[1, 3, 4, 6, 7]",
+    "V:[1, 2, 3, 4, 5]",
+    "V:[1, 2, 3, 4, 5, 6]",
+    "V:[1, 2, 3]",
+    "V:[]",
+    "V:[]",
+    "V:[1]"
+   ]
+  },
+  {
+   "id": "2:38",
+   "round": 2,
+   "group": 38,
+   "size": 1,
+   "parent": "1:36",
+   "signature": [
+    "V:[1, 3, 4, 6]",
+    "V:[1, 2, 3, 4]",
+    "V:[1, 2, 3, 4, 5]",
+    "V:[1, 2]",
+    "V:[]",
+    "V:[]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "2:39",
+   "round": 2,
+   "group": 39,
+   "size": 1,
+   "parent": "1:37",
+   "signature": [
+    "V:[4, 7, 3, 1, 6]",
+    "V:[4, 5, 2, 3, 1]",
+    "V:[1]",
+    "V:[4, 2, 3, 1]",
+    "E:ValueError",
+    "E:ValueError",
+    "V:[4, 5, 2, 3, 1, 6]"
+   ]
+  },
+  {
+   "id": "2:40",
+   "round": 2,
+   "group": 40,
+   "size": 1,
+   "parent": "1:38",
+   "signature": [
+    "V:[6, 1, 3, 7, 4]",
+    "V:[6, 1, 3, 2, 7]",
+    "V:[1, 3, 2, 4, 5, 6]",
+    "V:[1, 3, 2]",
+    "V:[]",
+    "V:[]",
+    "V:[1]"
+   ]
+  },
+  {
+   "id": "2:41",
+   "round": 2,
+   "group": 41,
+   "size": 1,
+   "parent": "1:39",
+   "signature": [
+    "V:[6, 1, 3, 9, 9]",
+    "V:[6, 1, 3, 2, 7]",
+    "V:[6, 1, 3, 2, 5, 4]",
+    "V:[6, 1, 3]",
+    "V:[6, 1, 3, 2, 5, 4]",
+    "V:[]",
+    "V:[6]"
+   ]
+  },
+  {
+   "id": "2:42",
+   "round": 2,
+   "group": 42,
+   "size": 1,
+   "parent": "1:40",
+   "signature": [
+    "V:[6, 1, 3, 9, 9]",
+    "V:[6, 1, 3, 2, 7]",
+    "V:[6, 1, 3, 2, 5, 4]",
+    "V:[6, 1, 3]",
+    "V:[]",
+    "V:[]",
+    "V:[6]"
+   ]
+  },
+  {
+   "id": "2:43",
+   "round": 2,
+   "group": 43,
+   "size": 1,
+   "parent": "1:41",
+   "signature": [
+    "V:[9, 9, 4, 9, 7]",
+    "V:[9, 8, 4, 5, 7]",
+    "V:[4, 5, 2, 3, 1, 6]",
+    "V:[4, 5, 2]",
+    "V:[]",
+    "V:[]",
+    "V:[4]"
+   ]
+  },
+  {
+   "id": "2:44",
+   "round": 2,
+   "group": 44,
+   "size": 1,
+   "parent": "1:42",
+   "signature": [
+    "V:[9, 9, 6, 4, 9]",
+    "V:[9, 8, 6, 4, 5]",
+    "V:[6, 4, 5, 2, 3, 1]",
+    "V:[6, 4, 5]",
+    "V:[]",
+    "V:[]",
+    "V:[6]"
+   ]
+  },
+  {
+   "id": "2:45",
+   "round": 2,
+   "group": 45,
+   "size": 1,
+   "parent": "1:43",
+   "signature": [
+    "V:[9, 9, 6, 9, 9]",
+    "V:[9, 8, 6, 7, 5]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[6, 5, 4]",
+    "V:[]",
+    "V:[]",
+    "V:[6]"
+   ]
+  },
+  {
+   "id": "2:46",
+   "round": 2,
+   "group": 46,
+   "size": 1,
+   "parent": "1:44",
+   "signature": [
+    "V:[9, 9, 9, 7, 9]",
+    "V:[9, 8, 5, 7, 4]",
+    "V:[5, 4, 3, 2, 6, 1]",
+    "V:[5, 4, 3]",
+    "V:[]",
+    "V:[]",
+    "V:[5]"
+   ]
+  },
+  {
+   "id": "2:47",
+   "round": 2,
+   "group": 47,
+   "size": 1,
+   "parent": "1:45",
+   "signature": [
+    "V:[9, 9, 9, 9, 4]",
+    "V:[9, 8, 4, 5, 7]",
+    "V:[5, 6, 4, 2, 3, 1]",
+    "V:[5, 6, 4]",
+    "V:[]",
+    "V:[]",
+    "V:[5]"
+   ]
+  },
+  {
+   "id": "2:48",
+   "round": 2,
+   "group": 48,
+   "size": 1,
+   "parent": "1:46",
+   "signature": [
+    "V:[9, 9, 9, 9, 6]",
+    "V:[9, 6, 1, 3, 2]",
+    "V:[6, 5, 4, 1, 3, 2]",
+    "V:[6, 5, 4]",
+    "V:[]",
+    "V:[]",
+    "V:[6]"
+   ]
+  },
+  {
+   "id": "2:49",
+   "round": 2,
+   "group": 49,
+   "size": 1,
+   "parent": "1:47",
+   "signature": [
+    "V:[9, 9, 9, 9, 6]",
+    "V:[9, 6, 1, 3, 2]",
+    "V:[6, 5, 4, 1, 3]",
+    "V:[6, 5, 4]",
+    "V:[]",
+    "V:[]",
+    "V:[6]"
+   ]
+  },
+  {
+   "id": "2:50",
+   "round": 2,
+   "group": 50,
+   "size": 1,
+   "parent": "1:5",
+   "signature": [
+    "V:[9, 9, 9, 9, 7, 6]",
+    "V:[9, 8, 7, 6, 5, 4]",
+    "E:ValueError",
+    "V:[6, 5, 4, 3]",
+    "V:[6]",
+    "E:ValueError",
+    "V:[4, 5, 2, 3, 1, 6]"
+   ]
+  },
+  {
+   "id": "2:51",
+   "round": 2,
+   "group": 51,
+   "size": 1,
+   "parent": "1:48",
+   "signature": [
+    "V:[9, 9, 9, 9, 7, 6]",
+    "V:[9, 8, 7, 7, 7, 6]",
+    "V:[6, 4, 3, 2, 1, 1]",
+    "V:[6, 4, 3, 2]",
+    "V:[6]",
+    "V:[]",
+    "V:[6, 4]"
+   ]
+  },
+  {
+   "id": "2:52",
+   "round": 2,
+   "group": 52,
+   "size": 1,
+   "parent": "1:49",
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "V:[9, 8, 7, 6, 5]",
+    "E:IndexError",
+    "V:[6, 5, 4]",
+    "V:[]",
+    "E:IndexError",
+    "V:[6]"
+   ]
+  },
+  {
+   "id": "2:53",
+   "round": 2,
+   "group": 53,
+   "size": 1,
+   "parent": "1:50",
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "V:[9, 8, 7, 6, 5]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[6, 5, 4]",
+    "V:None",
+    "V:None",
+    "V:[6]"
+   ]
+  },
+  {
+   "id": "2:54",
+   "round": 2,
+   "group": 54,
+   "size": 1,
+   "parent": "1:51",
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "V:[9, 8, 7, 6, 5]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[6, 5, 4]",
+    "V:[4, 5, 2, 3, 1, 6]",
+    "V:[]",
+    "V:[6]"
+   ]
+  },
+  {
+   "id": "2:55",
+   "round": 2,
+   "group": 55,
+   "size": 1,
+   "parent": "1:52",
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "V:[9, 8, 7, 6, 5]",
+    "V:[6, 5, 4, 3, 2]",
+    "V:[6, 5, 4, 3, 2]",
+    "V:[6, 5, 4, 3, 2]",
+    "V:[]",
+    "V:[6, 5, 4, 3, 2]"
+   ]
+  },
+  {
+   "id": "2:56",
+   "round": 2,
+   "group": 56,
+   "size": 1,
+   "parent": "1:53",
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "V:[9, 8, 7, 7, 7]",
+    "V:[6, 4, 3, 2, 1, 1]",
+    "V:[6, 4, 3]",
+    "V:[]",
+    "V:[]",
+    "V:[6]"
+   ]
+  },
+  {
+   "id": "2:57",
+   "round": 2,
+   "group": 57,
+   "size": 1,
+   "parent": "1:54",
+   "signature": [
+    "V:[9, 9, 9, 9, 9]",
+    "V:[9, 9, 9, 9, 9]",
+    "V:[4, 4, 4, 4, 4, 4]",
+    "V:[4, 4, 4]",
+    "V:[]",
+    "E:IndexError",
+    "V:[4]"
+   ]
+  },
+  {
+   "id": "2:58",
+   "round": 2,
+   "group": 58,
+   "size": 1,
+   "parent": "1:55",
+   "signature": [
+    "V:[9, 9, 9, 9, 9]",
+    "V:[9, 9, 9, 9, 9]",
+    "V:[6, 5, 5, 5, 5, 4]",
+    "V:[6, 5, 5]",
+    "V:[]",
+    "V:[]",
+    "V:[6]"
+   ]
+  },
+  {
+   "id": "2:59",
+   "round": 2,
+   "group": 59,
+   "size": 1,
+   "parent": "1:56",
+   "signature": [
+    "V:[9, 9, 9, 9, 9]",
+    "V:[9, 9, 9, 9, 9]",
+    "V:[6, 6, 6, 6, 6, 6]",
+    "V:[6, 6, 6]",
+    "V:[]",
+    "E:IndexError",
+    "V:[6]"
+   ]
+  },
+  {
+   "id": "2:60",
+   "round": 2,
+   "group": 60,
+   "size": 1,
+   "parent": "1:57",
+   "signature": [
+    "V:[9, 9, 9, 9, 9]",
+    "V:[9, 9, 9, 9, 9]",
+    "V:[6, 6, 6, 6, 6, 6]",
+    "V:[6, 6, 6]",
+    "V:[]",
+    "V:[]",
+    "V:[6]"
+   ]
+  },
+  {
+   "id": "2:61",
+   "round": 2,
+   "group": 61,
+   "size": 1,
+   "parent": "1:58",
+   "signature": [
+    "V:[9, 9, 9, 9]",
+    "V:[9, 8, 7, 6]",
+    "V:[]",
+    "V:[6, 5, 4]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[]",
+    "V:[6, 5, 4, 3, 2]"
+   ]
+  },
+  {
+   "id": "2:62",
+   "round": 2,
+   "group": 62,
+   "size": 1,
+   "parent": "1:59",
+   "signature": [
+    "V:[9]",
+    "V:[9]",
+    "V:[6]",
+    "V:[6]",
+    "E:ValueError",
+    "E:ValueError",
+    "V:[4, 5, 2, 3, 1, 6]"
+   ]
+  },
+  {
+   "id": "2:63",
+   "round": 2,
+   "group": 63,
+   "size": 1,
+   "parent": "1:60",
+   "signature": [
+    "V:[9]",
+    "V:[9]",
+    "V:[6]",
+    "V:[6]",
+    "V:None",
+    "V:None",
+    "V:[6]"
+   ]
+  },
+  {
+   "id": "2:64",
+   "round": 2,
+   "group": 64,
+   "size": 1,
+   "parent": "1:61",
+   "signature": [
+    "V:[None, None, None, None, None]",
+    "V:[None, None, None, None, None]",
+    "V:[None, None, None, None, None, None]",
+    "V:[None, None, None]",
+    "V:[]",
+    "V:[]",
+    "V:[None]"
+   ]
+  },
+  {
+   "id": "3:0",
+   "round": 3,
+   "group": 0,
+   "size": 6,
+   "parent": "2:0",
+   "signature": [
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "V:[]",
+    "E:NameError",
+    "E:NameError"
+   ]
+  },
+  {
+   "id": "3:1",
+   "round": 3,
+   "group": 1,
+   "size": 5,
+   "parent": "2:1",
+   "signature": [
+    "TIMEOUT",
+    "TIMEOUT",
+    "TIMEOUT",
+    "TIMEOUT",
+    "TIMEOUT",
+    "V:[]",
+    "TIMEOUT",
+    "TIMEOUT"
+   ]
+  },
+  {
+   "id": "3:2",
+   "round": 3,
+   "group": 2,
+   "size": 4,
+   "parent": "2:3",
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "V:[9, 8, 7, 6, 5]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[6, 5, 4]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[]",
+    "V:[6]",
+    "V:[4]"
+   ]
+  },
+  {
+   "id": "3:3",
+   "round": 3,
+   "group": 3,
+   "size": 4,
+   "parent": "2:4",
+   "signature": [
+    "V:[]",
+    "V:[]",
+    "V:[]",
+    "V:[]",
+    "V:[]",
+    "V:[]",
+    "V:[]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "3:4",
+   "round": 3,
+   "group": 4,
+   "size": 3,
+   "parent": "2:5",
+   "signature": [
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "V:[]",
+    "V:[]",
+    "E:IndexError",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "3:5",
+   "round": 3,
+   "group": 5,
+   "size": 3,
+   "parent": "2:6",
+   "signature": [
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError"
+   ]
+  },
+  {
+   "id": "3:6",
+   "round": 3,
+   "group": 6,
+   "size": 3,
+   "parent": "2:2",
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "V:[]",
+    "E:TypeError",
+    "E:TypeError"
+   ]
+  },
+  {
+   "id": "3:7",
+   "round": 3,
+   "group": 7,
+   "size": 3,
+   "parent": "2:7",
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "V:[]",
+    "V:[]",
+    "E:TypeError",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "3:8",
+   "round": 3,
+   "group": 8,
+   "size": 3,
+   "parent": "2:8",
+   "signature": [
+    "V:[9, 9, 9, 9, 7, 6]",
+    "V:[9, 8, 7, 6, 5, 4]",
+    "E:ValueError",
+    "V:[6, 5, 4, 3]",
+    "V:[6]",
+    "E:ValueError",
+    "V:[6, 5]",
+    "V:[4]"
+   ]
+  },
+  {
+   "id": "3:9",
+   "round": 3,
+   "group": 9,
+   "size": 3,
+   "parent": "2:9",
+   "signature": [
+    "V:[9, 9, 9, 9, 7, 6]",
+    "V:[9, 8, 7, 6, 5, 4]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[6, 5, 4, 3]",
+    "V:[6]",
+    "V:[]",
+    "V:[6, 5]",
+    "V:[4]"
+   ]
+  },
+  {
+   "id": "3:10",
+   "round": 3,
+   "group": 10,
+   "size": 3,
+   "parent": "2:10",
+   "signature": [
+    "V:[9, 9, 9]",
+    "V:[9, 8, 7]",
+    "V:[6, 5, 4]",
+    "V:[6, 5, 4]",
+    "V:[6, 5, 4]",
+    "V:[]",
+    "V:[6, 5, 4]",
+    "V:[4]"
+   ]
+  },
+  {
+   "id": "3:11",
+   "round": 3,
+   "group": 11,
+   "size": 2,
+   "parent": "2:11",
+   "signature": [
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError"
+   ]
+  },
+  {
+   "id": "3:12",
+   "round": 3,
+   "group": 12,
+   "size": 2,
+   "parent": "2:12",
+   "signature": [
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "V:[]",
+    "E:IndexError",
+    "E:IndexError"
+   ]
+  },
+  {
+   "id": "3:13",
+   "round": 3,
+   "group": 13,
+   "size": 2,
+   "parent": "2:13",
+   "signature": [
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "V:[]",
+    "V:[]",
+    "E:NameError",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "3:14",
+   "round": 3,
+   "group": 14,
+   "size": 2,
+   "parent": "2:14",
+   "signature": [
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError"
+   ]
+  },
+  {
+   "id": "3:15",
+   "round": 3,
+   "group": 15,
+   "size": 2,
+   "parent": "2:15",
+   "signature": [
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "V:None",
+    "V:None",
+    "E:ValueError",
+    "V:None"
+   ]
+  },
+  {
+   "id": "3:16",
+   "round": 3,
+   "group": 16,
+   "size": 2,
+   "parent": "2:16",
+   "signature": [
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "V:[]",
+    "V:[]",
+    "E:ValueError",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "3:17",
+   "round": 3,
+   "group": 17,
+   "size": 2,
+   "parent": "2:17",
+   "signature": [
+    "V:[6, 1, 1, 1, 1]",
+    "V:[6, 1, 1, 1, 1]",
+    "V:[6, 1, 1, 1, 1, 1]",
+    "V:[6, 1, 1]",
+    "V:[]",
+    "V:[]",
+    "V:[6]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "3:18",
+   "round": 3,
+   "group": 18,
+   "size": 2,
+   "parent": "2:18",
+   "signature": [
+    "V:[9, 9, 9, 7, 6]",
+    "V:[8, 7, 6, 5, 4]",
+    "E:ValueError",
+    "V:[5, 4, 3]",
+    "V:[]",
+    "V:[]",
+    "V:[5]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "3:19",
+   "round": 3,
+   "group": 19,
+   "size": 2,
+   "parent": "2:19",
+   "signature": [
+    "V:[9, 9, 9, 9, 7, 6]",
+    "V:[9, 8, 7, 6, 5, 4]",
+    "E:IndexError",
+    "V:[6, 5, 4, 3]",
+    "V:[6]",
+    "E:IndexError",
+    "V:[6, 5]",
+    "V:[4]"
+   ]
+  },
+  {
+   "id": "3:20",
+   "round": 3,
+   "group": 20,
+   "size": 2,
+   "parent": "2:20",
+   "signature": [
+    "V:[9, 9, 9, 9, 7, 6]",
+    "V:[9, 8, 7, 6, 5, 4]",
+    "E:ValueError",
+    "V:[6, 5, 4, 3]",
+    "V:[6]",
+    "V:None",
+    "V:[6, 5]",
+    "V:[4]"
+   ]
+  },
+  {
+   "id": "3:21",
+   "round": 3,
+   "group": 21,
+   "size": 2,
+   "parent": "2:21",
+   "signature": [
+    "V:[9, 9, 9, 9, 7, 6]",
+    "V:[9, 8, 7, 6, 5]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[6, 5, 4, 3]",
+    "V:[]",
+    "V:[]",
+    "V:[6]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "3:22",
+   "round": 3,
+   "group": 22,
+   "size": 2,
+   "parent": "2:22",
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "TIMEOUT",
+    "TIMEOUT",
+    "TIMEOUT",
+    "V:[]",
+    "V:[]",
+    "TIMEOUT",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "3:23",
+   "round": 3,
+   "group": 23,
+   "size": 2,
+   "parent": "2:23",
+   "signature": [
+    "V:[9, 9, 9, 9]",
+    "V:[9, 8, 7, 7]",
+    "V:[6, 4, 3, 2]",
+    "V:[6, 4, 3, 2]",
+    "V:[6, 4, 3, 2]",
+    "V:[]",
+    "V:[6, 4, 3, 2]",
+    "V:[4]"
+   ]
+  },
+  {
+   "id": "3:24",
+   "round": 3,
+   "group": 24,
+   "size": 1,
+   "parent": "2:24",
+   "signature": [
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "V:[]",
+    "V:[]",
+    "V:[]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "3:25",
+   "round": 3,
+   "group": 25,
+   "size": 1,
+   "parent": "2:25",
+   "signature": [
+    "E:IndexError",
+    "TIMEOUT",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "V:[]",
+    "E:IndexError",
+    "TIMEOUT"
+   ]
+  },
+  {
+   "id": "3:26",
+   "round": 3,
+   "group": 26,
+   "size": 1,
+   "parent": "2:26",
+   "signature": [
+    "E:NameError",
+    "E:NameError",
+    "V:[]",
+    "E:NameError",
+    "E:NameError",
+    "V:[]",
+    "E:NameError",
+    "E:NameError"
+   ]
+  },
+  {
+   "id": "3:27",
+   "round": 3,
+   "group": 27,
+   "size": 1,
+   "parent": "2:27",
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:NameError",
+    "E:NameError",
+    "E:TypeError",
+    "E:NameError"
+   ]
+  },
+  {
+   "id": "3:28",
+   "round": 3,
+   "group": 28,
+   "size": 1,
+   "parent": "2:28",
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError"
+   ]
+  },
+  {
+   "id": "3:29",
+   "round": 3,
+   "group": 29,
+   "size": 1,
+   "parent": "2:2",
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "V:[]",
+    "E:TypeError",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "3:30",
+   "round": 3,
+   "group": 30,
+   "size": 1,
+   "parent": "2:29",
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "V:[4, 5, 2, 3, 1, 6]",
+    "V:[]",
+    "E:TypeError",
+    "V:[4]"
+   ]
+  },
+  {
+   "id": "3:31",
+   "round": 3,
+   "group": 31,
+   "size": 1,
+   "parent": "2:30",
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "V:[]",
+    "E:IndexError",
+    "E:TypeError",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "3:32",
+   "round": 3,
+   "group": 32,
+   "size": 1,
+   "parent": "2:31",
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "V:[]",
+    "V:[]",
+    "V:[]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "3:33",
+   "round": 3,
+   "group": 33,
+   "size": 1,
+   "parent": "2:32",
+   "signature": [
+    "E:UnboundLocalError",
+    "E:UnboundLocalError",
+    "E:UnboundLocalError",
+    "E:UnboundLocalError",
+    "E:UnboundLocalError",
+    "E:UnboundLocalError",
+    "E:UnboundLocalError",
+    "E:UnboundLocalError"
+   ]
+  },
+  {
+   "id": "3:34",
+   "round": 3,
+   "group": 34,
+   "size": 1,
+   "parent": "2:33",
+   "signature": [
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "V:[]",
+    "E:ValueError",
+    "V:[4]"
+   ]
+  },
+  {
+   "id": "3:35",
+   "round": 3,
+   "group": 35,
+   "size": 1,
+   "parent": "2:34",
+   "signature": [
+    "E:ValueError",
+    "E:ValueError",
+    "V:[6]",
+    "E:ValueError",
+    "E:ValueError",
+    "V:[]",
+    "E:ValueError",
+    "V:[4]"
+   ]
+  },
+  {
+   "id": "3:36",
+   "round": 3,
+   "group": 36,
+   "size": 1,
+   "parent": "2:35",
+   "signature": [
+    "TIMEOUT",
+    "TIMEOUT",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "V:[]",
+    "E:IndexError",
+    "TIMEOUT"
+   ]
+  },
+  {
+   "id": "3:37",
+   "round": 3,
+   "group": 37,
+   "size": 1,
+   "parent": "2:36",
+   "signature": [
+    "V:None",
+    "V:None",
+    "V:None",
+    "V:None",
+    "V:None",
+    "V:None",
+    "V:None",
+    "V:None"
+   ]
+  },
+  {
+   "id": "3:38",
+   "round": 3,
+   "group": 38,
+   "size": 1,
+   "parent": "2:37",
+   "signature": [
+    "V:[1, 3, 4, 6, 7]",
+    "V:[1, 2, 3, 4, 5]",
+    "V:[1, 2, 3, 4, 5, 6]",
+    "V:[1, 2, 3]",
+    "V:[]",
+    "V:[]",
+    "V:[1]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "3:39",
+   "round": 3,
+   "group": 39,
+   "size": 1,
+   "parent": "2:38",
+   "signature": [
+    "V:[1, 3, 4, 6]",
+    "V:[1, 2, 3, 4]",
+    "V:[1, 2, 3, 4, 5]",
+    "V:[1, 2]",
+    "V:[]",
+    "V:[]",
+    "V:[]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "3:40",
+   "round": 3,
+   "group": 40,
+   "size": 1,
+   "parent": "2:39",
+   "signature": [
+    "V:[4, 7, 3, 1, 6]",
+    "V:[4, 5, 2, 3, 1]",
+    "V:[1]",
+    "V:[4, 2, 3, 1]",
+    "E:ValueError",
+    "E:ValueError",
+    "V:[4, 5, 2, 3, 1, 6]",
+    "E:ValueError"
+   ]
+  },
+  {
+   "id": "3:41",
+   "round": 3,
+   "group": 41,
+   "size": 1,
+   "parent": "2:40",
+   "signature": [
+    "V:[6, 1, 3, 7, 4]",
+    "V:[6, 1, 3, 2, 7]",
+    "V:[1, 3, 2, 4, 5, 6]",
+    "V:[1, 3, 2]",
+    "V:[]",
+    "V:[]",
+    "V:[1]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "3:42",
+   "round": 3,
+   "group": 42,
+   "size": 1,
+   "parent": "2:41",
+   "signature": [
+    "V:[6, 1, 3, 9, 9]",
+    "V:[6, 1, 3, 2, 7]",
+    "V:[6, 1, 3, 2, 5, 4]",
+    "V:[6, 1, 3]",
+    "V:[6, 1, 3, 2, 5, 4]",
+    "V:[]",
+    "V:[6]",
+    "V:[4]"
+   ]
+  },
+  {
+   "id": "3:43",
+   "round": 3,
+   "group": 43,
+   "size": 1,
+   "parent": "2:42",
+   "signature": [
+    "V:[6, 1, 3, 9, 9]",
+    "V:[6, 1, 3, 2, 7]",
+    "V:[6, 1, 3, 2, 5, 4]",
+    "V:[6, 1, 3]",
+    "V:[]",
+    "V:[]",
+    "V:[6]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "3:44",
+   "round": 3,
+   "group": 44,
+   "size": 1,
+   "parent": "2:43",
+   "signature": [
+    "V:[9, 9, 4, 9, 7]",
+    "V:[9, 8, 4, 5, 7]",
+    "V:[4, 5, 2, 3, 1, 6]",
+    "V:[4, 5, 2]",
+    "V:[]",
+    "V:[]",
+    "V:[4]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "3:45",
+   "round": 3,
+   "group": 45,
+   "size": 1,
+   "parent": "2:44",
+   "signature": [
+    "V:[9, 9, 6, 4, 9]",
+    "V:[9, 8, 6, 4, 5]",
+    "V:[6, 4, 5, 2, 3, 1]",
+    "V:[6, 4, 5]",
+    "V:[]",
+    "V:[]",
+    "V:[6]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "3:46",
+   "round": 3,
+   "group": 46,
+   "size": 1,
+   "parent": "2:45",
+   "signature": [
+    "V:[9, 9, 6, 9, 9]",
+    "V:[9, 8, 6, 7, 5]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[6, 5, 4]",
+    "V:[]",
+    "V:[]",
+    "V:[6]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "3:47",
+   "round": 3,
+   "group": 47,
+   "size": 1,
+   "parent": "2:46",
+   "signature": [
+    "V:[9, 9, 9, 7, 9]",
+    "V:[9, 8, 5, 7, 4]",
+    "V:[5, 4, 3, 2, 6, 1]",
+    "V:[5, 4, 3]",
+    "V:[]",
+    "V:[]",
+    "V:[5]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "3:48",
+   "round": 3,
+   "group": 48,
+   "size": 1,
+   "parent": "2:47",
+   "signature": [
+    "V:[9, 9, 9, 9, 4]",
+    "V:[9, 8, 4, 5, 7]",
+    "V:[5, 6, 4, 2, 3, 1]",
+    "V:[5, 6, 4]",
+    "V:[]",
+    "V:[]",
+    "V:[5]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "3:49",
+   "round": 3,
+   "group": 49,
+   "size": 1,
+   "parent": "2:48",
+   "signature": [
+    "V:[9, 9, 9, 9, 6]",
+    "V:[9, 6, 1, 3, 2]",
+    "V:[6, 5, 4, 1, 3, 2]",
+    "V:[6, 5, 4]",
+    "V:[]",
+    "V:[]",
+    "V:[6]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "3:50",
+   "round": 3,
+   "group": 50,
+   "size": 1,
+   "parent": "2:49",
+   "signature": [
+    "V:[9, 9, 9, 9, 6]",
+    "V:[9, 6, 1, 3, 2]",
+    "V:[6, 5, 4, 1, 3]",
+    "V:[6, 5, 4]",
+    "V:[]",
+    "V:[]",
+    "V:[6]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "3:51",
+   "round": 3,
+   "group": 51,
+   "size": 1,
+   "parent": "2:50",
+   "signature": [
+    "V:[9, 9, 9, 9, 7, 6]",
+    "V:[9, 8, 7, 6, 5, 4]",
+    "E:ValueError",
+    "V:[6, 5, 4, 3]",
+    "V:[6]",
+    "E:ValueError",
+    "V:[4, 5, 2, 3, 1, 6]",
+    "V:[4]"
+   ]
+  },
+  {
+   "id": "3:52",
+   "round": 3,
+   "group": 52,
+   "size": 1,
+   "parent": "2:51",
+   "signature": [
+    "V:[9, 9, 9, 9, 7, 6]",
+    "V:[9, 8, 7, 7, 7, 6]",
+    "V:[6, 4, 3, 2, 1, 1]",
+    "V:[6, 4, 3, 2]",
+    "V:[6]",
+    "V:[]",
+    "V:[6, 4]",
+    "V:[4]"
+   ]
+  },
+  {
+   "id": "3:53",
+   "round": 3,
+   "group": 53,
+   "size": 1,
+   "parent": "2:52",
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "V:[9, 8, 7, 6, 5]",
+    "E:IndexError",
+    "V:[6, 5, 4]",
+    "V:[]",
+    "E:IndexError",
+    "V:[6]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "3:54",
+   "round": 3,
+   "group": 54,
+   "size": 1,
+   "parent": "2:53",
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "V:[9, 8, 7, 6, 5]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[6, 5, 4]",
+    "V:None",
+    "V:None",
+    "V:[6]",
+    "V:None"
+   ]
+  },
+  {
+   "id": "3:55",
+   "round": 3,
+   "group": 55,
+   "size": 1,
+   "parent": "2:54",
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "V:[9, 8, 7, 6, 5]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[6, 5, 4]",
+    "V:[4, 5, 2, 3, 1, 6]",
+    "V:[]",
+    "V:[6]",
+    "V:[4]"
+   ]
+  },
+  {
+   "id": "3:56",
+   "round": 3,
+   "group": 56,
+   "size": 1,
+   "parent": "2:55",
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "V:[9, 8, 7, 6, 5]",
+    "V:[6, 5, 4, 3, 2]",
+    "V:[6, 5, 4, 3, 2]",
+    "V:[6, 5, 4, 3, 2]",
+    "V:[]",
+    "V:[6, 5, 4, 3, 2]",
+    "V:[4]"
+   ]
+  },
+  {
+   "id": "3:57",
+   "round": 3,
+   "group": 57,
+   "size": 1,
+   "parent": "2:56",
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "V:[9, 8, 7, 7, 7]",
+    "V:[6, 4, 3, 2, 1, 1]",
+    "V:[6, 4, 3]",
+    "V:[]",
+    "V:[]",
+    "V:[6]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "3:58",
+   "round": 3,
+   "group": 58,
+   "size": 1,
+   "parent": "2:57",
+   "signature": [
+    "V:[9, 9, 9, 9, 9]",
+    "V:[9, 9, 9, 9, 9]",
+    "V:[4, 4, 4, 4, 4, 4]",
+    "V:[4, 4, 4]",
+    "V:[]",
+    "E:IndexError",
+    "V:[4]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "3:59",
+   "round": 3,
+   "group": 59,
+   "size": 1,
+   "parent": "2:58",
+   "signature": [
+    "V:[9, 9, 9, 9, 9]",
+    "V:[9, 9, 9, 9, 9]",
+    "V:[6, 5, 5, 5, 5, 4]",
+    "V:[6, 5, 5]",
+    "V:[]",
+    "V:[]",
+    "V:[6]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "3:60",
+   "round": 3,
+   "group": 60,
+   "size": 1,
+   "parent": "2:59",
+   "signature": [
+    "V:[9, 9, 9, 9, 9]",
+    "V:[9, 9, 9, 9, 9]",
+    "V:[6, 6, 6, 6, 6, 6]",
+    "V:[6, 6, 6]",
+    "V:[]",
+    "E:IndexError",
+    "V:[6]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "3:61",
+   "round": 3,
+   "group": 61,
+   "size": 1,
+   "parent": "2:60",
+   "signature": [
+    "V:[9, 9, 9, 9, 9]",
+    "V:[9, 9, 9, 9, 9]",
+    "V:[6, 6, 6, 6, 6, 6]",
+    "V:[6, 6, 6]",
+    "V:[]",
+    "V:[]",
+    "V:[6]",
+    "V:[]"
+   ]
+  },
+  {
+   "id": "3:62",
+   "round": 3,
+   "group": 62,
+   "size": 1,
+   "parent": "2:61",
+   "signature": [
+    "V:[9, 9, 9, 9]",
+    "V:[9, 8, 7, 6]",
+    "V:[]",
+    "V:[6, 5, 4]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[]",
+    "V:[6, 5, 4, 3, 2]",
+    "V:[4]"
+   ]
+  },
+  {
+   "id": "3:63",
+   "round": 3,
+   "group": 63,
+   "size": 1,
+   "parent": "2:62",
+   "signature": [
+    "V:[9]",
+    "V:[9]",
+    "V:[6]",
+    "V:[6]",
+    "E:ValueError",
+    "E:ValueError",
+    "V:[4, 5, 2, 3, 1, 6]",
+    "E:ValueError"
+   ]
+  },
+  {
+   "id": "3:64",
+   "round": 3,
+   "group": 64,
+   "size": 1,
+   "parent": "2:63",
+   "signature": [
+    "V:[9]",
+    "V:[9]",
+    "V:[6]",
+    "V:[6]",
+    "V:None",
+    "V:None",
+    "V:[6]",
+    "V:None"
+   ]
+  },
+  {
+   "id": "3:65",
+   "round": 3,
+   "group": 65,
+   "size": 1,
+   "parent": "2:64",
+   "signature": [
+    "V:[None, None, None, None, None]",
+    "V:[None, None, None, None, None]",
+    "V:[None, None, None, None, None, None]",
+    "V:[None, None, None]",
+    "V:[]",
+    "V:[]",
+    "V:[None]",
+    "V:[]"
+   ]
+  }
+ ],
+ "patterns": [
+  {
+   "group": 0,
+   "size": 6,
+   "rare": false,
+   "signature": [
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "V:[]",
+    "E:NameError",
+    "E:NameError"
+   ],
+   "sample": [
+    {
+     "id": "wrong_5_044",
+     "source": "def top_k(lst, k):\n    af_sort = []\n    while lst:\n        biggest = lst[0] \n        for element in a:\n            if element > biggest:\n                biggest = element\n            lst.remove(biggest)\n            af_sort.append(biggest)\n    return af_sort[0:k]\n    \n",
+     "repair": ""
+    },
+    {
+     "id": "wrong_5_012",
+     "source": "def top_k(lst, k):\n    \n    if lst == []:\n        return lst\n    \n    lower = []\n    higher = []\n    plist = []\n    \n    pivot = lst[0]\n    for e in lst:\n        if e < pivot:\n            lower.append(e)\n        if x == pivot:\n            plist.append(e)\n        if x > pivot:\n            higher.append(e)\n    sort_list = lower + plist + higher\n    \n    return sort_list[:k]\n",
+     "repair": ""
+    },
+    {
+     "id": "wrong_5_004",
+     "source": "def top_k(lst, k):\n    sort = []\n    while lst: \n        biggest = lst[0]\n        for element in lst:\n            if ele > biggest:\n                biggest = ele\n                \n        lst.remove(element)\n        sort.append(element)\n        if len(sort)==k:\n            break\n    return sort\n",
+     "repair": ""
+    }
+   ],
+   "likely_cause": "The code attempts to use variables such as a, ele, or x that were never defined within the function scope, causing a NameError during execution.",
+   "evidence_test": "top_k([9, 8, 4, 5, 7, 2, 3, 1, 6], 5)",
+   "confidence": "high",
+   "hint": "Python is raising a NameError because it encounters a variable name inside your loop that hasn't been created yet. Check every variable name you reference against the parameters and variables you defined. Try running top_k([9, 8, 4, 5, 7, 2, 3, 1, 6], 5) to see where the error happens. Are all the variable names inside your loops spelled correctly and initialized?",
+   "try_this": "top_k([9, 8, 4, 5, 7, 2, 3, 1, 6], 5)",
+   "question": "Which variable are you iterating over in your loop, and are you using that exact same name inside the loop body?",
+   "evidence_checked": true,
+   "try_checked": true,
+   "title": "Undefined variables causing `NameError`",
+   "members": [
+    "wrong_5_002",
+    "wrong_5_004",
+    "wrong_5_012",
+    "wrong_5_013",
+    "wrong_5_017",
+    "wrong_5_044"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 1,
+   "size": 5,
+   "rare": false,
+   "signature": [
+    "TIMEOUT",
+    "TIMEOUT",
+    "TIMEOUT",
+    "TIMEOUT",
+    "TIMEOUT",
+    "V:[]",
+    "TIMEOUT",
+    "TIMEOUT"
+   ],
+   "sample": [
+    {
+     "id": "wrong_5_027",
+     "source": "def top_k(lst, k):\n    sorted_lst = lst\n    while sorted_lst:\n        largest = sorted_lst[0]\n        for element in sorted_lst:\n            if element > largest:\n                largest = element\n        sorted_lst.remove(largest)\n        sorted_lst.append(largest)\n    return sorted_lst[:k-1]\n    pass\n",
+     "repair": ""
+    },
+    {
+     "id": "wrong_5_043",
+     "source": "def top_k(lst, k):\n    a=[]\n    while lst:\n        largest = lst[0]\n        for i in lst:\n            if i > largest:\n                largest = i\n                lst.remove(largest)\n                a.append(largest)\n    return a[:k]\n",
+     "repair": ""
+    },
+    {
+     "id": "wrong_5_028",
+     "source": "def top_k(lst, k):\n    sort = []\n    while lst:\n        largest = lst[0]\n        for i in lst:\n            if i > largest:\n                largest = i\n        sort.append(i)\n    return sort[:k-1]\n        \n",
+     "repair": ""
+    }
+   ],
+   "likely_cause": "The code enters an infinite loop because it either fails to remove elements from the input list or modifies the data structure incorrectly while iterating over it.",
+   "evidence_test": "top_k([], 0)",
+   "confidence": "high",
+   "hint": "Try running your function with a simple non-empty input and watch how the loop conditions change the list. Check what happens to your loop's termination condition when elements are processed. How does the function know when to stop repeating?",
+   "try_this": "top_k([4], 0)",
+   "question": "Does your loop condition correctly guarantee that the list will eventually become empty?",
+   "evidence_checked": true,
+   "try_checked": true,
+   "title": "Infinite loop from incorrect list mutation",
+   "members": [
+    "wrong_5_027",
+    "wrong_5_028",
+    "wrong_5_043",
+    "wrong_5_051",
+    "wrong_5_078"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 2,
+   "size": 4,
+   "rare": false,
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "V:[9, 8, 7, 6, 5]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[6, 5, 4]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[]",
+    "V:[6]",
+    "V:[4]"
+   ],
+   "sample": [
+    {
+     "id": "wrong_5_006",
+     "source": "def top_k(lst, k):\n    sort = []\n    while lst: \n        biggest = lst[0]\n        for element in lst:\n            if element > biggest:\n                biggest = element\n                \n        lst.remove(biggest)\n        sort.append(biggest)\n        if len(sort)==k:\n            break\n    return sort\n",
+     "repair": ""
+    },
+    {
+     "id": "wrong_5_035",
+     "source": "def top_k(lst, k):\n    if lst == []:\n        return []\n    else:\n        final = []\n        while lst:\n            element = max(lst)\n            final += [element,]\n            lst.remove(element)\n            if len(final) == k:\n                break\n        return final\n",
+     "repair": ""
+    },
+    {
+     "id": "wrong_5_030",
+     "source": "def top_k(lst, k):\n    sort, output = [], []\n    while lst:\n        largest = lst[0]\n        for i in lst:\n            if i > largest:\n                largest = i\n        lst.remove(largest)\n        sort.append(largest)\n    for j in sort:\n        output.append(j)\n        if len(output) == k:\n            break\n    return output    \n",
+     "repair": ""
+    }
+   ],
+   "likely_cause": "The code fails to handle the case where k is zero because it enters a loop to collect elements before checking or returning an empty list for zero-length outputs.",
+   "evidence_test": "top_k([4, 5, 2, 3, 1, 6], 0)",
+   "confidence": "high",
+   "hint": "Your functions are doing a great job finding the largest values, but they stumble a bit when asked for zero items. Try running your function with an empty target count. What should the function give back when k is zero, and does your code make sure to check for that before looking for elements?",
+   "try_this": "top_k([4, 5, 2, 3, 1, 6], 0)",
+   "question": "How can you check the value of k right at the start of your function to make sure you return the correct result when no elements are requested?",
+   "evidence_checked": true,
+   "try_checked": true,
+   "title": "Fails to handle `k` equal to zero",
+   "members": [
+    "wrong_5_006",
+    "wrong_5_030",
+    "wrong_5_034",
+    "wrong_5_035"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 3,
+   "size": 4,
+   "rare": false,
+   "signature": [
+    "V:[]",
+    "V:[]",
+    "V:[]",
+    "V:[]",
+    "V:[]",
+    "V:[]",
+    "V:[]",
+    "V:[]"
+   ],
+   "sample": [
+    {
+     "id": "wrong_5_077",
+     "source": "\ndef top_k(lst, k):\n    # Fill in your code here\n \n    result = []\n    while lst:\n        minimum = lst[0]  # arbitrary number in list \n        for x in lst: \n            if x > minimum:\n                minimum = x\n        result.append(minimum)\n        lst.remove(minimum) \n    return lst[:k]\n",
+     "repair": ""
+    },
+    {
+     "id": "wrong_5_090",
+     "source": "def top_k(lst, k):\n    sort = []\n    while lst:\n        big = max(lst)\n        sort.append(big)\n        lst.remove(big)\n    \n    output = [n for n in lst if lst.index(n) < k]\n    return output\n",
+     "repair": ""
+    },
+    {
+     "id": "wrong_5_087",
+     "source": "def top_k(lst, k):\n    list = []\n    while len(lst) < k:\n        a = max(lst)\n        lst.remove(a)\n        new.append(a)\n    return list\n",
+     "repair": ""
+    }
+   ],
+   "likely_cause": "The code processes the input list entirely or alters it until it becomes empty, and then tries to slice or return from the emptied input list instead of the accumulated result list.",
+   "evidence_test": "top_k([4, 5, 2, 3, 1, 6], 3)",
+   "confidence": "high",
+   "hint": "You are successfully collecting the largest values, but the original input list is completely empty by the time you try to return or slice your answer. Try running top_k([4, 5, 2, 3, 1, 6], 3) and print out the state of your variables inside the function before returning. What variable actually holds your sorted values at the end of the loop?",
+   "try_this": "top_k([4, 5, 2, 3, 1, 6], 3)",
+   "question": "Which list is your function actually returning at the end, and what is its length after the while loop finishes?",
+   "evidence_checked": true,
+   "try_checked": true,
+   "title": "Returns emptied input list instead of result",
+   "members": [
+    "wrong_5_077",
+    "wrong_5_083",
+    "wrong_5_087",
+    "wrong_5_090"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 4,
+   "size": 3,
+   "rare": false,
+   "signature": [
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "V:[]",
+    "V:[]",
+    "E:IndexError",
+    "V:[]"
+   ],
+   "sample": [
+    {
+     "id": "wrong_5_037",
+     "source": "def top_k(lst, k):\n    sort = []\n    while lst:\n        smallest = lst[0]\n        for i in lst:\n            if i<smallest:\n                smallest = i\n        lst.remove(smallest)\n        sort.append(smallest)\n    counter = k\n    while counter !=len(lst):\n        lst.pop()\n        counter += 1\n    return lst\n",
+     "repair": ""
+    },
+    {
+     "id": "wrong_5_069",
+     "source": "def top_k(lst, k):\n    new = []\n    while len(lst) > len(lst) - k:\n        new.append(lst.pop(max(lst)))\n        \n    return new\n        \n",
+     "repair": ""
+    },
+    {
+     "id": "wrong_5_085",
+     "source": "def top_k(lst, k):\n    result = []\n    \n    while len(lst)>len(lst)-k:\n        biggest = lst[0]\n        for element in lst:\n            if element > biggest:\n                biggest = element\n        result.append(biggest)\n        lst.remove(biggest)\n        \n    return result\n    pass\n",
+     "repair": ""
+    }
+   ],
+   "likely_cause": "The code enters a loop that attempts to remove or pop elements until a condition involving the original list length and k is met, but because the list shrinks during the process, the loop condition fails or causes an index error.",
+   "evidence_test": "top_k([4, 5, 2, 3, 1, 6], 1)",
+   "confidence": "high",
+   "hint": "It looks like your loop conditions are getting confused as the input list gets smaller during each iteration. Take a close look at how you are counting down or measuring the length of your list while you remove items. Try running your code with a small input and k value to see how many items are actually processed.",
+   "try_this": "top_k([4, 5, 2, 3, 1, 6], 1)",
+   "question": "How does the length of your list change inside your loop, and does your loop condition still mean what you think it means after the first item is removed?",
+   "evidence_checked": true,
+   "try_checked": true,
+   "title": "Shrinking list breaks loop condition",
+   "members": [
+    "wrong_5_037",
+    "wrong_5_069",
+    "wrong_5_085"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 5,
+   "size": 3,
+   "rare": false,
+   "signature": [
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError"
+   ],
+   "sample": [
+    {
+     "id": "wrong_5_046",
+     "source": "def top_k(lst, k):\n    new_list = []\n    while len(new_list) < k:\n        maximum = max(lst)\n        new_lst.append(lst)\n        lst.remove(maximum)\n\n    return new_lst\n",
+     "repair": ""
+    },
+    {
+     "id": "wrong_5_052",
+     "source": "def top_k(lst, k):\n    a = sort_list(lst)\n    return a[0:k]\n            \n",
+     "repair": ""
+    },
+    {
+     "id": "wrong_5_067",
+     "source": "def top_k(lst, k):\n    new = []\n    while i in range(k-1):\n        new.append(lst.pop(max(lst)))\n        \n    return new\n        \n",
+     "repair": ""
+    }
+   ],
+   "likely_cause": "The code attempts to run despite undefined variables, missing helper functions, or mutating collections with invalid types, resulting in a NameError.",
+   "evidence_test": "top_k([9, 8, 4, 5, 7, 2, 3, 1, 6], 5)",
+   "confidence": "high",
+   "hint": "It looks like your function is trying to use variables or functions that haven't been defined yet, which causes Python to raise a NameError before finishing. Take a close look at all the variable names and helper functions you reference inside your top_k function. What does top_k([9, 8, 4, 5, 7, 2, 3, 1, 6], 5) need to do step by step to find and return the expected list without crashing?",
+   "try_this": "top_k([9, 8, 4, 5, 7, 2, 3, 1, 6], 5)",
+   "question": "Are all the variables and helper functions you use inside your loop actually created or imported before you try to use them?",
+   "evidence_checked": true,
+   "try_checked": true,
+   "title": "Undefined variables and invalid type mutations",
+   "members": [
+    "wrong_5_046",
+    "wrong_5_052",
+    "wrong_5_067"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 6,
+   "size": 3,
+   "rare": false,
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "V:[]",
+    "E:TypeError",
+    "E:TypeError"
+   ],
+   "sample": [
+    {
+     "id": "wrong_5_011",
+     "source": "def sort_age(lst):\n        new=[]\n        while lst !=[]:\n            big=lst[0]\n            for i in lst:\n                if i[1]>big[1]:\n                    big=i\n            lst.remove(big)\n            new.append(big)\n        return new\ndef top_k(lst, k):\n    return sort_age(lst)[:k]\n    pass\n",
+     "repair": ""
+    },
+    {
+     "id": "wrong_5_026",
+     "source": "def top_k(lst, k):\n    if lst==[]:\n        return []\n    sort=[]\n    while lst:\n        largest = lst[0]\n        for i in lst:\n            if i[1] > largest[1]:\n                largest = i\n        lst.remove(largest)\n        sort.append(largest)\n    return sort[:k]\n    pass\n",
+     "repair": ""
+    },
+    {
+     "id": "wrong_5_066",
+     "source": "def top_k(lst, k):\n    # Fill in your code here\n    a = lst\n    sort = []\n    while a:\n        largest = a[0]\n        for item in a:\n            if item[1] >largest[1]:\n                largest = item\n        a.remove(largest)\n        sort.append(largest)\n    return(sort)[:k]\n",
+     "repair": ""
+    }
+   ],
+   "likely_cause": "The code assumes that the input list contains tuples or lists where each element can be indexed with [1], leading to a TypeError when integers are processed.",
+   "evidence_test": "top_k([9, 8, 4, 5, 7, 2, 3, 1, 6], 5)",
+   "confidence": "high",
+   "hint": "Your current code looks for elements with an index of 1, which works well for lists of pairs like ages, but here the input is simply a list of numbers. Try running your function with a simple list of integers and watch what happens when it tries to check i[1]. What kind of data structure does your sorting logic actually expect the input to be?",
+   "try_this": "top_k([4, 5, 2, 3, 1, 6], 1)",
+   "question": "What type of elements are inside the input list, and can you access an index [1] on a plain integer?",
+   "evidence_checked": true,
+   "try_checked": true,
+   "title": "Assumes nested elements with index `[1]`",
+   "members": [
+    "wrong_5_011",
+    "wrong_5_026",
+    "wrong_5_066"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 7,
+   "size": 3,
+   "rare": false,
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "V:[]",
+    "V:[]",
+    "E:TypeError",
+    "V:[]"
+   ],
+   "sample": [
+    {
+     "id": "wrong_5_021",
+     "source": "def top_k(lst, k):\n    r=[]\n    for qwerty in range(0,k):\n        biggest=lst[0]\n        for k in lst:\n            if biggest<k:\n                biggest=k\n        r.append[biggest]\n        lst.remove[biggest]\n    return r\n        \n",
+     "repair": ""
+    },
+    {
+     "id": "wrong_5_023",
+     "source": "def top_k(lst, k):\n    sort = []\n    while lst:\n        biggest = lst[0]\n        for i in lst[1:]:\n            if i > biggest:\n                oldest = i\n        lst.remove(biggest)\n        sort.append(biggest)\n    \n    n = 1\n    sort_k = []\n    while n <= k:\n        sort_k.append(sort.pop[0])\n    \n    return sort_k\n        \n",
+     "repair": ""
+    },
+    {
+     "id": "wrong_5_024",
+     "source": "def top_k(lst, k):\n    sort = []\n    while lst:\n        biggest = lst[0]\n        for i in lst[1:]:\n            if i > biggest:\n                oldest = i\n        lst.remove(biggest)\n        sort.append(biggest)\n    \n    n = 1\n    sort_k = []\n    while n <= k:\n        sort_k.append(sort.pop[0])\n        n += 1\n    \n    return sort_k\n        \n",
+     "repair": ""
+    }
+   ],
+   "likely_cause": "The code uses square brackets instead of parentheses to call append, remove, and pop methods.",
+   "evidence_test": "top_k([4, 5, 2, 3, 1, 6], 0)",
+   "confidence": "high",
+   "hint": "Python uses different types of brackets for different operations in your program. Take a close look at how you are calling methods like append and remove on your lists. Try running top_k([4], 0) to see how your function behaves with basic inputs. Why might the brackets used for lists interfere with executing a method?",
+   "try_this": "top_k([4], 0)",
+   "question": "Which type of brackets should surround the arguments when calling a method versus accessing elements by index?",
+   "evidence_checked": true,
+   "try_checked": true,
+   "title": "Incorrect parentheses for method calls",
+   "members": [
+    "wrong_5_021",
+    "wrong_5_023",
+    "wrong_5_024"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 8,
+   "size": 3,
+   "rare": false,
+   "signature": [
+    "V:[9, 9, 9, 9, 7, 6]",
+    "V:[9, 8, 7, 6, 5, 4]",
+    "E:ValueError",
+    "V:[6, 5, 4, 3]",
+    "V:[6]",
+    "E:ValueError",
+    "V:[6, 5]",
+    "V:[4]"
+   ],
+   "sample": [
+    {
+     "id": "wrong_5_001",
+     "source": "def top_k(lst, k):\n    result = []\n    while k >= 0:\n        big = max(lst)\n        result.append(big)\n        lst.remove(big)\n        k -= 1\n    return result\n",
+     "repair": ""
+    },
+    {
+     "id": "wrong_5_080",
+     "source": "def top_k(lst, k):\n    sotsot = []\n    while len(sotsot) <=k:\n        sotsot.append(max(lst))\n        lst.remove(max(lst)) #wont return u any value just modified the list only.\n    return sotsot \n    \n",
+     "repair": ""
+    },
+    {
+     "id": "wrong_5_107",
+     "source": "def top_k(lst, k):\n\n    newlst = []\n    for i in range(k+1):\n        newlst.append(max(lst))\n        lst.remove(max(lst))\n    return newlst\n",
+     "repair": ""
+    }
+   ],
+   "likely_cause": "The code repeats the extraction loop k + 1 times instead of k times due to using an inclusive boundary condition.",
+   "evidence_test": "top_k([4], 0): expected returns [], but returns [4]",
+   "confidence": "high",
+   "hint": "Your function extracts one extra value because the loop runs k + 1 times instead of stopping after finding k values. Take a close look at what happens when you ask for zero items or a single item. What should top_k([4], 0) return, and how many times does your loop actually run?",
+   "try_this": "top_k([4], 0)",
+   "question": "How many times does your loop run when k is set to 0?",
+   "evidence_checked": false,
+   "try_checked": true,
+   "title": "Extraction loop runs `k + 1` times",
+   "members": [
+    "wrong_5_001",
+    "wrong_5_080",
+    "wrong_5_107"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 9,
+   "size": 3,
+   "rare": false,
+   "signature": [
+    "V:[9, 9, 9, 9, 7, 6]",
+    "V:[9, 8, 7, 6, 5, 4]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[6, 5, 4, 3]",
+    "V:[6]",
+    "V:[]",
+    "V:[6, 5]",
+    "V:[4]"
+   ],
+   "sample": [
+    {
+     "id": "wrong_5_008",
+     "source": "def top_k(lst, k):\n    sort = []\n    while lst: \n        biggest = lst[0]\n        for element in lst:\n            if element > biggest:\n                biggest = element\n        lst.remove(biggest)\n        sort.append(biggest)\n    return sort[:k+1]\n",
+     "repair": ""
+    },
+    {
+     "id": "wrong_5_018",
+     "source": "def top_k(lst, k):\n    # Fill in your code here\n    sort = []\n    while lst: # a is not []\n        largest = lst[0]\n        for element in lst:\n            if element > largest:\n                largest = element\n        lst.remove(largest)\n        sort.append(largest)\n    return sort[:k+1]\n",
+     "repair": ""
+    },
+    {
+     "id": "wrong_5_097",
+     "source": "def top_k(lst, k):\n    # Fill in your code here\n    sort = []\n    while lst:\n        largest = lst[0]\n        for i in range(len(lst)):\n            if lst[i] > largest:\n                largest = lst[i]\n        sort.append(largest)\n        lst.remove(largest)\n    return sort[:k + 1]\n        \n",
+     "repair": ""
+    }
+   ],
+   "likely_cause": "The code returns a slice of the sorted list up to index k+1 instead of k, which includes one extra element.",
+   "evidence_test": "top_k([4, 5, 2, 3, 1, 6], 1)",
+   "confidence": "high",
+   "hint": "Your function correctly sorts the list in descending order, but the returned list always contains one more element than requested. Try running your function with a small input like top_k([4, 5, 2, 3, 1, 6], 1) and look closely at the length of the list it gives back compared to what k asks for. How can you adjust your slice index so it stops at exactly k elements?",
+   "try_this": "top_k([4, 5, 2, 3, 1, 6], 1)",
+   "question": "How does the slice index relate to the number of items you want to keep?",
+   "evidence_checked": true,
+   "try_checked": true,
+   "title": "Result sliced up to `k + 1` instead of `k`",
+   "members": [
+    "wrong_5_008",
+    "wrong_5_018",
+    "wrong_5_097"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 10,
+   "size": 3,
+   "rare": false,
+   "signature": [
+    "V:[9, 9, 9]",
+    "V:[9, 8, 7]",
+    "V:[6, 5, 4]",
+    "V:[6, 5, 4]",
+    "V:[6, 5, 4]",
+    "V:[]",
+    "V:[6, 5, 4]",
+    "V:[4]"
+   ],
+   "sample": [
+    {
+     "id": "wrong_5_062",
+     "source": "def top_k(lst,k):\n    a = []\n    while lst:\n        biggest = lst[0]\n        for element in lst:\n            if element > biggest:\n                biggest = element\n        lst.remove(biggest)\n        a.append(biggest)\n    return a[:3]\n",
+     "repair": ""
+    },
+    {
+     "id": "wrong_5_093",
+     "source": "def top_k(lst, k):\n    result = []\n    while lst:\n        biggest = lst[0]\n        for elem in lst:\n            if elem > biggest:\n                biggest = elem\n        lst.remove(biggest)\n        result.append(biggest)\n    \n    return result[:3]\n\n    # Fill in your code here\n    pass\n\n\n",
+     "repair": ""
+    },
+    {
+     "id": "wrong_5_105",
+     "source": "def top_k(lst, k):\n    sort = []\n    while lst:\n        largest = lst[0]\n        for element in lst:\n            if element > largest:\n                largest = element\n        lst.remove(largest)\n        sort.append(largest)\n    return sort[0:3]\n",
+     "repair": ""
+    }
+   ],
+   "likely_cause": "The code always returns the first three elements of the sorted result regardless of the value of k.",
+   "evidence_test": "top_k([4, 5, 2, 3, 1, 6], 1)",
+   "confidence": "high",
+   "hint": "Your function correctly finds and sorts all the top values, but it always slices the final list to a fixed length instead of using the parameter provided. Try calling your function with a small list and k set to 1. How does the output compare to what the instructions asked for?",
+   "try_this": "top_k([4, 5, 2, 3, 1, 6], 1)",
+   "question": "Where in your return statement is the number 3 being used instead of the second parameter?",
+   "evidence_checked": true,
+   "try_checked": true,
+   "title": "Always returns first three elements",
+   "members": [
+    "wrong_5_062",
+    "wrong_5_093",
+    "wrong_5_105"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 11,
+   "size": 2,
+   "rare": true,
+   "signature": [
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_042",
+    "wrong_5_092"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 12,
+   "size": 2,
+   "rare": true,
+   "signature": [
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "V:[]",
+    "E:IndexError",
+    "E:IndexError"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_031",
+    "wrong_5_049"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 13,
+   "size": 2,
+   "rare": true,
+   "signature": [
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "E:NameError",
+    "V:[]",
+    "V:[]",
+    "E:NameError",
+    "V:[]"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_063",
+    "wrong_5_086"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 14,
+   "size": 2,
+   "rare": true,
+   "signature": [
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_071",
+    "wrong_5_075"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 15,
+   "size": 2,
+   "rare": true,
+   "signature": [
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "V:None",
+    "V:None",
+    "E:ValueError",
+    "V:None"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_102",
+    "wrong_5_103"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 16,
+   "size": 2,
+   "rare": true,
+   "signature": [
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "V:[]",
+    "V:[]",
+    "E:ValueError",
+    "V:[]"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_070",
+    "wrong_5_076"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 17,
+   "size": 2,
+   "rare": true,
+   "signature": [
+    "V:[6, 1, 1, 1, 1]",
+    "V:[6, 1, 1, 1, 1]",
+    "V:[6, 1, 1, 1, 1, 1]",
+    "V:[6, 1, 1]",
+    "V:[]",
+    "V:[]",
+    "V:[6]",
+    "V:[]"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_094",
+    "wrong_5_095"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 18,
+   "size": 2,
+   "rare": true,
+   "signature": [
+    "V:[9, 9, 9, 7, 6]",
+    "V:[8, 7, 6, 5, 4]",
+    "E:ValueError",
+    "V:[5, 4, 3]",
+    "V:[]",
+    "V:[]",
+    "V:[5]",
+    "V:[]"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_019",
+    "wrong_5_020"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 19,
+   "size": 2,
+   "rare": true,
+   "signature": [
+    "V:[9, 9, 9, 9, 7, 6]",
+    "V:[9, 8, 7, 6, 5, 4]",
+    "E:IndexError",
+    "V:[6, 5, 4, 3]",
+    "V:[6]",
+    "E:IndexError",
+    "V:[6, 5]",
+    "V:[4]"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_045",
+    "wrong_5_108"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 20,
+   "size": 2,
+   "rare": true,
+   "signature": [
+    "V:[9, 9, 9, 9, 7, 6]",
+    "V:[9, 8, 7, 6, 5, 4]",
+    "E:ValueError",
+    "V:[6, 5, 4, 3]",
+    "V:[6]",
+    "V:None",
+    "V:[6, 5]",
+    "V:[4]"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_081",
+    "wrong_5_082"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 21,
+   "size": 2,
+   "rare": true,
+   "signature": [
+    "V:[9, 9, 9, 9, 7, 6]",
+    "V:[9, 8, 7, 6, 5]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[6, 5, 4, 3]",
+    "V:[]",
+    "V:[]",
+    "V:[6]",
+    "V:[]"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_073",
+    "wrong_5_074"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 22,
+   "size": 2,
+   "rare": true,
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "TIMEOUT",
+    "TIMEOUT",
+    "TIMEOUT",
+    "V:[]",
+    "V:[]",
+    "TIMEOUT",
+    "V:[]"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_064",
+    "wrong_5_072"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 23,
+   "size": 2,
+   "rare": true,
+   "signature": [
+    "V:[9, 9, 9, 9]",
+    "V:[9, 8, 7, 7]",
+    "V:[6, 4, 3, 2]",
+    "V:[6, 4, 3, 2]",
+    "V:[6, 4, 3, 2]",
+    "V:[]",
+    "V:[6, 4, 3, 2]",
+    "V:[4]"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_038",
+    "wrong_5_039"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 24,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "V:[]",
+    "V:[]",
+    "V:[]",
+    "V:[]"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_068"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 25,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "E:IndexError",
+    "TIMEOUT",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "V:[]",
+    "E:IndexError",
+    "TIMEOUT"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_048"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 26,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "E:NameError",
+    "E:NameError",
+    "V:[]",
+    "E:NameError",
+    "E:NameError",
+    "V:[]",
+    "E:NameError",
+    "E:NameError"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_009"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 27,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:NameError",
+    "E:NameError",
+    "E:TypeError",
+    "E:NameError"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_022"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 28,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_029"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 29,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "V:[]",
+    "E:TypeError",
+    "V:[]"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_088"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 30,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "V:[4, 5, 2, 3, 1, 6]",
+    "V:[]",
+    "E:TypeError",
+    "V:[4]"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_084"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 31,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "V:[]",
+    "E:IndexError",
+    "E:TypeError",
+    "V:[]"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_053"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 32,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "E:TypeError",
+    "V:[]",
+    "V:[]",
+    "V:[]",
+    "V:[]"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_065"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 33,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "E:UnboundLocalError",
+    "E:UnboundLocalError",
+    "E:UnboundLocalError",
+    "E:UnboundLocalError",
+    "E:UnboundLocalError",
+    "E:UnboundLocalError",
+    "E:UnboundLocalError",
+    "E:UnboundLocalError"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_101"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 34,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "E:ValueError",
+    "V:[]",
+    "E:ValueError",
+    "V:[4]"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_033"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 35,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "E:ValueError",
+    "E:ValueError",
+    "V:[6]",
+    "E:ValueError",
+    "E:ValueError",
+    "V:[]",
+    "E:ValueError",
+    "V:[4]"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_007"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 36,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "TIMEOUT",
+    "TIMEOUT",
+    "E:IndexError",
+    "E:IndexError",
+    "E:IndexError",
+    "V:[]",
+    "E:IndexError",
+    "TIMEOUT"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_047"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 37,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "V:None",
+    "V:None",
+    "V:None",
+    "V:None",
+    "V:None",
+    "V:None",
+    "V:None",
+    "V:None"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_104"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 38,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "V:[1, 3, 4, 6, 7]",
+    "V:[1, 2, 3, 4, 5]",
+    "V:[1, 2, 3, 4, 5, 6]",
+    "V:[1, 2, 3]",
+    "V:[]",
+    "V:[]",
+    "V:[1]",
+    "V:[]"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_079"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 39,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "V:[1, 3, 4, 6]",
+    "V:[1, 2, 3, 4]",
+    "V:[1, 2, 3, 4, 5]",
+    "V:[1, 2]",
+    "V:[]",
+    "V:[]",
+    "V:[]",
+    "V:[]"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_106"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 40,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "V:[4, 7, 3, 1, 6]",
+    "V:[4, 5, 2, 3, 1]",
+    "V:[1]",
+    "V:[4, 2, 3, 1]",
+    "E:ValueError",
+    "E:ValueError",
+    "V:[4, 5, 2, 3, 1, 6]",
+    "E:ValueError"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_098"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 41,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "V:[6, 1, 3, 7, 4]",
+    "V:[6, 1, 3, 2, 7]",
+    "V:[1, 3, 2, 4, 5, 6]",
+    "V:[1, 3, 2]",
+    "V:[]",
+    "V:[]",
+    "V:[1]",
+    "V:[]"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_060"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 42,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "V:[6, 1, 3, 9, 9]",
+    "V:[6, 1, 3, 2, 7]",
+    "V:[6, 1, 3, 2, 5, 4]",
+    "V:[6, 1, 3]",
+    "V:[6, 1, 3, 2, 5, 4]",
+    "V:[]",
+    "V:[6]",
+    "V:[4]"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_005"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 43,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "V:[6, 1, 3, 9, 9]",
+    "V:[6, 1, 3, 2, 7]",
+    "V:[6, 1, 3, 2, 5, 4]",
+    "V:[6, 1, 3]",
+    "V:[]",
+    "V:[]",
+    "V:[6]",
+    "V:[]"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_032"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 44,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "V:[9, 9, 4, 9, 7]",
+    "V:[9, 8, 4, 5, 7]",
+    "V:[4, 5, 2, 3, 1, 6]",
+    "V:[4, 5, 2]",
+    "V:[]",
+    "V:[]",
+    "V:[4]",
+    "V:[]"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_025"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 45,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "V:[9, 9, 6, 4, 9]",
+    "V:[9, 8, 6, 4, 5]",
+    "V:[6, 4, 5, 2, 3, 1]",
+    "V:[6, 4, 5]",
+    "V:[]",
+    "V:[]",
+    "V:[6]",
+    "V:[]"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_056"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 46,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "V:[9, 9, 6, 9, 9]",
+    "V:[9, 8, 6, 7, 5]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[6, 5, 4]",
+    "V:[]",
+    "V:[]",
+    "V:[6]",
+    "V:[]"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_061"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 47,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "V:[9, 9, 9, 7, 9]",
+    "V:[9, 8, 5, 7, 4]",
+    "V:[5, 4, 3, 2, 6, 1]",
+    "V:[5, 4, 3]",
+    "V:[]",
+    "V:[]",
+    "V:[5]",
+    "V:[]"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_096"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 48,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "V:[9, 9, 9, 9, 4]",
+    "V:[9, 8, 4, 5, 7]",
+    "V:[5, 6, 4, 2, 3, 1]",
+    "V:[5, 6, 4]",
+    "V:[]",
+    "V:[]",
+    "V:[5]",
+    "V:[]"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_014"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 49,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "V:[9, 9, 9, 9, 6]",
+    "V:[9, 6, 1, 3, 2]",
+    "V:[6, 5, 4, 1, 3, 2]",
+    "V:[6, 5, 4]",
+    "V:[]",
+    "V:[]",
+    "V:[6]",
+    "V:[]"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_015"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 50,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "V:[9, 9, 9, 9, 6]",
+    "V:[9, 6, 1, 3, 2]",
+    "V:[6, 5, 4, 1, 3]",
+    "V:[6, 5, 4]",
+    "V:[]",
+    "V:[]",
+    "V:[6]",
+    "V:[]"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_016"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 51,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "V:[9, 9, 9, 9, 7, 6]",
+    "V:[9, 8, 7, 6, 5, 4]",
+    "E:ValueError",
+    "V:[6, 5, 4, 3]",
+    "V:[6]",
+    "E:ValueError",
+    "V:[4, 5, 2, 3, 1, 6]",
+    "V:[4]"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_100"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 52,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "V:[9, 9, 9, 9, 7, 6]",
+    "V:[9, 8, 7, 7, 7, 6]",
+    "V:[6, 4, 3, 2, 1, 1]",
+    "V:[6, 4, 3, 2]",
+    "V:[6]",
+    "V:[]",
+    "V:[6, 4]",
+    "V:[4]"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_040"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 53,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "V:[9, 8, 7, 6, 5]",
+    "E:IndexError",
+    "V:[6, 5, 4]",
+    "V:[]",
+    "E:IndexError",
+    "V:[6]",
+    "V:[]"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_055"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 54,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "V:[9, 8, 7, 6, 5]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[6, 5, 4]",
+    "V:None",
+    "V:None",
+    "V:[6]",
+    "V:None"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_057"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 55,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "V:[9, 8, 7, 6, 5]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[6, 5, 4]",
+    "V:[4, 5, 2, 3, 1, 6]",
+    "V:[]",
+    "V:[6]",
+    "V:[4]"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_036"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 56,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "V:[9, 8, 7, 6, 5]",
+    "V:[6, 5, 4, 3, 2]",
+    "V:[6, 5, 4, 3, 2]",
+    "V:[6, 5, 4, 3, 2]",
+    "V:[]",
+    "V:[6, 5, 4, 3, 2]",
+    "V:[4]"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_003"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 57,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "V:[9, 9, 9, 9, 7]",
+    "V:[9, 8, 7, 7, 7]",
+    "V:[6, 4, 3, 2, 1, 1]",
+    "V:[6, 4, 3]",
+    "V:[]",
+    "V:[]",
+    "V:[6]",
+    "V:[]"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_041"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 58,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "V:[9, 9, 9, 9, 9]",
+    "V:[9, 9, 9, 9, 9]",
+    "V:[4, 4, 4, 4, 4, 4]",
+    "V:[4, 4, 4]",
+    "V:[]",
+    "E:IndexError",
+    "V:[4]",
+    "V:[]"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_091"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 59,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "V:[9, 9, 9, 9, 9]",
+    "V:[9, 9, 9, 9, 9]",
+    "V:[6, 5, 5, 5, 5, 4]",
+    "V:[6, 5, 5]",
+    "V:[]",
+    "V:[]",
+    "V:[6]",
+    "V:[]"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_050"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 60,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "V:[9, 9, 9, 9, 9]",
+    "V:[9, 9, 9, 9, 9]",
+    "V:[6, 6, 6, 6, 6, 6]",
+    "V:[6, 6, 6]",
+    "V:[]",
+    "E:IndexError",
+    "V:[6]",
+    "V:[]"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_054"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 61,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "V:[9, 9, 9, 9, 9]",
+    "V:[9, 9, 9, 9, 9]",
+    "V:[6, 6, 6, 6, 6, 6]",
+    "V:[6, 6, 6]",
+    "V:[]",
+    "V:[]",
+    "V:[6]",
+    "V:[]"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_058"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 62,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "V:[9, 9, 9, 9]",
+    "V:[9, 8, 7, 6]",
+    "V:[]",
+    "V:[6, 5, 4]",
+    "V:[6, 5, 4, 3, 2, 1]",
+    "V:[]",
+    "V:[6, 5, 4, 3, 2]",
+    "V:[4]"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_010"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 63,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "V:[9]",
+    "V:[9]",
+    "V:[6]",
+    "V:[6]",
+    "E:ValueError",
+    "E:ValueError",
+    "V:[4, 5, 2, 3, 1, 6]",
+    "E:ValueError"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_099"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 64,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "V:[9]",
+    "V:[9]",
+    "V:[6]",
+    "V:[6]",
+    "V:None",
+    "V:None",
+    "V:[6]",
+    "V:None"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_089"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "group": 65,
+   "size": 1,
+   "rare": true,
+   "signature": [
+    "V:[None, None, None, None, None]",
+    "V:[None, None, None, None, None]",
+    "V:[None, None, None, None, None, None]",
+    "V:[None, None, None]",
+    "V:[]",
+    "V:[]",
+    "V:[None]",
+    "V:[]"
+   ],
+   "sample": [],
+   "members": [
+    "wrong_5_059"
+   ],
+   "model": "gemini-3.5-flash-lite"
+  }
+ ],
+ "flags": [
+  {
+   "id": "correct_5_053",
+   "source": "def top_k(lst, num):\n    def insertion_sort(lst):\n        for i in range(len(lst)):\n            if i == 0: continue\n            else:\n                while i > 0:\n                    if lst[i] < lst[i-1]:\n                        lst[i], lst[i-1] = lst[i-1], lst[i]\n                        i -= 1\n                    else: i = 0\n\n    insertion_sort(lst)\n    lst.reverse()\n    \n    score, result = -1, []\n    for i in lst:\n        if i == score:\n            result += (i,)\n        elif len(result) >= num: break\n        else:\n            result += (i,)\n            score = i\n    return result\n",
+   "inputs": 4,
+   "examples": [
+    {
+     "call": "top_k([9, 9, 9, 9, 4, 4, 9, 9, 7, 7, 9, 9, 3, 3, 1, 1, 6, 6], 5)",
+     "expected": "V:[9, 9, 9, 9, 9]",
+     "observed": "V:[9, 9, 9, 9, 9, 9, 9, 9]"
+    },
+    {
+     "call": "top_k([9, 9, 8, 8, 4, 4, 5, 5, 7, 7, 2, 2, 3, 3, 1, 1, 6, 6], 5)",
+     "expected": "V:[9, 9, 8, 8, 7]",
+     "observed": "V:[9, 9, 8, 8, 7, 7]"
+    },
+    {
+     "call": "top_k([4, 4, 5, 2, 3, 1, 6], 3)",
+     "expected": "V:[6, 5, 4]",
+     "observed": "V:[6, 5, 4, 4]"
+    }
+   ]
+  },
+  {
+   "id": "correct_5_067",
+   "source": "def top_k(lst, k):\n    result = [lst[0]]\n    for i in lst[1:]:\n        if i > result[0]:\n            result.insert(0, i)\n        elif i <= result[-1]:\n            result.append(i)\n        else:\n            for j in range(1, len(result) - 1):\n                if i <= result[j] and i >= result[j+1]:\n                    result.insert(j+1, i)\n                    break\n    return result[:k]\n",
+   "inputs": 4,
+   "examples": [
+    {
+     "call": "top_k([4, 4, 5, 5, 2, 2, 3, 3, 1, 1, 6, 6], 6)",
+     "expected": "V:[6, 6, 5, 5, 4, 4]",
+     "observed": "V:[6, 5, 4, 4, 3, 3]"
+    },
+    {
+     "call": "top_k([4, 4, 5, 5, 2, 2, 3, 3, 1, 1, 6, 6], 3)",
+     "expected": "V:[6, 6, 5]",
+     "observed": "V:[6, 5, 4]"
+    },
+    {
+     "call": "top_k([], 0)",
+     "expected": "V:[]",
+     "observed": "E:IndexError"
+    }
+   ]
+  },
+  {
+   "id": "correct_5_103",
+   "source": "def top_k(lst, k):\n    result = [lst[0]]\n    for i in lst[1:]:\n        if i > result[0]:\n            result.insert(0, i)\n        elif i <= result[-1]:\n            result.append(i)\n        else:\n            for j in range(1, len(result) - 1):\n                if i <= result[j] and i >= result[j+1]:\n                    result.insert(j+1, i)\n                    break\n    return result[:k]\n",
+   "inputs": 4,
+   "examples": [
+    {
+     "call": "top_k([4, 4, 5, 5, 2, 2, 3, 3, 1, 1, 6, 6], 6)",
+     "expected": "V:[6, 6, 5, 5, 4, 4]",
+     "observed": "V:[6, 5, 4, 4, 3, 3]"
+    },
+    {
+     "call": "top_k([4, 4, 5, 5, 2, 2, 3, 3, 1, 1, 6, 6], 3)",
+     "expected": "V:[6, 6, 5]",
+     "observed": "V:[6, 5, 4]"
+    },
+    {
+     "call": "top_k([], 0)",
+     "expected": "V:[]",
+     "observed": "E:IndexError"
+    }
+   ]
+  },
+  {
+   "id": "correct_5_054",
+   "source": "def top_k(lst, k):\n    \n    answer = []\n    a = lst[0]\n    \n    while lst:\n        \n        for i in range(len(lst)):\n            answer.append(max(lst))\n            lst.remove(max(lst))\n            \n    return answer[:k]\n\n",
+   "inputs": 1,
+   "examples": [
+    {
+     "call": "top_k([], 0)",
+     "expected": "V:[]",
+     "observed": "E:IndexError"
+    }
+   ]
+  },
+  {
+   "id": "correct_5_059",
+   "source": "def top_k(lst, k):\n    while lst:\n        maximum=[]\n        for a in range(len(lst)):\n            maximum.append(max(lst))\n            lst.remove(max(lst))\n            \n    return maximum[0:k]\n",
+   "inputs": 1,
+   "examples": [
+    {
+     "call": "top_k([], 0)",
+     "expected": "V:[]",
+     "observed": "E:UnboundLocalError"
+    }
+   ]
+  },
+  {
+   "id": "correct_5_061",
+   "source": "def top_k(lst, k):\n    num, result = max(lst), []\n    while len(result) < k:\n        if num in lst:\n            result.append(num)\n            lst.remove(num)\n        elif num not in lst:\n            num -= 1\n            continue\n    return result\n",
+   "inputs": 1,
+   "examples": [
+    {
+     "call": "top_k([], 0)",
+     "expected": "V:[]",
+     "observed": "E:ValueError"
+    }
+   ]
+  },
+  {
+   "id": "correct_5_076",
+   "source": "def top_k(lst, k):\n    \"\"\"\n    sorts list in descending order\n    returns the greatest k number of values (last k elements)\n    \"\"\"\n    def merge(left,right):\n        merged = []\n        while left and right:\n            if left[0] > right[0]:\n                merged.append(left.pop(0))\n            else:\n                merged.append(right.pop(0))\n        return merged + left + right\n    def merge_sort(lst):\n        if len(lst) == 1:\n            return lst\n        if len(lst) == 2:\n            if lst[0] > lst[1]:\n                return lst\n            else:\n                return lst[::-1] #reverse list\n        else:\n            a = len(lst)//2\n            return merge(merge_sort(lst[:a]),merge_sort(lst[a:]))\n    lst = merge_sort(lst)\n    return lst[:k]\n        \n",
+   "inputs": 1,
+   "examples": [
+    {
+     "call": "top_k([], 0)",
+     "expected": "V:[]",
+     "observed": "E:RecursionError"
+    }
+   ]
+  },
+  {
+   "id": "correct_5_153",
+   "source": "def top_k(lst, k):\n    # Fill in your code here\n    out = [lst[0],]\n    for ele in lst[1:]:\n        for indx in range(len(out)):\n            if out[indx] <= ele:\n                out.insert(indx, ele)\n                break\n            elif indx == len(out) - 1:\n                out.append(ele)\n    return out[0:k]\n",
+   "inputs": 1,
+   "examples": [
+    {
+     "call": "top_k([], 0)",
+     "expected": "V:[]",
+     "observed": "E:IndexError"
+    }
+   ]
+  },
+  {
+   "id": "correct_5_178",
+   "source": "def top_k(lst, k):\n    # Fill in your code here\n    out = [lst[0],]\n    for ele in lst[1:]:\n        for indx in range(len(out)):\n            if out[indx] <= ele:\n                out.insert(indx, ele)\n                break\n            elif indx == len(out) - 1:\n                out.append(ele)\n    return out[0:k]\n",
+   "inputs": 1,
+   "examples": [
+    {
+     "call": "top_k([], 0)",
+     "expected": "V:[]",
+     "observed": "E:IndexError"
+    }
+   ]
+  },
+  {
+   "id": "correct_5_180",
+   "source": "def top_k(lst, k):\n    def rank(lyst):\n        if len(lyst)==1:\n            return list(lyst)\n        else:\n            a = max(lyst)\n            lyst.remove(a)\n            return [a]+ rank(lyst)\n    new_list = rank(lst)\n    return new_list[:k]\n",
+   "inputs": 1,
+   "examples": [
+    {
+     "call": "top_k([], 0)",
+     "expected": "V:[]",
+     "observed": "E:ValueError"
+    }
+   ]
+  },
+  {
+   "id": "correct_5_193",
+   "source": "def top_k(lst, k):\n    \n    answer = []\n    a = lst[0]\n    \n    while lst:\n        \n        for i in range(len(lst)):\n            answer.append(max(lst))\n            lst.remove(max(lst))\n            \n    return answer[:k]\n\n",
+   "inputs": 1,
+   "examples": [
+    {
+     "call": "top_k([], 0)",
+     "expected": "V:[]",
+     "observed": "E:IndexError"
+    }
+   ]
+  },
+  {
+   "id": "correct_5_215",
+   "source": "def top_k(lst, k):\n    lst2 = []\n    largest = lst[0]\n    while lst:\n        largest = lst[0]\n        for element in lst:\n            if element > largest:\n                largest = element\n        lst.remove(largest)\n        lst2.append(largest)\n    return lst2[0:k]\n",
+   "inputs": 1,
+   "examples": [
+    {
+     "call": "top_k([], 0)",
+     "expected": "V:[]",
+     "observed": "E:IndexError"
+    }
+   ]
+  },
+  {
+   "id": "correct_5_267",
+   "source": "def top_k(lst, k):\n    new, a = [], lst[0]\n    while lst:\n        for i in range(len(lst)):\n            new.append(max(lst))\n            lst.remove(max(lst))\n    return new[:k]\n    pass\n",
+   "inputs": 1,
+   "examples": [
+    {
+     "call": "top_k([], 0)",
+     "expected": "V:[]",
+     "observed": "E:IndexError"
+    }
+   ]
+  },
+  {
+   "id": "correct_5_271",
+   "source": "def top_k(lst, n):\n    for j in range(len(lst)):\n            maxi=lst[j]\n            for k in range(j+1,len(lst)):\n                if lst[k]>maxi:\n                    maxi=lst[k]\n                    lst[j],lst[k]=lst[k],lst[j]\n            result=lst[0:n]\n    return result\n",
+   "inputs": 1,
+   "examples": [
+    {
+     "call": "top_k([], 0)",
+     "expected": "V:[]",
+     "observed": "E:UnboundLocalError"
+    }
+   ]
+  },
+  {
+   "id": "correct_5_313",
+   "source": "def top_k(lst, k):\n    new, a = [], lst[0]\n    while lst:\n        for i in range(len(lst)):\n            new.append(max(lst))\n            lst.remove(max(lst))\n    return new[:k]\n    pass\n",
+   "inputs": 1,
+   "examples": [
+    {
+     "call": "top_k([], 0)",
+     "expected": "V:[]",
+     "observed": "E:IndexError"
+    }
+   ]
+  },
+  {
+   "id": "correct_5_371",
+   "source": "def top_k(lst, k):\n    lst2 = []\n    largest = lst[0]\n    while lst:\n        largest = lst[0]\n        for element in lst:\n            if element > largest:\n                largest = element\n        lst.remove(largest)\n        lst2.append(largest)\n    return lst2[0:k]\n",
+   "inputs": 1,
+   "examples": [
+    {
+     "call": "top_k([], 0)",
+     "expected": "V:[]",
+     "observed": "E:IndexError"
+    }
+   ]
+  },
+  {
+   "id": "correct_5_375",
+   "source": "def top_k(lst, k):\n    while lst:\n        maximum=[]\n        for a in range(len(lst)):\n            maximum.append(max(lst))\n            lst.remove(max(lst))\n            \n    return maximum[0:k]\n",
+   "inputs": 1,
+   "examples": [
+    {
+     "call": "top_k([], 0)",
+     "expected": "V:[]",
+     "observed": "E:UnboundLocalError"
+    }
+   ]
+  },
+  {
+   "id": "correct_5_386",
+   "source": "def top_k(lst, k):\n    num, result = max(lst), []\n    while len(result) < k:\n        if num in lst:\n            result.append(num)\n            lst.remove(num)\n        elif num not in lst:\n            num -= 1\n            continue\n    return result\n",
+   "inputs": 1,
+   "examples": [
+    {
+     "call": "top_k([], 0)",
+     "expected": "V:[]",
+     "observed": "E:ValueError"
+    }
+   ]
+  },
+  {
+   "id": "correct_5_380",
+   "source": "def top_k(lst, k):\n    l = []\n    if k > len(lst):\n        return False\n    elif k == 1:\n        return lst\n    else:\n        while len(l) < k:\n            a = max(lst)\n            lst.remove(a)\n            l.append(a)\n        \n        return l\n        \n    # Fill in your code here\n    pass\n",
+   "inputs": 1,
+   "examples": [
+    {
+     "call": "top_k([4, 5, 2, 3, 1, 6], 1)",
+     "expected": "V:[6]",
+     "observed": "V:[4, 5, 2, 3, 1, 6]"
+    }
+   ]
+  },
+  {
+   "id": "correct_5_400",
+   "source": "def top_k(lst, k):\n    l = []\n    if k > len(lst):\n        return False\n    elif k == 1:\n        return lst\n    else:\n        while len(l) < k:\n            a = max(lst)\n            lst.remove(a)\n            l.append(a)\n        \n        return l\n        \n    # Fill in your code here\n    pass\n",
+   "inputs": 1,
+   "examples": [
+    {
+     "call": "top_k([4, 5, 2, 3, 1, 6], 1)",
+     "expected": "V:[6]",
+     "observed": "V:[4, 5, 2, 3, 1, 6]"
+    }
+   ]
+  }
+ ],
+ "sources": {
+  "wrong_5_001": "def top_k(lst, k):\n    result = []\n    while k >= 0:\n        big = max(lst)\n        result.append(big)\n        lst.remove(big)\n        k -= 1\n    return result\n",
+  "wrong_5_002": "def top_k(lst, k):\n    lst_res = lst\n    sort = []\n    while lst_res:\n        largest = lst_res[0]\n        for elements in lst_res:\n            if element > largest:\n                largest = element\n        lst_res.remove(largest)\n        sort.append(largest)\n    return sort[:k]\n",
+  "wrong_5_003": "def top_k(lst, k):\n    tmp = []\n    while len(lst) > 0:\n        tmp.append(max(lst))\n        lst.remove(max(lst))\n    return tmp[:5]\n",
+  "wrong_5_004": "def top_k(lst, k):\n    sort = []\n    while lst: \n        biggest = lst[0]\n        for element in lst:\n            if ele > biggest:\n                biggest = ele\n                \n        lst.remove(element)\n        sort.append(element)\n        if len(sort)==k:\n            break\n    return sort\n",
+  "wrong_5_005": "def top_k(lst, k):\n    sort = []\n    while lst: \n        biggest = lst[0]\n        for element in lst:\n            if element > biggest:\n                biggest = element\n                \n        lst.remove(element)\n        sort.append(element)\n        if len(sort)==k:\n            break\n    return sort\n",
+  "wrong_5_006": "def top_k(lst, k):\n    sort = []\n    while lst: \n        biggest = lst[0]\n        for element in lst:\n            if element > biggest:\n                biggest = element\n                \n        lst.remove(biggest)\n        sort.append(biggest)\n        if len(sort)==k:\n            break\n    return sort\n",
+  "wrong_5_007": "def top_k(lst, k):\n    lst1 = []\n    for i in lst:\n        if i >= k:\n            lst1.append(i) \n    sort = []\n    while lst1: \n        biggest = lst[0]\n        for element in lst1:\n            if element > biggest:\n                biggest = element\n        lst1.remove(biggest)\n        sort.append(biggest)\n    return sort\n",
+  "wrong_5_008": "def top_k(lst, k):\n    sort = []\n    while lst: \n        biggest = lst[0]\n        for element in lst:\n            if element > biggest:\n                biggest = element\n        lst.remove(biggest)\n        sort.append(biggest)\n    return sort[:k+1]\n",
+  "wrong_5_009": "def top_k(lst, k):\n    n = len(lst) - k\n    counter = 0\n    while counter < k:\n        lst.remove(min(lst))\n        counter = counter + 1\n    sort_list = []\n    while lst != []:\n        sort_lst.append(max(lst))\n        lst.remove(max(lst))\n    return sort_list\n    \n",
+  "wrong_5_010": "def top_k(lst, k):\n    n = len(lst) - k\n    counter = 0\n    while counter < k:\n        lst.remove(min(lst))\n        counter = counter + 1\n    sort_list = []\n    while lst != []:\n        sort_list.append(max(lst))\n        lst.remove(max(lst))\n    return sort_list\n    \n",
+  "wrong_5_011": "def sort_age(lst):\n        new=[]\n        while lst !=[]:\n            big=lst[0]\n            for i in lst:\n                if i[1]>big[1]:\n                    big=i\n            lst.remove(big)\n            new.append(big)\n        return new\ndef top_k(lst, k):\n    return sort_age(lst)[:k]\n    pass\n",
+  "wrong_5_012": "def top_k(lst, k):\n    \n    if lst == []:\n        return lst\n    \n    lower = []\n    higher = []\n    plist = []\n    \n    pivot = lst[0]\n    for e in lst:\n        if e < pivot:\n            lower.append(e)\n        if x == pivot:\n            plist.append(e)\n        if x > pivot:\n            higher.append(e)\n    sort_list = lower + plist + higher\n    \n    return sort_list[:k]\n",
+  "wrong_5_013": "def top_k(lst, k):\n    \n    if lst == []:\n        return lst\n    \n    lower = []\n    higher = []\n    plist = []\n    \n    pivot = lst[0]\n    for e in lst:\n        if e < pivot:\n            lower.append(e)\n        if x == pivot:\n            plist.append(e)\n        if x > pivot:\n            higher.append(e)\n    sort_list = higher + plist + lower\n    \n    return sort_list[:k]\n",
+  "wrong_5_014": "def top_k(lst, k):\n    \n    if lst == []:\n        return lst\n    \n    lower = []\n    higher = []\n    plist = []\n    \n    pivot = lst[0]\n    for e in lst:\n        if e < pivot:\n            lower.append(e)\n        if e == pivot:\n            plist.append(e)\n        if e > pivot:\n            higher.append(e)\n    sort_list = higher + plist + lower\n    \n    return sort_list[:k]\n",
+  "wrong_5_015": "def top_k(lst, k):\n    \n    if lst == []:\n        return lst\n    \n    lower = []\n    higher = []\n    plist = []\n    \n    pivot = lst[0]\n    for e in lst:\n        if e < pivot:\n            lower.append(e)\n        if e == pivot:\n            plist.append(e)\n        if e > pivot:\n            higher.append(e)\n    sort_list = lower + plist + higher\n    sort_list = sort_list[::-1]\n    \n    return sort_list[:k]\n",
+  "wrong_5_016": "def top_k(lst, k):\n    \n    if lst == []:\n        return lst\n    \n    lower = []\n    higher = []\n    plist = []\n    \n    pivot = lst[0]\n    for e in lst:\n        if e < pivot:\n            lower.append(e)\n        if e == pivot:\n            plist.append(e)\n        if e > pivot:\n            higher.append(e)\n    sort_list = lower + plist + higher\n    sort_list = sort_list[::-1]\n    \n    if k == len(lst):\n        return sort_list[:k-1]\n    elif k > len(lst):\n        return sort_list\n    else:\n        return sort_list[:k]\n",
+  "wrong_5_017": "def top_k(lst, k):\n    result = []\n    while lst:\n        biggest = lst[0]\n        for number in lst:\n            if number > biggest:\n                biggest = number\n        lst.remove(biggest)\n        result.append(oldest)\n    return result[:k]\n",
+  "wrong_5_018": "def top_k(lst, k):\n    # Fill in your code here\n    sort = []\n    while lst: # a is not []\n        largest = lst[0]\n        for element in lst:\n            if element > largest:\n                largest = element\n        lst.remove(largest)\n        sort.append(largest)\n    return sort[:k+1]\n",
+  "wrong_5_019": "def top_k(lst, k):\n    arranged = []\n    while k>0:\n        lst.remove(max(lst))\n        arranged.append(max(lst))\n        k -= 1\n    return arranged\n    pass\n",
+  "wrong_5_020": "def top_k(lst, k):\n    arranged = []\n    while k > 0:\n        lst.remove(max(lst))\n        arranged.append(max(lst))\n        k = k-1\n    return arranged\n    pass\n",
+  "wrong_5_021": "def top_k(lst, k):\n    r=[]\n    for qwerty in range(0,k):\n        biggest=lst[0]\n        for k in lst:\n            if biggest<k:\n                biggest=k\n        r.append[biggest]\n        lst.remove[biggest]\n    return r\n        \n",
+  "wrong_5_022": "def top_k(lst, k):\n    rs=[]\n    for qwerty in range(0,k):\n        biggest=lst[0]\n        for k in lst:\n            if biggest<k:\n                biggest=k\n        rs.append[biggest]\n        lst.remove[biggest]\n    return r\n        \n",
+  "wrong_5_023": "def top_k(lst, k):\n    sort = []\n    while lst:\n        biggest = lst[0]\n        for i in lst[1:]:\n            if i > biggest:\n                oldest = i\n        lst.remove(biggest)\n        sort.append(biggest)\n    \n    n = 1\n    sort_k = []\n    while n <= k:\n        sort_k.append(sort.pop[0])\n    \n    return sort_k\n        \n",
+  "wrong_5_024": "def top_k(lst, k):\n    sort = []\n    while lst:\n        biggest = lst[0]\n        for i in lst[1:]:\n            if i > biggest:\n                oldest = i\n        lst.remove(biggest)\n        sort.append(biggest)\n    \n    n = 1\n    sort_k = []\n    while n <= k:\n        sort_k.append(sort.pop[0])\n        n += 1\n    \n    return sort_k\n        \n",
+  "wrong_5_025": "def top_k(lst, k):\n    sort = []\n    while lst:\n        biggest = lst[0]\n        for i in lst[1:]:\n            if i > biggest:\n                oldest = i\n        lst.remove(biggest)\n        sort.append(biggest)\n    \n    n = 1\n    sort_k = []\n    while n <= k:\n        sort_k.append(sort.pop(0))\n        n += 1\n    \n    return sort_k\n        \n",
+  "wrong_5_026": "def top_k(lst, k):\n    if lst==[]:\n        return []\n    sort=[]\n    while lst:\n        largest = lst[0]\n        for i in lst:\n            if i[1] > largest[1]:\n                largest = i\n        lst.remove(largest)\n        sort.append(largest)\n    return sort[:k]\n    pass\n",
+  "wrong_5_027": "def top_k(lst, k):\n    sorted_lst = lst\n    while sorted_lst:\n        largest = sorted_lst[0]\n        for element in sorted_lst:\n            if element > largest:\n                largest = element\n        sorted_lst.remove(largest)\n        sorted_lst.append(largest)\n    return sorted_lst[:k-1]\n    pass\n",
+  "wrong_5_028": "def top_k(lst, k):\n    sort = []\n    while lst:\n        largest = lst[0]\n        for i in lst:\n            if i > largest:\n                largest = i\n        sort.append(i)\n    return sort[:k-1]\n        \n",
+  "wrong_5_029": "def top_k(lst, k):\n    sorted_list = []\n    while lst:\n        smallest = lst[0]\n        for element in lst:\n            if element < smallest:\n                smallest = element\n            lst.remove(element)\n            sorted_list.append(element)\n    return list.reverse(sorted_list)[:k-1]\n",
+  "wrong_5_030": "def top_k(lst, k):\n    sort, output = [], []\n    while lst:\n        largest = lst[0]\n        for i in lst:\n            if i > largest:\n                largest = i\n        lst.remove(largest)\n        sort.append(largest)\n    for j in sort:\n        output.append(j)\n        if len(output) == k:\n            break\n    return output    \n",
+  "wrong_5_031": "def top_k(lst, k):\n    new_lst = []\n    while lst:\n        largest = lst[0] \n        for numbers in lst:\n            if numbers > largest:\n                largest = numbers\n        new_lst.append(lst.pop(largest))\n    return new_lst[:k]\n",
+  "wrong_5_032": "def top_k(lst, k):\n    new_lst = []\n    while lst:\n        largest = lst[0]\n        for numbers in lst:\n            if numbers > largest:\n                largest = numbers\n        new_lst.append(numbers)\n        lst.remove(numbers)\n    return new_lst[:k]\n",
+  "wrong_5_033": "def top_k(lst, k):\n    final = []\n    while lst:\n        largest = lst[0]\n        for element in lst:\n            if element > largest:\n                largest = element\n            lst.remove(largest)\n            final.append(largest)\n        if len(final) == k:\n            break\n    return final\n",
+  "wrong_5_034": "def top_k(lst, k):\n    final = []\n    while lst:\n        element = max(lst)\n        final += [element,]\n        lst.remove(element)\n        if len(final) == k:\n            break\n    return final\n",
+  "wrong_5_035": "def top_k(lst, k):\n    if lst == []:\n        return []\n    else:\n        final = []\n        while lst:\n            element = max(lst)\n            final += [element,]\n            lst.remove(element)\n            if len(final) == k:\n                break\n        return final\n",
+  "wrong_5_036": "def top_k(lst, k):\n    if lst == []:\n        return []\n    elif k == 0:\n        return lst\n    else:\n        final = []\n        while lst:\n            element = max(lst)\n            final += [element,]\n            lst.remove(element)\n            if len(final) == k:\n                break\n        return final\n",
+  "wrong_5_037": "def top_k(lst, k):\n    sort = []\n    while lst:\n        smallest = lst[0]\n        for i in lst:\n            if i<smallest:\n                smallest = i\n        lst.remove(smallest)\n        sort.append(smallest)\n    counter = k\n    while counter !=len(lst):\n        lst.pop()\n        counter += 1\n    return lst\n",
+  "wrong_5_038": "def top_k(lst, k):\n    i=0\n    while i+1<len(lst):\n        if lst[i]<lst[i+1]:\n            lst.extend([i])\n            lst.pop(i)\n            i=0\n        else:\n            i+=1\n    return lst[:4]\n",
+  "wrong_5_039": "def top_k(lst, k):\n    i=0\n    while i+1<len(lst):\n        if lst[i]<lst[i+1]:\n            lst.extend([i])\n            lst.pop(i)\n            i=0\n        else:\n            i+=1\n    return lst[:4]\n",
+  "wrong_5_040": "def top_k(lst, k):\n    i=0\n    while i+1<len(lst):\n        if lst[i]<lst[i+1]:\n            lst.extend([i])\n            lst.pop(i)\n            i=0\n        else:\n            i+=1\n    return lst[:k+1]\n",
+  "wrong_5_041": "def top_k(lst, k):\n    i=0\n    while i+1<len(lst):\n        if lst[i]<lst[i+1]:\n            lst.extend([i])\n            lst.pop(i)\n            i=0\n        else:\n            i+=1\n    return lst[:k]\n",
+  "wrong_5_042": "def top_k(lst, k):\n    #top k in descending order\n    sort = []\n    x = len(lst)\n    while x >= x-k:\n        largest = lst[0]\n        for element in lst:\n            if element > largest:\n                largest = element\n        lst.remove(largest)\n        sort.append(largest)\n    return sort\n",
+  "wrong_5_043": "def top_k(lst, k):\n    a=[]\n    while lst:\n        largest = lst[0]\n        for i in lst:\n            if i > largest:\n                largest = i\n                lst.remove(largest)\n                a.append(largest)\n    return a[:k]\n",
+  "wrong_5_044": "def top_k(lst, k):\n    af_sort = []\n    while lst:\n        biggest = lst[0] \n        for element in a:\n            if element > biggest:\n                biggest = element\n            lst.remove(biggest)\n            af_sort.append(biggest)\n    return af_sort[0:k]\n    \n",
+  "wrong_5_045": "def top_k(lst, k):\n    newlst = []\n    while len(newlst)<=k:\n        maximum = lst[0]\n        for i in lst:\n            if i > maximum:\n                maximum = i\n        newlst.append(maximum)\n        lst.remove(maximum)\n    return newlst\n            \n",
+  "wrong_5_046": "def top_k(lst, k):\n    new_list = []\n    while len(new_list) < k:\n        maximum = max(lst)\n        new_lst.append(lst)\n        lst.remove(maximum)\n\n    return new_lst\n",
+  "wrong_5_047": "def top_k(lst, k):\n    sorted_lst = []\n    while lst:\n        for n in range(1, len(lst)):\n            biggest = lst[0]\n            if lst[n] > biggest:\n                biggest = lst[n]\n                lst.remove(biggest)\n                sorted_lst.append(biggest)\n    return sorted_lst[0:3]\n            \n            \n",
+  "wrong_5_048": "def top_k(lst, k):\n    sorted_lst = []\n    while lst:\n        for n in range(1, len(lst)):\n            biggest = lst[0]\n            if lst[n] >= biggest:\n                biggest = lst[n]\n                lst.remove(biggest)\n                sorted_lst.append(biggest)\n    return sorted_lst[0:k]\n            \n            \n",
+  "wrong_5_049": "def top_k(lst, k):\n    sorted_lst = []\n    while lst:\n        biggest = lst[0]\n        for n in lst:\n            if lst[n] >= biggest:\n                biggest = lst[n]\n        lst.remove(biggest)\n        sorted_lst.append(biggest)\n    return sorted_lst[0:k]\n            \n            \n",
+  "wrong_5_050": "def top_k(lst, k):\n    newlist = []\n    while len(newlist) < k:\n        newlist += [max(lst)]\n        for i in range(len(lst)):\n            if i == max(lst):\n                print(i)\n                break\n        del lst[i]\n    return newlist\n",
+  "wrong_5_051": "def top_k(lst, k):\n    a=[]\n    while lst:\n        biggest=lst[0]\n        for i in lst:\n            if i>biggest:\n                biggest=i\n                lst.remove(biggest)\n                a.append(biggest)\n    return a[0:k]\n",
+  "wrong_5_052": "def top_k(lst, k):\n    a = sort_list(lst)\n    return a[0:k]\n            \n",
+  "wrong_5_053": "def top_k(lst, k):\n    count = 0\n    op = []\n    big = lst[0]\n    while count < k:\n        op += max(lst)\n        count += 1\n    return op\n            \n    \n",
+  "wrong_5_054": "def top_k(lst, k):\n    count = 0\n    op = []\n    big = lst[0]\n    while count < k:\n        op += [max(lst)]\n        count += 1\n    return op\n            \n    \n",
+  "wrong_5_055": "def top_k(lst, k):\n    values = []\n    greatest = lst[0]\n    while len(values) < k:\n        for item in lst:\n            if item > greatest:\n                greatest = item\n        lst.remove(greatest)\n        values.append(greatest)\n        greatest = lst[0]\n    return values\n",
+  "wrong_5_056": "def top_k(lst, k):\n    values = []\n    while len(values) < k:\n        for item in lst:\n          greatest = lst[0]\n          if item > greatest:\n            greatest = item\n        lst.remove(greatest)\n        values.append(greatest)\n        \n    return values\n\n",
+  "wrong_5_057": "def top_k(lst, k):\n    sort = []\n    while lst:\n        biggest = lst[0]\n        for element in lst:\n            if element > biggest:\n                biggest = element\n        lst.remove(biggest)\n        sort.append(biggest)\n        if len(sort) == k:\n            return sort\n        else:\n            continue\n",
+  "wrong_5_058": "def top_k(lst, k):\n    new_lst = []\n    for i in range(k):\n        new_lst.append(max(lst))\n    return new_lst\n    pass\n",
+  "wrong_5_059": "def top_k(lst, k):\n    new_lst = []\n    for i in range(k):\n        new_lst.append(lst.remove(max(lst)))\n    return new_lst\n    pass\n",
+  "wrong_5_060": "def top_k(lst, k):\n    new_lst = []\n    while lst:\n        biggest = lst[0]\n        for x in lst:\n            if x < lst[0]:\n                biggest = x\n        lst.remove(biggest)\n        new_lst.append(biggest)\n    return new_lst[0:k]\n    \n",
+  "wrong_5_061": "def top_k(lst, k):\n    new_lst = []\n    while lst:\n        biggest = lst[0]\n        for x in lst:\n            if x > lst[0]:\n                biggest = x\n        lst.remove(biggest)\n        new_lst.append(biggest)\n    return new_lst[0:k]\n    \n",
+  "wrong_5_062": "def top_k(lst,k):\n    a = []\n    while lst:\n        biggest = lst[0]\n        for element in lst:\n            if element > biggest:\n                biggest = element\n        lst.remove(biggest)\n        a.append(biggest)\n    return a[:3]\n",
+  "wrong_5_063": "def top_k(lst, k):\n    if k<=0:\n        return []\n    else:\n        maxi=max(lst)\n        length=len(lst)\n        for i in range(length):\n            if lst[i]==maxi:\n                pos=i\n        new_list=lst.copy()\n        new_list.pop(pos)\n        return [maxi]+top_k(new_lst,k-1)\n",
+  "wrong_5_064": "def top_k(lst, k):\n    results = []\n    counter = 0\n    while counter < k:\n        for i in range(-len(lst),-1):\n            if lst[i] == max(lst):\n                results.append(lst.pop(i))\n                counter += 1\n    return results\n    pass\n",
+  "wrong_5_065": "def top_k(lst, k):\n    x = []\n    for i in range(k-1):\n        y = i\n        for j in lst:\n            if y < j:\n                y = j\n        x += y\n    return x    \n                \n                \n    \n    pass\n",
+  "wrong_5_066": "def top_k(lst, k):\n    # Fill in your code here\n    a = lst\n    sort = []\n    while a:\n        largest = a[0]\n        for item in a:\n            if item[1] >largest[1]:\n                largest = item\n        a.remove(largest)\n        sort.append(largest)\n    return(sort)[:k]\n",
+  "wrong_5_067": "def top_k(lst, k):\n    new = []\n    while i in range(k-1):\n        new.append(lst.pop(max(lst)))\n        \n    return new\n        \n",
+  "wrong_5_068": "def top_k(lst, k):\n    new = []\n    for i in range(k-1):\n        new.append(lst.pop(max(lst)))\n        \n    return new\n        \n",
+  "wrong_5_069": "def top_k(lst, k):\n    new = []\n    while len(lst) > len(lst) - k:\n        new.append(lst.pop(max(lst)))\n        \n    return new\n        \n",
+  "wrong_5_070": "def top_k(lst, k):\n    new = []\n    while len(lst) > len(lst) - k:\n        new.append(lst.remove(max(lst)))\n        \n    return new\n        \n",
+  "wrong_5_071": "def top_k(lst, k):\n    new = []\n    while len(lst) >= len(lst) - k:\n        top = max(lst) \n        new.append(lst.remove(top))\n        \n    return new\n        \n",
+  "wrong_5_072": "def top_k(lst, k):\n    results = []\n    counter = 0\n    while counter < k:\n        for i in range(-len(lst),-1):\n            if lst[i] == max(lst):\n                results.append(lst.pop(i))\n                counter += 1\n    return results\n",
+  "wrong_5_073": "def top_k(lst, k):\n    results = []\n    counter = 0\n    while counter < k:\n        for i in range(-len(lst),0):\n            if lst[i] == max(lst):\n                results.append(lst.pop(i))\n                counter += 1\n        continue\n    return results\n",
+  "wrong_5_074": "def top_k(lst, k):\n    results = []\n    counter = 0\n    while counter < k:\n        for i in range(-len(lst),0):\n            if lst[i] == max(lst):\n                results.append(lst.pop(i))\n                counter += 1\n    return results\n",
+  "wrong_5_075": "def top_k(lst, k):\n    new = []\n    while len(lst) >= len(lst) - k:\n        top = max(lst) \n        new.append(top)\n        lst.remove(top)\n        \n    return new\n        \n",
+  "wrong_5_076": "def top_k(lst, k):\n    new = []\n    while len(lst) > len(lst) - k:\n        top = max(lst) \n        new.append(top)\n        lst.remove(top)\n        \n    return new\n        \n",
+  "wrong_5_077": "\ndef top_k(lst, k):\n    # Fill in your code here\n \n    result = []\n    while lst:\n        minimum = lst[0]  # arbitrary number in list \n        for x in lst: \n            if x > minimum:\n                minimum = x\n        result.append(minimum)\n        lst.remove(minimum) \n    return lst[:k]\n",
+  "wrong_5_078": "def top_k(lst, k):\n    sort = []\n    while lst:\n        largest = lst[0]\n        for element in lst:\n            if element > largest:\n                largest = element\n                lst.remove(largest)\n                sort.append(largest)\n    return sort[:k]\n\n",
+  "wrong_5_079": "def top_k(lst, k):\n    # Fill in your code here\n    sort_lst = []\n    while lst: # a is not []\n        smallest = lst[0]\n        for element in lst:\n            if element < smallest:\n                smallest = element\n        lst.remove(smallest)\n        sort_lst.append(smallest)\n    return sort_lst[:k]\n",
+  "wrong_5_080": "def top_k(lst, k):\n    sotsot = []\n    while len(sotsot) <=k:\n        sotsot.append(max(lst))\n        lst.remove(max(lst)) #wont return u any value just modified the list only.\n    return sotsot \n    \n",
+  "wrong_5_081": "def top_k(lst, k):\n    sotsot = []\n    while lst:\n        while len(sotsot) <=k:\n            sotsot.append(max(lst))\n            lst.remove(max(lst)) #wont return u any value just modified the list only.\n        return sotsot \n    \n",
+  "wrong_5_082": "def top_k(lst, k):\n    sotsot = []\n    while lst:\n        while len(sotsot)<=k :\n            sotsot.append(max(lst))\n            lst.remove(max(lst)) #wont return u any value just modified the list only.\n        return sotsot \n    \n",
+  "wrong_5_083": "def top_k(lst, k):\n    result = []\n    for i in range(len(lst)):\n        largest = lst[0]\n        for element in lst:\n            if element > largest:\n                largest = element\n        lst.remove(largest)\n        result.append(largest)\n    return lst[:k]\n",
+  "wrong_5_084": "def top_k(lst, k):\n    new_list = []\n    for i in lst:\n        if k==0:\n            break\n        new_list+=max(lst)\n        k-1\n    return lst\n    pass\n",
+  "wrong_5_085": "def top_k(lst, k):\n    result = []\n    \n    while len(lst)>len(lst)-k:\n        biggest = lst[0]\n        for element in lst:\n            if element > biggest:\n                biggest = element\n        result.append(biggest)\n        lst.remove(biggest)\n        \n    return result\n    pass\n",
+  "wrong_5_086": "def top_k(lst, k):\n    list = []\n    while len(list) < k:\n        a = max(lst)\n        lst.remove(a)\n        new.append(a)\n    return list\n",
+  "wrong_5_087": "def top_k(lst, k):\n    list = []\n    while len(lst) < k:\n        a = max(lst)\n        lst.remove(a)\n        new.append(a)\n    return list\n",
+  "wrong_5_088": "def top_k(lst, k):\n    lst = sort_descending(lst)\n    return lst[:k-1]\n    \n\ndef sort_descending(lst):\n    for i in range(len(lst)-1):\n        for j in range(i, len(lst)):\n            if lst[j][1] > lst[i][1]:\n                x = lst[i]\n                lst[i] = lst[j]\n                lst[j] = x\n    return lst\n",
+  "wrong_5_089": "def top_k(lst, k):\n    newlist = []\n    while lst:\n        biggest = lst[0]\n        for i in lst:\n            if i > biggest:\n                biggest = i\n            else:\n                continue\n        lst.remove(biggest)\n        if len(newlist) == k:\n            break\n        else:\n            newlist.append(biggest)\n        return newlist\n",
+  "wrong_5_090": "def top_k(lst, k):\n    sort = []\n    while lst:\n        big = max(lst)\n        sort.append(big)\n        lst.remove(big)\n    \n    output = [n for n in lst if lst.index(n) < k]\n    return output\n",
+  "wrong_5_091": "def top_k(lst, k):\n    lst2 = []\n    max = lst[0]\n    for i in lst:\n        if i > max:\n            max = i\n        while len(lst2) != k:\n            lst2.append(max)\n    return lst2\n",
+  "wrong_5_092": "def top_k(lst, k):\n    lst2 = []\n    max = lst[0]\n    for i in lst:\n        if i > max:\n            max = i\n        lst.pop(max)\n        while len(lst2) != k:\n            lst2.append(max)\n    return lst2\n",
+  "wrong_5_093": "def top_k(lst, k):\n    result = []\n    while lst:\n        biggest = lst[0]\n        for elem in lst:\n            if elem > biggest:\n                biggest = elem\n        lst.remove(biggest)\n        result.append(biggest)\n    \n    return result[:3]\n\n    # Fill in your code here\n    pass\n\n\n",
+  "wrong_5_094": "def top_k(lst, k):\n    for i in range(len(lst)):\n        for j in range(len(lst) - 1):\n            if lst[j] > lst[j + 1]:\n                lst[j] = lst [j + 1]\n                lst[j + 1] = lst[j]\n    lst.reverse()\n    return lst[:k]\n    pass\n",
+  "wrong_5_095": "def top_k(lst, k):\n    for i in range(len(lst)):\n        for j in range(len(lst) - 1):\n            if lst[j] > lst[j + 1]:\n                lst[j] = lst[j + 1]\n                lst[j + 1] = lst[j]\n    lst.reverse()\n    return lst[:k]\n    pass\n",
+  "wrong_5_096": "def top_k(lst, k):\n    for i in range(len(lst)-1):\n        if lst[i]<lst[i+1]:\n            lst[i],lst[i+1]=lst[i+1],lst[i]\n    return lst[:k]\n",
+  "wrong_5_097": "def top_k(lst, k):\n    # Fill in your code here\n    sort = []\n    while lst:\n        largest = lst[0]\n        for i in range(len(lst)):\n            if lst[i] > largest:\n                largest = lst[i]\n        sort.append(largest)\n        lst.remove(largest)\n    return sort[:k + 1]\n        \n",
+  "wrong_5_098": "def top_k(lst, k):\n    l = []\n    if k > len(lst):\n        return False\n    elif k == 1:\n        return lst\n    else:\n        a = max(lst)\n        lst.remove(a)\n        l.append(a)\n        return top_k(lst, k-1)\n        \n    # Fill in your code here\n    pass\n",
+  "wrong_5_099": "def top_k(lst, k):\n    l = []\n    if k > len(lst):\n        return False\n    elif k == 1:\n        return lst\n    else:\n        a = max(lst)\n        lst.remove(a)\n        l.append(a)\n        top_k(lst, k-1)\n        return l\n        \n    # Fill in your code here\n    pass\n",
+  "wrong_5_100": "def top_k(lst, k):\n    l = []\n    if k > len(lst):\n        return False\n    elif k == 1:\n        return lst\n    else:\n        while len(l) <= k:\n            a = max(lst)\n            lst.remove(a)\n            l.append(a)\n        \n        return l\n        \n    # Fill in your code here\n    pass\n",
+  "wrong_5_101": "def top_k(lst, k):\n    # Fill in your code here\n    sort=sort(lst)\n    return sort[:k]\n\ndef sort(lst):\n    sort=[]\n    while lst:\n        largest=lst[0]\n        for elem in lst:\n            if elem > largest:\n                largest = elem\n        lst.remove(largest)\n        sort.append(largest)\n    return sort\n",
+  "wrong_5_102": "def top_k(lst, k):\n    counter=0\n    new_lst=[]\n    while counter<k:\n        new_lst.append(lst.remove(max(lst)))\n",
+  "wrong_5_103": "def top_k(lst, k):\n    counter=0\n    new_lst=[]\n    while counter<k:\n        maxi=max(lst)\n        new_lst.append(maxi)\n        lst.remove(maxi)\n",
+  "wrong_5_104": "def top_k(lst, k):\n    counter=0\n    new_lst=[]\n    while counter<k:\n        maxi=max(lst)\n        new_lst.append(maxi)\n        lst.remove(maxi)\n        counter+=1\n",
+  "wrong_5_105": "def top_k(lst, k):\n    sort = []\n    while lst:\n        largest = lst[0]\n        for element in lst:\n            if element > largest:\n                largest = element\n        lst.remove(largest)\n        sort.append(largest)\n    return sort[0:3]\n",
+  "wrong_5_106": "def top_k(lst, k):\n    new = []\n    lst.sort()\n    for i in range(k-1):\n        new.append(lst[i])\n    return new\n",
+  "wrong_5_107": "def top_k(lst, k):\n\n    newlst = []\n    for i in range(k+1):\n        newlst.append(max(lst))\n        lst.remove(max(lst))\n    return newlst\n",
+  "wrong_5_108": "def top_k(lst, k):\n    new_lst = []\n    counter = 0\n    while counter <= k:\n        highest = lst[0]  # arbitrary number in list \n        for x in lst: \n            if x > highest:\n                highest = x\n        new_lst.append(highest)\n        lst.remove(highest)\n        counter +=1\n        \n    return new_lst\n"
+ },
+ "id": "class-4ffa561f25",
+ "banned": null,
+ "evaluation": null,
+ "hintRatings": null,
+ "cost": null
+}

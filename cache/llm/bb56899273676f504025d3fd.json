@@ -1,0 +1,13 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "schema": "Names",
+ "reply": "{\n  \"titles\": [\n    \"Undefined variables causing `NameError`\",\n    \"Infinite loop from incorrect list mutation\",\n    \"Fails to handle `k` equal to zero\",\n    \"Returns emptied input list instead of result\",\n    \"Shrinking list breaks loop condition\",\n    \"Undefined variables and invalid type mutations\",\n    \"Assumes nested elements with index `[1]`\",\n    \"Incorrect parentheses for method calls\",\n    \"Extraction loop runs `k + 1` times\",\n    \"Result sliced up to `k + 1` instead of `k`\",\n    \"Always returns first three elements\"\n  ]\n}",
+ "usage": [
+  {
+   "completion_tokens": 143,
+   "prompt_tokens": 532,
+   "total_tokens": 675
+  }
+ ],
+ "seconds": 1.31
+}
