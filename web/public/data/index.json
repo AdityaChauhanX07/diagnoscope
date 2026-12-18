@@ -26,5 +26,19 @@
   "finalGroups": 109,
   "originalTests": 6,
   "testsAdded": 1
+ },
+ {
+  "question": 5,
+  "title": "Top-K",
+  "function": "top_k",
+  "attempts": 526,
+  "buggy": 108,
+  "passing": 0,
+  "grouped": 108,
+  "correct": 418,
+  "baselineGroups": 55,
+  "finalGroups": 65,
+  "originalTests": 5,
+  "testsAdded": 2
  }
 ]
