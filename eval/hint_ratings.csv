@@ -1,0 +1,31 @@
+question,group,size,rating,note
+3,0,48,partly,"Correct for most members, but the hint misses errors involving list(i), extend(), integer iteration, and incorrect .copy usage. Also, += accepts any iterable, not just lists."
+3,1,18,correct,Correctly identifies the undefined variable issue across all shown members. The hint is actionable without revealing the exact fix
+3,2,17,correct,Correctly identifies the order loss caused by set conversion. The hint and test case effectively demonstrate the issue without revealing the solution.
+3,3,16,partly,"Correctly identifies the iterable issue for most shown members, but misses wrong_3_236, which attempts to iterate over an integer rather than a built-in type"
+3,4,12,correct,Correctly identifies the membership check against the input list instead of the accumulator. The hint addresses the primary error in both shown attempts
+3,5,10,correct,Correctly identifies sorting as the cause of order loss in both attempts. The test case effectively demonstrates why preserving first-appearance order matters
+3,6,9,correct,"Correctly identifies undefined variables in both attempts. The hint addresses the immediate NameError, although additional errors remain in both implementations"
+3,7,9,correct,Correctly identifies premature access to lst[0] in both attempts. The empty-list test case directly exposes the IndexError
+3,8,8,correct,Correctly identifies both sources of returning None: a missing final return statement and returning the result of reverse(). The hint addresses the shared issue
+3,9,8,partly,"Partially addresses the incorrect comparison in wrong_3_111 but misses wrong_3_080, which correctly removes duplicates and returns the wrong list."
+3,10,7,correct,Correctly identifies list mutation during fixed-index iteration as the cause of IndexError in both attempts. The hint effectively explains the changing index boundaries
+3,11,7,correct,"Correctly identifies the incorrect return type in both attempts. The hint and test case address the tuple issue, although the empty-input IndexError remains unaddressed"
+4,0,49,partly,"Correctly identifies the missing return in wrong_4_300, but wrong_4_341 explicitly returns the result of reverse(), which is None. The hint misses this distinction"
+4,1,20,correct,"Correctly identifies ascending instead of descending age order in both attempts. The test case is appropriate, though the comparison operator hint is less applicable to the built-in sort method"
+4,2,14,partly,"Correctly identifies default tuple sorting in wrong_4_192, but misses the explicit gender grouping in wrong_4_220, which causes incorrect ordering independently of default sorting"
+4,3,14,partly,"Correctly identifies the NameError in both attempts, but the hint focuses on the list being removed from rather than the undefined argument age in wrong_4_296"
+4,4,12,partly,"Correctly identifies the misuse of the loop variable, but wrong_4_047 tracks the minimum rather than the maximum. The test case also places the oldest person last, contradicting the hint"
+4,5,10,correct,"Correctly identifies undefined names in both attempts, including lsst, a, and T. The empty-list test case exposes the immediate NameError in both implementations"
+4,6,9,correct,"Correctly identifies the undefined variable a in both attempts. The hint and test case address the immediate NameError, although additional sorting and return errors remain"
+5,0,6,correct,Correctly identifies undefined variable references across all labeled members. The hint and test case effectively expose the immediate NameError
+5,1,5,correct,Correctly identifies non-terminating loops caused by insufficient list reduction in both attempts. The hint effectively guides students to examine loop termination
+5,2,4,correct,Correctly identifies integer subscripting as the cause of TypeError in both attempts. The hint and test case directly address the issue
+5,3,4,correct,Correctly identifies the unhandled k = 0 edge case in both attempts. The test case exposes the issue of appending elements before checking the requested count
+5,4,4,partly,"Correctly addresses wrong_5_077 but misses the incorrect loop condition and undefined variable in wrong_5_087, which returns an empty list for a different reason"
+5,5,3,partly,Addresses the faulty loop condition but misses that wrong_5_037 pops from an already empty list and wrong_5_069 uses the maximum value as an index
+5,6,3,correct,Correctly identifies the undefined variable new_lst and undefined helper function sort_list. The hint addresses both sources of NameError in the shown code
+5,7,3,correct,Correctly identifies square brackets being used instead of parentheses for method calls in both attempts. The hint addresses the immediate TypeError
+5,8,3,correct,Correctly identifies the off-by-one loop condition in both attempts. The test case clearly demonstrates the extra element being returned
+5,9,3,correct,Correctly identifies the off-by-one slicing error in both attempts. The hint and test case demonstrate the extra element without revealing the exact fix
+5,10,3,correct,Correctly identifies the hardcoded slice limit in both attempts. The test case with k = 5 effectively demonstrates that the parameter is ignored
