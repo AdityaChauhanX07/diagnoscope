@@ -75,7 +75,8 @@
    "wrong_3_303",
    "wrong_3_304"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":"`+=` operator with integer"
  },
  {
   "group":1,
@@ -123,7 +124,8 @@
    "wrong_3_291",
    "wrong_3_305"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":"Undefined variable reference"
  },
  {
   "group":2,
@@ -169,7 +171,8 @@
    "wrong_3_302",
    "wrong_3_306"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":"Set conversion loses order"
  },
  {
   "group":3,
@@ -215,7 +218,8 @@
    "wrong_3_266",
    "wrong_3_270"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":"Iteration over `list` type"
  },
  {
   "group":4,
@@ -257,7 +261,8 @@
    "wrong_3_252",
    "wrong_3_285"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":"Original list membership check"
  },
  {
   "group":5,
@@ -297,7 +302,8 @@
    "wrong_3_261",
    "wrong_3_263"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":"In-place sorting ruins order"
  },
  {
   "group":6,
@@ -336,7 +342,8 @@
    "wrong_3_267",
    "wrong_3_289"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":"Uninitialized variable usage"
  },
  {
   "group":7,
@@ -375,7 +382,8 @@
    "wrong_3_246",
    "wrong_3_276"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":"Index error on empty list"
  },
  {
   "group":8,
@@ -413,7 +421,8 @@
    "wrong_3_298",
    "wrong_3_307"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":"Missing return statement value"
  },
  {
   "group":9,
@@ -451,7 +460,8 @@
    "wrong_3_254",
    "wrong_3_295"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":"Whole list membership check"
  },
  {
   "group":10,
@@ -488,7 +498,8 @@
    "wrong_3_239",
    "wrong_3_301"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":"Index error during deletion"
  },
  {
   "group":11,
@@ -524,7 +535,8 @@
    "wrong_3_125",
    "wrong_3_126"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":"Tuple instead of list returned"
  },
  {
   "group":12,
@@ -560,7 +572,8 @@
    "wrong_3_274",
    "wrong_3_275"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":13,
@@ -596,7 +609,8 @@
    "wrong_3_241",
    "wrong_3_257"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":14,
@@ -631,7 +645,8 @@
    "wrong_3_203",
    "wrong_3_212"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":15,
@@ -665,7 +680,8 @@
    "wrong_3_251",
    "wrong_3_262"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":16,
@@ -699,7 +715,8 @@
    "wrong_3_228",
    "wrong_3_229"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":17,
@@ -733,7 +750,8 @@
    "wrong_3_224",
    "wrong_3_225"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":18,
@@ -766,7 +784,8 @@
    "wrong_3_281",
    "wrong_3_282"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":19,
@@ -800,7 +819,8 @@
    "wrong_3_213",
    "wrong_3_214"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":20,
@@ -834,7 +854,8 @@
    "wrong_3_293",
    "wrong_3_294"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":21,
@@ -866,7 +887,8 @@
    "wrong_3_166",
    "wrong_3_283"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":22,
@@ -899,7 +921,8 @@
    "wrong_3_134",
    "wrong_3_135"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":23,
@@ -932,7 +955,8 @@
    "wrong_3_132",
    "wrong_3_133"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":24,
@@ -965,7 +989,8 @@
    "wrong_3_130",
    "wrong_3_131"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":25,
@@ -998,7 +1023,8 @@
    "wrong_3_109",
    "wrong_3_139"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":26,
@@ -1031,7 +1057,8 @@
    "wrong_3_101",
    "wrong_3_102"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":27,
@@ -1059,7 +1086,8 @@
    "wrong_3_007",
    "wrong_3_008"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":28,
@@ -1087,7 +1115,8 @@
    "wrong_3_018",
    "wrong_3_019"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":29,
@@ -1115,7 +1144,8 @@
    "wrong_3_150",
    "wrong_3_179"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":30,
@@ -1143,7 +1173,8 @@
    "wrong_3_002",
    "wrong_3_017"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":31,
@@ -1171,7 +1202,8 @@
    "wrong_3_296",
    "wrong_3_297"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":32,
@@ -1199,7 +1231,8 @@
    "wrong_3_038",
    "wrong_3_086"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":33,
@@ -1227,7 +1260,8 @@
    "wrong_3_103",
    "wrong_3_300"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":34,
@@ -1255,7 +1289,8 @@
    "wrong_3_082",
    "wrong_3_182"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":35,
@@ -1283,7 +1318,8 @@
    "wrong_3_277",
    "wrong_3_278"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":36,
@@ -1311,7 +1347,8 @@
    "wrong_3_286",
    "wrong_3_287"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":37,
@@ -1339,7 +1376,8 @@
    "wrong_3_088",
    "wrong_3_089"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":38,
@@ -1367,7 +1405,8 @@
    "wrong_3_070",
    "wrong_3_071"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":39,
@@ -1395,7 +1434,8 @@
    "wrong_3_049",
    "wrong_3_234"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":40,
@@ -1422,7 +1462,8 @@
   "members":[
    "wrong_3_280"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":41,
@@ -1449,7 +1490,8 @@
   "members":[
    "wrong_3_194"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":42,
@@ -1476,7 +1518,8 @@
   "members":[
    "wrong_3_048"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":43,
@@ -1503,7 +1546,8 @@
   "members":[
    "wrong_3_106"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":44,
@@ -1530,7 +1574,8 @@
   "members":[
    "wrong_3_248"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":45,
@@ -1557,7 +1602,8 @@
   "members":[
    "wrong_3_195"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":46,
@@ -1584,7 +1630,8 @@
   "members":[
    "wrong_3_200"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":47,
@@ -1611,7 +1658,8 @@
   "members":[
    "wrong_3_152"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":48,
@@ -1638,7 +1686,8 @@
   "members":[
    "wrong_3_205"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":49,
@@ -1665,7 +1714,8 @@
   "members":[
    "wrong_3_199"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":50,
@@ -1692,7 +1742,8 @@
   "members":[
    "wrong_3_177"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":51,
@@ -1719,7 +1770,8 @@
   "members":[
    "wrong_3_178"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":52,
@@ -1746,7 +1798,8 @@
   "members":[
    "wrong_3_026"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":53,
@@ -1773,7 +1826,8 @@
   "members":[
    "wrong_3_128"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":54,
@@ -1800,7 +1854,8 @@
   "members":[
    "wrong_3_120"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":55,
@@ -1827,7 +1882,8 @@
   "members":[
    "wrong_3_104"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":56,
@@ -1854,7 +1910,8 @@
   "members":[
    "wrong_3_113"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":57,
@@ -1881,7 +1938,8 @@
   "members":[
    "wrong_3_058"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":58,
@@ -1908,7 +1966,8 @@
   "members":[
    "wrong_3_170"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":59,
@@ -1935,7 +1994,8 @@
   "members":[
    "wrong_3_242"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":60,
@@ -1962,7 +2022,8 @@
   "members":[
    "wrong_3_137"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":61,
@@ -1989,7 +2050,8 @@
   "members":[
    "wrong_3_015"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":62,
@@ -2016,7 +2078,8 @@
   "members":[
    "wrong_3_176"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":63,
@@ -2043,7 +2106,8 @@
   "members":[
    "wrong_3_173"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":64,
@@ -2070,7 +2134,8 @@
   "members":[
    "wrong_3_097"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":65,
@@ -2097,7 +2162,8 @@
   "members":[
    "wrong_3_021"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":66,
@@ -2124,7 +2190,8 @@
   "members":[
    "wrong_3_211"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":67,
@@ -2151,7 +2218,8 @@
   "members":[
    "wrong_3_219"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":68,
@@ -2178,7 +2246,8 @@
   "members":[
    "wrong_3_207"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":69,
@@ -2205,7 +2274,8 @@
   "members":[
    "wrong_3_245"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":70,
@@ -2232,7 +2302,8 @@
   "members":[
    "wrong_3_093"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":71,
@@ -2259,7 +2330,8 @@
   "members":[
    "wrong_3_016"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":72,
@@ -2286,7 +2358,8 @@
   "members":[
    "wrong_3_087"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":73,
@@ -2313,7 +2386,8 @@
   "members":[
    "wrong_3_165"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":74,
@@ -2340,7 +2414,8 @@
   "members":[
    "wrong_3_189"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":75,
@@ -2367,7 +2442,8 @@
   "members":[
    "wrong_3_226"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":76,
@@ -2394,7 +2470,8 @@
   "members":[
    "wrong_3_190"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":77,
@@ -2421,7 +2498,8 @@
   "members":[
    "wrong_3_063"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":78,
@@ -2448,7 +2526,8 @@
   "members":[
    "wrong_3_061"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":79,
@@ -2475,7 +2554,8 @@
   "members":[
    "wrong_3_308"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":80,
@@ -2502,7 +2582,8 @@
   "members":[
    "wrong_3_191"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":81,
@@ -2529,7 +2610,8 @@
   "members":[
    "wrong_3_140"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":82,
@@ -2556,7 +2638,8 @@
   "members":[
    "wrong_3_090"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":83,
@@ -2583,7 +2666,8 @@
   "members":[
    "wrong_3_218"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":84,
@@ -2610,7 +2694,8 @@
   "members":[
    "wrong_3_035"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":85,
@@ -2637,7 +2722,8 @@
   "members":[
    "wrong_3_062"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":86,
@@ -2664,7 +2750,8 @@
   "members":[
    "wrong_3_044"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":87,
@@ -2691,7 +2778,8 @@
   "members":[
    "wrong_3_230"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":88,
@@ -2718,7 +2806,8 @@
   "members":[
    "wrong_3_138"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  },
  {
   "group":89,
@@ -2745,6 +2834,7 @@
   "members":[
    "wrong_3_243"
   ],
-  "model":"gemini-3.5-flash-lite"
+  "model":"gemini-3.5-flash-lite",
+  "title":null
  }
 ]

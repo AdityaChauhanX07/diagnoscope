@@ -1,0 +1,13 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "schema": "Names",
+ "reply": "{\n  \"titles\": [\n    \"Undefined variable reference\",\n    \"Infinite loop or failed list reduction\",\n    \"Invalid subscripting on simple integers\",\n    \"Missing check for zero `k`\",\n    \"Empty list returned from emptied source\",\n    \"Index error from shrinking list length\",\n    \"Undefined variable names or functions\",\n    \"Incorrect square bracket usage\",\n    \"Extra iteration in selection process\",\n    \"Off-by-one error in slice index\",\n    \"Hardcoded slice limit of three\"\n  ]\n}",
+ "usage": [
+  {
+   "completion_tokens": 119,
+   "prompt_tokens": 532,
+   "total_tokens": 651
+  }
+ ],
+ "seconds": 0.89
+}

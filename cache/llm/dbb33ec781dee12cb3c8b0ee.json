@@ -1,0 +1,13 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "schema": "Names",
+ "reply": "{\n  \"titles\": [\n    \"`+=` operator with integer\",\n    \"Undefined variable reference\",\n    \"Set conversion loses order\",\n    \"Iteration over `list` type\",\n    \"Original list membership check\",\n    \"In-place sorting ruins order\",\n    \"Uninitialized variable usage\",\n    \"Index error on empty list\",\n    \"Missing return statement value\",\n    \"Whole list membership check\",\n    \"Index error during deletion\",\n    \"Tuple instead of list returned\"\n  ]\n}",
+ "usage": [
+  {
+   "completion_tokens": 114,
+   "prompt_tokens": 582,
+   "total_tokens": 696
+  }
+ ],
+ "seconds": 4.21
+}

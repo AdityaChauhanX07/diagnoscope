@@ -1,0 +1,13 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "schema": "Names",
+ "reply": "{\n  \"titles\": [\n    \"Missing return statement\",\n    \"Ascending order instead of descending\",\n    \"Default sorting by gender\",\n    \"Undefined variable reference\",\n    \"Incorrect element tracking in loop\",\n    \"Typo in variable name\",\n    \"Undefined list reference\",\n    \"Index error on empty list\",\n    \"Invalid tuple comparison\",\n    \"Tuple immutability violation\",\n    \"Index error in tuple sorting\",\n    \"Missing `key` parameter in sort\"\n  ]\n}",
+ "usage": [
+  {
+   "completion_tokens": 114,
+   "prompt_tokens": 667,
+   "total_tokens": 781
+  }
+ ],
+ "seconds": 0.92
+}
