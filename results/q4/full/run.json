@@ -1,0 +1,23 @@
+{
+ "question": 4,
+ "model": "gemini-3.5-flash",
+ "settings": {
+  "budget": 5,
+  "min_group": 8,
+  "sample_size": 6,
+  "random_per_group": 10,
+  "min_gain_share": 0.01,
+  "sources": [
+   "llm",
+   "random",
+   "mutation"
+  ],
+  "seed": 42,
+  "llm_workers": 4
+ },
+ "stop_reason": "no candidate separates enough pairs",
+ "log": [
+  "59 attempts pass every original test and are left out",
+  "round 1: added sort_age([('F', 76), ('M', 5)]) (random), 59 pairs"
+ ]
+}

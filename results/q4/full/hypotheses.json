@@ -1,0 +1,265 @@
+[
+ {
+  "round":1,
+  "group":7,
+  "size":9,
+  "id":"h1",
+  "description":"Referencing an undefined list variable 'a' instead of the parameter 'lst'.",
+  "program_ids":[
+   "wrong_4_003",
+   "wrong_4_173",
+   "wrong_4_209"
+  ],
+  "evidence":"P1 and P2 call a.remove(...) and P4 uses for element in a:, raising NameError for 'a'."
+ },
+ {
+  "round":1,
+  "group":7,
+  "size":9,
+  "id":"h2",
+  "description":"Using an accumulator list variable 'sort' without initializing it first.",
+  "program_ids":[
+   "wrong_4_072",
+   "wrong_4_138"
+  ],
+  "evidence":"P3 and P6 call sort.append(...) without prior sort = [] declaration, raising NameError for 'sort'."
+ },
+ {
+  "round":1,
+  "group":7,
+  "size":9,
+  "id":"h3",
+  "description":"Using an uninitialized variable 'biggest' instead of 'oldest'.",
+  "program_ids":[
+   "wrong_4_126"
+  ],
+  "evidence":"P5 tracks the maximum element in 'oldest' but tries to remove and append 'biggest'."
+ },
+ {
+  "round":1,
+  "group":0,
+  "size":49,
+  "id":"missing_return_statement",
+  "description":"The function performs sorting operations or builds a sorted list but omits a return statement (or uses print instead of return), resulting in an implicit return value of None.",
+  "program_ids":[
+   "wrong_4_300",
+   "wrong_4_180",
+   "wrong_4_055"
+  ],
+  "evidence":"P1 prints the sorted list instead of returning it. P3 builds a sorted list while printing intermediate steps but lacks a return statement. P6 constructs a result tuple sequence but never returns result."
+ },
+ {
+  "round":1,
+  "group":0,
+  "size":49,
+  "id":"returning_inplace_method_result",
+  "description":"The function attempts to return or store the result of an in-place list method (such as list.sort() or list.reverse()), which returns None in Python.",
+  "program_ids":[
+   "wrong_4_341",
+   "wrong_4_100",
+   "wrong_4_079"
+  ],
+  "evidence":"P2 returns list.reverse(lst), P4 returns lst.reverse(), and P5 assigns lst = lst.sort(...) and returns lst; all of these in-place methods evaluate to None."
+ },
+ {
+  "round":1,
+  "group":2,
+  "size":15,
+  "id":"gender_first_sorting",
+  "description":"The program compares full tuples lexicographically or explicitly partitions by gender, resulting in gender ('M' before 'F') taking precedence over age.",
+  "program_ids":[
+   "wrong_4_219",
+   "wrong_4_145",
+   "wrong_4_220",
+   "wrong_4_192",
+   "wrong_4_039"
+  ],
+  "evidence":"P1, P5, and P6 use default tuple comparisons (`max`, `.sort()`, `>`), where the gender string 'M' > 'F' primary key dominates age. P3 splits by gender and concatenates male + female. P2 merges male and female lists using tuple comparison where male tuples always evaluate greater than female tuples."
+ },
+ {
+  "round":1,
+  "group":2,
+  "size":15,
+  "id":"flawed_rotation_sort",
+  "description":"The program compares ages only, but uses an incorrect single-pass element rotation algorithm followed by reverse(), failing to properly sort list elements.",
+  "program_ids":[
+   "wrong_4_101"
+  ],
+  "evidence":"P4 compares `lst[i][1] > lst[i+1][1]` and moves elements to the end of the list inside a single loop, then reverses the list at the end. This ignores gender but fails on many age ordering permutations."
+ },
+ {
+  "round":1,
+  "group":3,
+  "size":14,
+  "id":"H1",
+  "description":"Undefined list variable 'a' used instead of parameter 'lst'",
+  "program_ids":[
+   "wrong_4_239",
+   "wrong_4_015",
+   "wrong_4_024"
+  ],
+  "evidence":"P1 and P4 call a.remove(...) and P6 accesses a[0], but 'a' is not defined in the scope."
+ },
+ {
+  "round":1,
+  "group":3,
+  "size":14,
+  "id":"H2",
+  "description":"Typo in variable names causing NameError",
+  "program_ids":[
+   "wrong_4_296",
+   "wrong_4_021"
+  ],
+  "evidence":"P2 references undefined variable 'age' in ages.remove(age), and P5 references misspelled 'larget' instead of 'largest'."
+ },
+ {
+  "round":1,
+  "group":3,
+  "size":14,
+  "id":"H3",
+  "description":"Incorrect expression using undefined variable 'old' and calling list as a function",
+  "program_ids":[
+   "wrong_4_155"
+  ],
+  "evidence":"P3 attempts to iterate over range(lst(old)), referencing undefined variable 'old'."
+ },
+ {
+  "round":1,
+  "group":1,
+  "size":20,
+  "id":"ascending_order",
+  "description":"The function sorts the list of tuples in ascending order of age (youngest to oldest) instead of descending order (oldest to youngest).",
+  "program_ids":[
+   "wrong_4_054",
+   "wrong_4_096",
+   "wrong_4_308",
+   "wrong_4_317",
+   "wrong_4_131",
+   "wrong_4_202"
+  ],
+  "evidence":"On all non-trivial test cases, all six programs return the list sorted from smallest age to largest age. P1, P4, and P6 repeatedly find and append the minimum age; P2 uses Python's default ascending sort(); P3 and P5 swap or shift elements rightward when lst[i][1] > lst[i+1][1]."
+ },
+ {
+  "round":1,
+  "group":6,
+  "size":10,
+  "id":"lsst_and_a_undefined",
+  "description":"Using undefined variable names 'lsst' and 'a' instead of the input parameter 'lst'",
+  "program_ids":[
+   "wrong_4_023"
+  ],
+  "evidence":"P1 references 'while lsst:' and 'biggest = a[0]', raising NameError as neither 'lsst' nor 'a' is defined."
+ },
+ {
+  "round":1,
+  "group":6,
+  "size":10,
+  "id":"boolean_literal_typo",
+  "description":"Using 'T' instead of the standard boolean literal 'True'",
+  "program_ids":[
+   "wrong_4_117"
+  ],
+  "evidence":"P2 passes 'reverse=T' to lst.sort(), raising NameError because 'T' is not a defined variable."
+ },
+ {
+  "round":1,
+  "group":6,
+  "size":10,
+  "id":"output_list_name_mismatch",
+  "description":"Referencing an uninitialized or misspelled variable name for the output list",
+  "program_ids":[
+   "wrong_4_071",
+   "wrong_4_128",
+   "wrong_4_129",
+   "wrong_4_167"
+  ],
+  "evidence":"P3 appends to undefined 'sort'; P4 and P5 initialize 'people' but append to undefined 'final'; P6 appends to 'sortt' but returns undefined 'sort'."
+ },
+ {
+  "round":1,
+  "group":4,
+  "size":12,
+  "id":"H1",
+  "description":"The program finds the max or min element in a loop, but outside the loop it uses the loop variable 'i' (which holds the last index or last element of 'lst') to remove and append. This causes the last element of 'lst' to be popped on each iteration of the outer loop, reversing the input list instead of sorting it.",
+  "program_ids":[
+   "wrong_4_328",
+   "wrong_4_047",
+   "wrong_4_105",
+   "wrong_4_294",
+   "wrong_4_293"
+  ],
+  "evidence":"In all test cases (for example, sort_age([('M', 23), ('F', 19), ('M', 30)])), all 5 programs return [('M', 30), ('F', 19), ('M', 23)], which is the exact reverse of the input list. In P1, 'i' equals len(lst)-1 after the for loop, popping the last element. In P2-P5, 'i' equals lst[-1] after the for loop, removing the last element."
+ },
+ {
+  "round":1,
+  "group":5,
+  "size":12,
+  "id":"h1",
+  "description":"Attempting to assign new values directly to tuple elements, violating tuple immutability.",
+  "program_ids":[
+   "wrong_4_312",
+   "wrong_4_203"
+  ],
+  "evidence":"P1 executes 'lst[j][1], lst[j+1][1] = ...' and P5 executes 'smallest[1] = i[1]', both attempting item assignment on tuple indices which raises a TypeError in Python."
+ },
+ {
+  "round":1,
+  "group":5,
+  "size":12,
+  "id":"h2",
+  "description":"Using float division (\/) instead of integer division (\/\/) for list slice indices.",
+  "program_ids":[
+   "wrong_4_207"
+  ],
+  "evidence":"P2 computes 'n\/2' which produces a float, and uses it in 'lst[:n\/2]', raising a TypeError when slicing."
+ },
+ {
+  "round":1,
+  "group":5,
+  "size":12,
+  "id":"h3",
+  "description":"Performing unsupported operations on variables or invalid argument types (such as subtracting tuples, indexing integers, or passing a list to pop).",
+  "program_ids":[
+   "wrong_4_332",
+   "wrong_4_148",
+   "wrong_4_150"
+  ],
+  "evidence":"P3 attempts tuple subtraction 'biggest - i', P4 attempts indexing on an integer loop counter 'i[1]', and P6 passes a list '[lst[i]]' to 'lst.pop()', all raising TypeErrors."
+ },
+ {
+  "round":2,
+  "group":2,
+  "size":14,
+  "id":"h1",
+  "description":"Sorting or comparing entire tuples directly without extracting the age element at index 1, causing comparison by gender string first ('M' > 'F') before age.",
+  "program_ids":[
+   "wrong_4_192",
+   "wrong_4_039",
+   "wrong_4_351",
+   "wrong_4_219"
+  ],
+  "evidence":"P2 and P5 use lst.sort() directly on tuple elements, while P4 and P6 use > and max() on whole tuples without indexing element 1."
+ },
+ {
+  "round":2,
+  "group":2,
+  "size":14,
+  "id":"h2",
+  "description":"Explicitly separating elements into male and female lists and returning males before females, incorrectly treating gender as the primary sorting key.",
+  "program_ids":[
+   "wrong_4_220"
+  ],
+  "evidence":"P1 checks lst[i][0] == 'M' to construct male and female lists, sorts each list, and returns male[::-1] + female[::-1]."
+ },
+ {
+  "round":2,
+  "group":2,
+  "size":14,
+  "id":"h3",
+  "description":"Mutating the list being iterated over (lst = lst[1:]) inside a loop while appending lst[0], causing elements to be skipped and lost.",
+  "program_ids":[
+   "wrong_4_145"
+  ],
+  "evidence":"P3 modifies lst = lst[1:] inside for i in lst and appends lst[0] rather than i, corrupting the loop iteration and dropping elements."
+ }
+]
