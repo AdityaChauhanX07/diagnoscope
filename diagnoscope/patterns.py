@@ -1,0 +1,132 @@
+"""From behavior groups to error patterns.
+
+Groups smaller than TINY go to a rare bucket for the teacher to look through.
+Each larger group gets one LLM call that names its likely cause, from three
+sample programs, the tests with their outputs and the lines Refactory's repair
+changed, and drafts the hint its students would get. Causes and hints are
+drafts; the teacher merges, splits, edits and approves them in the app.
+"""
+
+import difflib
+from typing import Literal
+
+import pandas as pd
+from pydantic import BaseModel, field_validator
+
+from diagnoscope.dataset import Question
+from diagnoscope.hypotheses import describe_results, strip_comments
+from diagnoscope.llm import MODEL, LLMError, ask
+from diagnoscope.selection import TINY
+from diagnoscope.signatures import farthest_point_sample, feature_matrix
+
+SAMPLE_SIZE = 3
+NOT_LOADING = "The program does not load, usually because of a syntax or indentation error."
+
+PROMPT = """\
+Task given to students:
+{description}
+
+These {size} student programs behave identically on every test below,
+including diagnostic tests added to tell groups of programs apart:
+{results}
+
+Three of them, each followed by the lines an automatic repair tool changed:
+{samples}
+
+1. In one plain sentence, give the most likely cause. Say what the code does,
+   not what the student believes.
+2. Name the test call above that best shows it, and rate your confidence as
+   high, medium or low.
+3. Draft a hint for these students: 2 to 4 friendly sentences, no corrected
+   code, no blame. Tell them which call to try and what the task expects it to
+   return, and end with one question that helps them find the bug.
+"""
+
+
+class PatternReply(BaseModel):
+    likely_cause: str
+    evidence_test: str
+    confidence: Literal["high", "medium", "low"]
+    hint: str
+    try_this: str
+    question: str
+
+    @field_validator("hint", "question")
+    @classmethod
+    def no_solution_code(cls, text: str) -> str:
+        if "def " in text or "```" in text:
+            raise ValueError("hints must not contain code")
+        return text
+
+
+def repair_lines(buggy, repair, limit=12) -> str:
+    if not isinstance(repair, str):
+        return "(the repair tool found no fix)"
+    diff = difflib.unified_diff(buggy.splitlines(), repair.splitlines(), lineterm="", n=0)
+    lines = [ln for ln in diff if ln[:1] in "+-" and not ln.startswith(("+++", "---"))]
+    return "\n".join(lines[:limit]) or "(no change)"
+
+
+def build_prompt(question: Question, results, size: int, samples) -> str:
+    """samples: (source, repair diff) for each program shown."""
+    shown = "\n\n".join(
+        f"P{i}:\n```python\n{strip_comments(src)}\n```\nRepair:\n```diff\n{diff}\n```"
+        for i, (src, diff) in enumerate(samples, 1)
+    )
+    return PROMPT.format(
+        description=question.description,
+        size=size,
+        results=describe_results(results),
+        samples=shown,
+    )
+
+
+def summarize(
+    question: Question,
+    groups: pd.Series,
+    keys: pd.Series,
+    calls: list[str],
+    expected: dict,
+    sources: pd.Series,
+    repairs: pd.DataFrame,
+    limit: int,
+    model: str = MODEL,
+    seed: int = 42,
+) -> pd.DataFrame:
+    """One row per group: size, signature, and for groups of TINY or more the
+    likely cause and hint draft. Only the `limit` largest such groups are sent
+    to the LLM; the rest keep their behavior as evidence and no summary.
+
+    groups and keys are indexed by program_id; keys are signatures over calls.
+    """
+    features = feature_matrix(sources)
+    rows = []
+    for g, members in groups.index.groupby(groups).items():
+        key = keys[members[0]]
+        row = {"group": g, "size": len(members), "rare": len(members) < TINY, "signature": key}
+        rows.append(row)
+        if row["rare"]:
+            continue
+        if set(key) == {"LOADERR"}:
+            row["likely_cause"] = NOT_LOADING
+            continue
+        row["sample"] = farthest_point_sample(features.loc[members], SAMPLE_SIZE, seed)
+
+    table = pd.DataFrame(rows).sort_values(["size", "group"], ascending=[False, True])
+    asked = table[table.get("sample", pd.Series(dtype=object)).notna()].head(limit)
+    for i, row in asked.iterrows():
+        results = [(c, expected[c], b) for c, b in zip(calls, row.signature, strict=True)]
+        samples = [
+            (sources[pid], repair_lines(*repairs.loc[pid, ["buggy", "repair"]]))
+            for pid in row["sample"]
+        ]
+        try:
+            reply = ask(build_prompt(question, results, row["size"], samples), PatternReply, model)
+        except LLMError as exc:
+            table.loc[i, "error"] = str(exc)
+            continue
+        for field, value in reply.model_dump().items():
+            table.loc[i, field] = value
+        # The evidence must be a test these programs actually ran.
+        table.loc[i, "evidence_checked"] = reply.evidence_test in calls
+    return table.reset_index(drop=True)
