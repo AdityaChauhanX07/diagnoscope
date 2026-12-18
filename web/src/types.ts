@@ -17,6 +17,8 @@ export interface Counts {
   testsAdded: number;
   // Groups with a drafted cause and hint, and correct attempts flagged.
   mistakes: number;
+  // Failing submissions in those groups; missing from older results files.
+  covered?: number;
   flagged: number;
 }
 

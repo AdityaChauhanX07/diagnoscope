@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link, useOutletContext, useParams } from "react-router";
-import { Workspace } from "../components/Workspace";
+import { PageSkeleton, Workspace } from "../components/Workspace";
 import { useQuestion } from "../data";
 import { useLocalClass } from "../local";
 import { YOUR_CLASS } from "../paths";
@@ -16,7 +16,8 @@ function SavedResults({ n }: { n: string }) {
   if (error) {
     return (
       <Missing title={`No results for assignment ${n}`}>
-        Diagnoscope hasn't been run on it yet. <Link to="/">See the assignments it has.</Link>
+        Diagnoscope hasn't been run on it yet.{" "}
+        <Link to="/assignments">See the assignments it has.</Link>
       </Missing>
     );
   }
@@ -30,16 +31,23 @@ function LocalResults() {
     return (
       <Missing title="No class opened in this browser">
         Results from your own class live only in the browser that opened them.{" "}
-        <Link to="/#your-class">Open your results file</Link> from the home page.
+        <Link to="/your-class">Open your results file</Link> here.
       </Missing>
     );
   }
   return data ? <Workspace key={data.id} data={data} /> : <Loading />;
 }
 
+// The workspace's outline, so the page doesn't jump when the results arrive.
 const Loading = () => (
-  <div className="page" aria-busy="true">
-    <p className="muted">Loading results…</p>
+  <div className="workspace" aria-busy="true" aria-label="Loading results">
+    <aside className="sidebar">
+      <span className="bone line-bone" />
+      <span className="bone block-bone" />
+    </aside>
+    <div className="workspace-main">
+      <PageSkeleton />
+    </div>
   </div>
 );
 

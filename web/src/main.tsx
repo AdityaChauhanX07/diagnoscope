@@ -22,6 +22,8 @@ const page = <K extends string>(load: () => Promise<Record<K, ComponentType>>, n
   lazy(() => load().then((module) => ({ default: module[name] })));
 
 const About = page(() => import("./pages/About"), "About");
+const Assignments = page(() => import("./pages/Assignments"), "Assignments");
+const YourClass = page(() => import("./pages/YourClass"), "YourClass");
 const Compare = page(() => import("./pages/Compare"), "Compare");
 const Evaluation = page(() => import("./pages/Evaluation"), "Evaluation");
 const Flags = page(() => import("./pages/Flags"), "Flags");
@@ -49,6 +51,8 @@ createRoot(document.getElementById("root")!).render(
               <Route path="accuracy" element={<Evaluation />} />
             </Route>
           </Route>
+          <Route path="assignments" element={<Assignments />} />
+          <Route path="your-class" element={<YourClass />} />
           <Route path="about" element={<About />} />
           <Route path="*" element={<NotFound />} />
         </Route>

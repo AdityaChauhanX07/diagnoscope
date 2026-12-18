@@ -25,6 +25,7 @@ function useTheme(): [Theme, () => void] {
 export function Shell() {
   const { pathname, hash } = useLocation();
   const inClass = pathname.startsWith(`/q/${YOUR_CLASS}`);
+  const inAssignment = pathname === "/assignments" || (pathname.startsWith("/q/") && !inClass);
   const [theme, toggleTheme] = useTheme();
 
   useEffect(() => {
@@ -37,13 +38,14 @@ export function Shell() {
       <header className="topbar">
         <div className="topbar-inner">
           <Link to="/" className="brand" aria-label="Diagnoscope home">
-            <img src="/favicon.svg" alt="" />
+            <Logo />
             <span>Diagnoscope</span>
           </Link>
           <nav className="topnav" aria-label="Site">
-            <NavLink to="/" end>
+            <NavLink to="/assignments" className={() => (inAssignment ? "active" : "")}>
               Assignments
             </NavLink>
+            <NavLink to="/your-class">Your assignment</NavLink>
             <NavLink to="/about">How it works</NavLink>
           </nav>
           <button
@@ -63,7 +65,7 @@ export function Shell() {
       <footer className="footer">
         <div className="footer-inner">
           <span className="footer-brand">Diagnoscope</span>
-          <span>AI proposes, code execution verifies, teachers decide.</span>
+          <Link to="/about">How it works</Link>
           {!inClass && (
             <span>
               Student programs from the{" "}
@@ -75,6 +77,18 @@ export function Shell() {
     </>
   );
 }
+
+// One group splitting in two rows under a lens: the product's split view.
+const Logo = () => (
+  <svg className="logo" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+    <circle cx="14" cy="14" r="10.5" fill="none" stroke="currentColor" strokeWidth="3" />
+    <path d="M22 22l6.5 6.5" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" />
+    <rect x="8" y="9.4" width="12" height="3.2" rx="1" fill="currentColor" />
+    <rect x="8" y="15.4" width="5.2" height="3.2" rx="1" fill="currentColor" />
+    <rect x="14.4" y="15.4" width="2.6" height="3.2" rx="1" fill="currentColor" opacity="0.7" />
+    <rect x="18.2" y="15.4" width="1.8" height="3.2" rx="0.9" fill="currentColor" opacity="0.5" />
+  </svg>
+);
 
 const Moon = () => (
   <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">

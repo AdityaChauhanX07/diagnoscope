@@ -1,9 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="7" fill="#3352d6"/>
-  <rect x="6" y="8" width="20" height="4" rx="2" fill="#fff"/>
-  <rect x="6" y="14" width="11" height="4" rx="2" fill="#fff"/>
-  <rect x="19" y="14" width="7" height="4" rx="2" fill="#fff" opacity=".7"/>
-  <rect x="6" y="20" width="6" height="4" rx="2" fill="#fff"/>
-  <rect x="14" y="20" width="3" height="4" rx="1.5" fill="#fff" opacity=".7"/>
-  <rect x="19" y="20" width="7" height="4" rx="2" fill="#fff" opacity=".7"/>
+  <circle cx="14" cy="14" r="10.5" fill="none" stroke="#3352d6" stroke-width="3"/>
+  <path d="M22 22l6.5 6.5" stroke="#3352d6" stroke-width="3.6" stroke-linecap="round"/>
+  <rect x="8" y="9.4" width="12" height="3.2" rx="1" fill="#3352d6"/>
+  <rect x="8" y="15.4" width="5.2" height="3.2" rx="1" fill="#3352d6"/>
+  <rect x="14.4" y="15.4" width="2.6" height="3.2" rx="1" fill="#3352d6" opacity=".7"/>
+  <rect x="18.2" y="15.4" width="1.8" height="3.2" rx=".9" fill="#3352d6" opacity=".5"/>
 </svg>

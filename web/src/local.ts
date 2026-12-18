@@ -88,4 +88,15 @@ export const summarize = (data: QuestionData): QuestionSummary => ({
   title: data.title,
   function: data.function,
   ...data.counts,
+  covered:
+    data.counts.covered ??
+    data.patterns.filter((p) => !p.rare && p.likely_cause).reduce((sum, p) => sum + p.size, 0),
 });
+
+/** Opens the sample class that ships with the site, as if its file had been
+ * picked. */
+export async function openSample() {
+  const res = await fetch("/samples/top-k.json");
+  if (!res.ok) throw new ResultsError(`The sample couldn't be loaded: ${res.status}`);
+  await openResults(new File([await res.blob()], "top-k.json"));
+}
