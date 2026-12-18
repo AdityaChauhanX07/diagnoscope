@@ -28,8 +28,12 @@ export function useStored<T>(key: string, initial: T): [T, (value: T) => void] {
     return () => window.removeEventListener("storage", onStorage);
   }, [key, initial]);
   const store = (next: T) => {
-    localStorage.setItem(key, JSON.stringify(next));
+    const text = JSON.stringify(next);
+    localStorage.setItem(key, text);
     setValue(next);
+    // Browsers tell only other tabs about a change; tell this one too, so
+    // every component reading the key here stays in step.
+    window.dispatchEvent(new StorageEvent("storage", { key, newValue: text }));
   };
   return [value, store];
 }
