@@ -2358,15 +2358,49 @@ kbd {
   margin-top: 12px;
 }
 
-.small-button {
-  padding: 4px 10px;
-  font-size: 12.5px;
-}
-
-.small-button[aria-pressed="true"] {
+.button.small[aria-pressed="true"] {
   border-color: var(--accent);
   background: var(--accent-wash);
   color: var(--accent-strong);
+}
+
+.flag-case {
+  display: grid;
+  gap: 14px;
+}
+
+.flag-case .card-head {
+  margin-bottom: 0;
+}
+
+.flag-ids {
+  margin-top: 0;
+}
+
+.resolve {
+  display: grid;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.resolve .input {
+  max-width: 520px;
+}
+
+.chip.diff mark,
+mark.diff-key {
+  padding: 0 2px;
+  border-radius: 3px;
+  background: var(--warning-wash);
+  color: var(--warning-ink);
+  box-shadow: inset 0 -1.5px 0 var(--warning);
+}
+
+.explain-box {
+  margin-top: 8px;
+  max-width: 720px;
+  line-height: 1.6;
 }
 
 /* Charts */

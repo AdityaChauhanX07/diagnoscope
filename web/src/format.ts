@@ -10,6 +10,33 @@ export function parseBehavior(behavior: Behavior): { kind: BehaviorKind; text: s
   return { kind: "crash", text: "crashed" };
 }
 
+/** The top-level items of a list or tuple repr, or null for anything else. */
+export function reprItems(text: string): string[] | null {
+  const open = text[0];
+  const close = text[text.length - 1];
+  if (!((open === "[" && close === "]") || (open === "(" && close === ")"))) return null;
+  const items: string[] = [];
+  let depth = 0;
+  let quote = "";
+  let start = 1;
+  for (let i = 1; i < text.length - 1; i++) {
+    const c = text[i];
+    if (quote) {
+      if (c === "\\") i++;
+      else if (c === quote) quote = "";
+    } else if (c === "'" || c === '"') quote = c;
+    else if ("([{".includes(c)) depth++;
+    else if (")]}".includes(c)) depth--;
+    else if (c === "," && depth === 0) {
+      items.push(text.slice(start, i).trim());
+      start = i + 1;
+    }
+  }
+  const last = text.slice(start, -1).trim();
+  if (last) items.push(last);
+  return items;
+}
+
 export function sentence(behavior: Behavior): string {
   const { kind, text } = parseBehavior(behavior);
   switch (kind) {
