@@ -5,8 +5,8 @@
   --raised: #fbfaf7;
   --sunken: #f0eee8;
   --ink: #1b1a17;
-  --ink-2: #57544c;
-  --ink-3: #6b675e;
+  --ink-2: #4d4a43;
+  --ink-3: #5f5b53;
   --line: #e4e1d8;
   --axis: #c4c0b4;
   --ring: rgba(27, 26, 23, 0.09);
@@ -38,15 +38,15 @@
   --code-keyword: #2f4fd0;
   --code-string: #0b7a52;
   --code-number: #b4541b;
-  --code-comment: #8a867c;
+  --code-comment: #6f6b62;
   --code-name: #1b1a17;
 
   --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --radius: 14px;
-  --radius-sm: 9px;
-  --shadow: 0 1px 1px rgba(27, 26, 23, 0.03), 0 6px 20px -8px rgba(27, 26, 23, 0.08);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 2px rgba(27, 26, 23, 0.04);
   --shadow-lift: 0 2px 4px rgba(27, 26, 23, 0.04), 0 14px 32px -12px rgba(27, 26, 23, 0.18);
   --topbar: 60px;
 }
@@ -59,8 +59,8 @@
     --raised: #20201d;
     --sunken: #141413;
     --ink: #eeede8;
-    --ink-2: #aba89e;
-    --ink-3: #908d84;
+    --ink-2: #bdbab0;
+    --ink-3: #a29f95;
     --line: #2e2d29;
     --axis: #4b4943;
     --ring: rgba(255, 255, 255, 0.08);
@@ -85,7 +85,7 @@
     --code-keyword: #a5b4ff;
     --code-string: #6fd3a6;
     --code-number: #f2a06e;
-    --code-comment: #78756d;
+    --code-comment: #8f8c83;
     --code-name: #eeede8;
     --shadow: none;
     --shadow-lift: 0 0 0 1px rgba(255, 255, 255, 0.06);
@@ -99,8 +99,8 @@
   --raised: #20201d;
   --sunken: #141413;
   --ink: #eeede8;
-  --ink-2: #aba89e;
-  --ink-3: #908d84;
+  --ink-2: #bdbab0;
+  --ink-3: #a29f95;
   --line: #2e2d29;
   --axis: #4b4943;
   --ring: rgba(255, 255, 255, 0.08);
@@ -125,7 +125,7 @@
   --code-keyword: #a5b4ff;
   --code-string: #6fd3a6;
   --code-number: #f2a06e;
-  --code-comment: #78756d;
+  --code-comment: #8f8c83;
   --code-name: #eeede8;
   --shadow: none;
   --shadow-lift: 0 0 0 1px rgba(255, 255, 255, 0.06);
@@ -291,7 +291,7 @@ button {
   width: 36px;
   height: 36px;
   border: 1px solid var(--line);
-  border-radius: 9px;
+  border-radius: 8px;
   background: var(--surface);
   cursor: pointer;
   color: var(--ink-2);
@@ -1128,7 +1128,7 @@ main {
   gap: 8px;
   border: 1px solid var(--line);
   background: var(--surface);
-  border-radius: 9px;
+  border-radius: 8px;
   padding: 8px 15px;
   font-weight: 500;
   font-size: 14px;
@@ -1204,7 +1204,7 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  border-radius: 999px;
+  border-radius: 6px;
   padding: 2px 9px;
   font-size: 12.5px;
   font-weight: 500;
@@ -1460,6 +1460,12 @@ details.disclosure > summary::-webkit-details-marker {
   outline: none;
 }
 
+.icicle .seg:focus-visible {
+  stroke: var(--ink);
+  stroke-width: 2px;
+  stroke-dasharray: 4 3;
+}
+
 .icicle .seg.selected {
   stroke: var(--ink);
   stroke-width: 2px;
@@ -1486,6 +1492,7 @@ details.disclosure > summary::-webkit-details-marker {
 }
 
 .step-summary {
+  padding-bottom: 6px;
   margin: 0;
   min-height: 1.5em;
   font-size: 14.5px;
@@ -1782,7 +1789,7 @@ details.disclosure > summary::-webkit-details-marker {
   field-sizing: content;
   resize: vertical;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 8px;
   padding: 12px 14px;
   font: 15px/1.6 var(--font-sans);
   background: var(--raised);
@@ -2110,7 +2117,7 @@ details.disclosure > summary::-webkit-details-marker {
   align-items: center;
   gap: 5px;
   padding: 3px 10px;
-  border-radius: 999px;
+  border-radius: 6px;
   background: var(--accent-wash);
   color: var(--accent-strong);
   font-size: 12.5px;

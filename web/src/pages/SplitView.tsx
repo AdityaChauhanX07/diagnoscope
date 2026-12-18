@@ -40,9 +40,12 @@ export function SplitView() {
     if (selected && selected.round > next) setSelected(null);
   };
 
+  // The opening selection only fills the panel; tracing starts with the reader's first pick.
+  const [traced, setTraced] = useState(false);
   const lineage = useMemo(
-    () => (selected && !selected.rare ? traceLineage(selected.nodes[0], data.nodes) : null),
-    [selected, data.nodes],
+    () =>
+      traced && selected && !selected.rare ? traceLineage(selected.nodes[0], data.nodes) : null,
+    [traced, selected, data.nodes],
   );
 
   const rowLabels = rows.map((row, r) => {
@@ -135,7 +138,10 @@ export function SplitView() {
             step={step}
             selected={selected?.key ?? null}
             lineage={lineage}
-            onSelect={(seg) => setSelected(seg.key === selected?.key ? null : seg)}
+            onSelect={(seg) => {
+              setTraced(true);
+              setSelected(seg.key === selected?.key && traced ? null : seg);
+            }}
           />
           <div className="legend">
             <span>
