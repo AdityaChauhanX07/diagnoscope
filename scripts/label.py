@@ -12,6 +12,7 @@ q and pick up where you left off.
 import argparse
 import csv
 import difflib
+import os
 import re
 import sys
 from pathlib import Path
@@ -31,6 +32,8 @@ parser.add_argument("--out", type=Path, default=EVAL / "labels.csv")
 parser.add_argument("--limit", type=int, help="stop after this many programs per question")
 args = parser.parse_args()
 
+if sys.platform == "win32":
+    os.system("")  # makes the Windows console honour ANSI color codes
 color = sys.stdout.isatty()
 
 
@@ -40,7 +43,7 @@ def paint(text, code):
 
 def read_taxonomy(path):
     codes, question = {}, None
-    for line in path.read_text().splitlines():
+    for line in path.read_text(encoding="utf-8").splitlines():
         if m := re.match(r"## Question (\d+)", line):
             question = int(m[1])
             codes[question] = []

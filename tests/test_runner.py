@@ -1,3 +1,4 @@
+import sys
 from ast import literal_eval
 
 import pytest
@@ -5,6 +6,10 @@ from conftest import needs_data
 
 from diagnoscope.dataset import load_question
 from diagnoscope.runner import Limits, run_program
+
+# The harness relies on Unix-only resource limits and timers. On Windows, run
+# programs through scripts/sandbox.sh instead.
+pytestmark = pytest.mark.skipif(sys.platform == "win32", reason="harness needs Unix")
 
 FAST = Limits(call_timeout=0.5, cpu_seconds=3, memory_mb=256)
 
