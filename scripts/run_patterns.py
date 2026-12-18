@@ -1,7 +1,7 @@
 """Turn a saved engine run into error patterns with likely causes and hint drafts.
 
     python scripts/run_patterns.py 3 --limit 12
-    python scripts/run_patterns.py 3 --run random-only --model gemini-3.5-flash-lite
+    python scripts/run_patterns.py 3 --run random-only --model gemini-3.5-flash
 
 Reads results/q<N>/<run>/ and writes patterns.json there. Each group of three
 or more programs costs one LLM call, largest first, up to --limit; replies are
@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from diagnoscope import llm, patterns
+from diagnoscope import patterns
 from diagnoscope.dataset import load_programs, load_question, load_repairs
 from diagnoscope.runner import run_program, run_question
 from diagnoscope.signatures import signatures
@@ -27,7 +27,7 @@ parser = argparse.ArgumentParser(
 parser.add_argument("questions", type=int, nargs="+", choices=[1, 3, 4, 5])
 parser.add_argument("--run", default="full", help="engine run to read")
 parser.add_argument("--limit", type=int, default=12, help="most groups to send to the LLM")
-parser.add_argument("--model", default=llm.MODEL)
+parser.add_argument("--model", default=patterns.MODEL)
 parser.add_argument("--local", action="store_true", help="run student code outside the container")
 args = parser.parse_args()
 
@@ -61,6 +61,7 @@ for number in args.questions:
         model=args.model,
     )
     table["members"] = table.group.map(final.index.groupby(final)).map(list)
+    table["model"] = args.model
     table.to_json(folder / "patterns.json", orient="records", indent=1)
 
     sent = int((table.likely_cause.notna() & (table.likely_cause != patterns.NOT_LOADING)).sum())

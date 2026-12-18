@@ -15,11 +15,14 @@ from pydantic import BaseModel, field_validator
 
 from diagnoscope.dataset import Question
 from diagnoscope.hypotheses import describe_results, strip_comments
-from diagnoscope.llm import MODEL, LLMError, ask
+from diagnoscope.llm import LLMError, ask
 from diagnoscope.selection import TINY
 from diagnoscope.signatures import farthest_point_sample, feature_matrix
 
 SAMPLE_SIZE = 3
+# Gemini's free quota is per model, so summaries run on a lighter model and
+# leave the main model's requests for the engine's hypotheses.
+MODEL = "gemini-3.5-flash-lite"
 NOT_LOADING = "The program does not load, usually because of a syntax or indentation error."
 
 PROMPT = """\
