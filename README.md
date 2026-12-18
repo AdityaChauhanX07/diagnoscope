@@ -9,6 +9,8 @@ hiding behind the same failed tests.
 
 AI proposes. Code execution verifies. Teachers decide.
 
+Live site: https://diagnoscope-slay.vercel.app
+
 Work in progress for SLAY HACKS 2026.
 
 ## Setup
@@ -27,6 +29,19 @@ through a container with no network and a read-only filesystem:
 ```bash
 scripts/sandbox.sh scripts/<script>.py
 ```
+
+## Web app
+
+`web/` is a static React site that reads the JSON written by
+`scripts/export_site.py` into `web/public/data`. It needs no server and no
+API key: the engine runs offline and the site only shows saved results.
+
+```bash
+python scripts/export_site.py 3 4
+cd web && npm ci && npm run dev
+```
+
+Vercel builds it from `web/` on every push to main.
 
 ## Evaluation labels
 
