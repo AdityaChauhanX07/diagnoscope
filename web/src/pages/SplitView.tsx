@@ -4,7 +4,7 @@ import { Behavior, TestStatus, Verdict } from "../components/Behavior";
 import { Icicle } from "../components/Icicle";
 import { plural, SOURCE_NAMES } from "../format";
 import { layoutSplits, type Segment } from "../layout";
-import type { QuestionData } from "../types";
+import type { QuestionData, SplitNode } from "../types";
 import { assignmentLabel, paths } from "../paths";
 import { useData } from "./QuestionLayout";
 
@@ -39,6 +39,11 @@ export function SplitView() {
     setStep(next);
     if (selected && selected.round > next) setSelected(null);
   };
+
+  const lineage = useMemo(
+    () => (selected && !selected.rare ? traceLineage(selected.nodes[0], data.nodes) : null),
+    [selected, data.nodes],
+  );
 
   const rowLabels = rows.map((row, r) => {
     const groups = row.reduce((sum, seg) => sum + seg.nodes.length, 0);
@@ -121,12 +126,16 @@ export function SplitView() {
               Next
             </button>
           </div>
+          <p className="step-summary" aria-live="polite">
+            <StepSummary data={data} step={step} />
+          </p>
           <Icicle
             rows={rows}
             rowLabels={rowLabels}
             step={step}
             selected={selected?.key ?? null}
-            onSelect={setSelected}
+            lineage={lineage}
+            onSelect={(seg) => setSelected(seg.key === selected?.key ? null : seg)}
           />
           <div className="legend">
             <span>
@@ -147,12 +156,54 @@ export function SplitView() {
         </section>
 
         <aside className="card panel" aria-live="polite">
-          <GroupPanel segment={selected} data={data} last={last} />
+          <GroupPanel
+            segment={selected}
+            data={data}
+            last={last}
+            onClear={() => setSelected(null)}
+          />
         </aside>
       </div>
 
       <TestsTable data={data} />
     </div>
+  );
+}
+
+/** The selected group, the groups it came from and the groups it splits into. */
+function traceLineage(node: SplitNode, nodes: SplitNode[]) {
+  const byId = new Map(nodes.map((n) => [n.id, n]));
+  const ids = new Set<string>();
+  for (let n: SplitNode | undefined = node; n; n = n.parent ? byId.get(n.parent) : undefined) {
+    ids.add(n.id);
+  }
+  // Nodes come in round order, so a child is always seen after its parent.
+  for (const n of nodes) if (n.parent && ids.has(n.parent) && n.round > node.round) ids.add(n.id);
+  return ids;
+}
+
+function StepSummary({ data, step }: { data: QuestionData; step: number }) {
+  const groupsAt = (round: number) => data.nodes.filter((n) => n.round === round);
+  const now = groupsAt(step);
+  if (step === 0) {
+    return (
+      <>
+        The course's {plural(data.counts.originalTests, "test")} sort{" "}
+        {data.counts.grouped.toLocaleString()} failing submissions into{" "}
+        <strong>{plural(now.length, "group")}</strong>.
+      </>
+    );
+  }
+  const before = groupsAt(step - 1);
+  const parents = new Map<string, number>();
+  for (const n of now) parents.set(n.parent!, (parents.get(n.parent!) ?? 0) + 1);
+  const split = [...parents.values()].filter((kids) => kids > 1);
+  const into = split.reduce((sum, kids) => sum + kids, 0);
+  return (
+    <>
+      Test {step}, <code>{data.added[step - 1]?.call}</code>, splits {plural(split.length, "group")}{" "}
+      into {into}, taking the total from {before.length} to <strong>{now.length}</strong>.
+    </>
   );
 }
 
@@ -170,18 +221,20 @@ function GroupPanel({
   segment,
   data,
   last,
+  onClear,
 }: {
   segment: Segment | null;
   data: QuestionData;
   last: number;
+  onClear: () => void;
 }) {
   if (!segment) {
     return (
       <div className="panel-empty">
         <h3>Pick a group</h3>
         <p className="muted small">
-          Click or tab to any bar to see what its submissions return on each test, next to what the
-          reference returns.
+          Click or tab to any bar to trace where its group came from and what it splits into, and to
+          see what its submissions return on each test.
         </p>
       </div>
     );
@@ -204,11 +257,16 @@ function GroupPanel({
   const pattern = data.patterns.find((p) => p.group === node.group);
   return (
     <div className="panel-body">
-      <div>
-        <h3>{plural(node.size, "submission")}</h3>
-        <p className="muted small">
-          {node.round === 0 ? "Grouped by the original tests" : `After test ${node.round}`}
-        </p>
+      <div className="panel-title">
+        <div>
+          <h3>{plural(node.size, "submission")}</h3>
+          <p className="muted small">
+            {node.round === 0 ? "Grouped by the original tests" : `After test ${node.round}`}
+          </p>
+        </div>
+        <button className="button quiet small" onClick={onClear}>
+          Clear
+        </button>
       </div>
       <div className="behavior-rows">
         {node.signature.map((got, i) => {

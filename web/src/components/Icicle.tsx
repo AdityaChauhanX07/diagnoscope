@@ -26,6 +26,8 @@ interface Props {
   rowLabels: { title: string; call?: string }[];
   step: number;
   selected: string | null;
+  // Node ids related to the selected group; everything else is dimmed.
+  lineage: Set<string> | null;
   onSelect: (segment: Segment) => void;
 }
 
@@ -45,7 +47,13 @@ function describeSegment(seg: Segment) {
   return `${plural(seg.size, "submission")}${seg.round > 0 ? `, output ${out}` : ""}`;
 }
 
-export function Icicle({ rows, rowLabels, step, selected, onSelect }: Props) {
+function tipNote(seg: Segment) {
+  if (seg.rare) return `${plural(seg.nodes.length, "group")} of 1 or 2 submissions`;
+  if (seg.round === 0) return "fail the course's tests the same way";
+  return seg.split ? "split out by this test" : "left whole by this test";
+}
+
+export function Icicle({ rows, rowLabels, step, selected, lineage, onSelect }: Props) {
   const [ref, width] = useWidth<HTMLDivElement>();
   const [tip, setTip] = useState<Tip | null>(null);
   const total = rows[0]?.reduce((sum, s) => sum + s.size, 0) ?? 1;
@@ -85,8 +93,9 @@ export function Icicle({ rows, rowLabels, step, selected, onSelect }: Props) {
                 const x = seg.x * scale + 1;
                 const w = Math.max(seg.size * scale - 2, 1);
                 const label = describeSegment(seg);
+                const faded = lineage && !seg.nodes.some((n) => lineage.has(n.id));
                 return (
-                  <g key={seg.key}>
+                  <g key={seg.key} className={faded ? "faded" : undefined}>
                     <rect
                       className={`seg ${selected === seg.key ? "selected" : ""}`}
                       x={x}
@@ -134,13 +143,15 @@ export function Icicle({ rows, rowLabels, step, selected, onSelect }: Props) {
       {tip && (
         <div className="tooltip" style={{ left: tip.x + 14, top: tip.y + 14 }}>
           <strong>{plural(tip.segment.size, "submission")}</strong>
-          <div className="muted">
-            {tip.segment.rare
-              ? `${plural(tip.segment.nodes.length, "group")} of 1 or 2 attempts`
-              : tip.segment.split
-                ? "split out by this test"
-                : "unchanged by this test"}
-          </div>
+          <div className="muted">{tipNote(tip.segment)}</div>
+          {!tip.segment.rare && tip.segment.round > 0 && (
+            <div className="tooltip-row">
+              returns{" "}
+              <span className="value">
+                {parseBehavior(tip.segment.nodes[0].signature.at(-1)!).text}
+              </span>
+            </div>
+          )}
         </div>
       )}
     </div>

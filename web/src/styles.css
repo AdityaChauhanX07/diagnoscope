@@ -1481,6 +1481,22 @@ details.disclosure > summary::-webkit-details-marker {
   pointer-events: none;
 }
 
+.icicle g.faded {
+  opacity: 0.28;
+  transition: opacity 0.2s;
+}
+
+.step-summary {
+  margin: 0;
+  min-height: 1.5em;
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+
+.step-summary strong {
+  color: var(--ink);
+}
+
 .legend {
   display: flex;
   flex-wrap: wrap;
@@ -1554,6 +1570,13 @@ details.disclosure > summary::-webkit-details-marker {
   align-items: center;
   flex-wrap: wrap;
   gap: 6px;
+}
+
+.panel-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
 }
 
 .panel-pattern {
