@@ -105,3 +105,39 @@ def test_hints_with_code_are_refused():
 
 def test_missing_repair():
     assert patterns.repair_lines("x = 1", float("nan")) == "(the repair tool found no fix)"
+
+
+def named(monkeypatch, titles, causes):
+    prompts = []
+
+    def fake_ask(prompt, schema, model):
+        prompts.append(prompt)
+        return patterns.Names(titles=titles)
+
+    monkeypatch.setattr(patterns, "ask", fake_ask)
+    table = pd.DataFrame({"group": range(len(causes)), "likely_cause": causes})
+    return patterns.name(table, QUESTION.description), prompts
+
+
+def test_causes_are_named_in_one_call(monkeypatch):
+    causes = ["Returns the input unchanged.", patterns.NOT_LOADING, None, "Sorts the list."]
+    table, prompts = named(monkeypatch, ["Input returned unchanged.", "List gets sorted"], causes)
+    assert len(prompts) == 1
+    assert "1. Returns the input unchanged.\n2. Sorts the list." in prompts[0]
+    assert list(table.title.fillna("-")) == [
+        "Input returned unchanged",
+        patterns.LOAD_TITLE,
+        "-",
+        "List gets sorted",
+    ]
+
+
+def test_a_short_list_of_names_is_dropped(monkeypatch):
+    table, _ = named(monkeypatch, ["Only one"], ["Returns the input.", "Sorts the list."])
+    assert table.title.isna().all()
+
+
+def test_nothing_to_name_costs_no_call(monkeypatch):
+    table, prompts = named(monkeypatch, [], [patterns.NOT_LOADING, None])
+    assert not prompts
+    assert list(table.title.fillna("-")) == [patterns.LOAD_TITLE, "-"]

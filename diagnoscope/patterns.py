@@ -48,6 +48,27 @@ Three of them{repairs}
 """
 
 
+NAME_PROMPT = """\
+Task given to students:
+{description}
+
+A teacher reviews the mistakes below, found in students' programs for this
+task, as a list. Give each one a title of 2 to 6 words that names what the
+code gets wrong, so the teacher can tell the mistakes apart at a glance: a noun
+phrase in plain words, such as "Loop stops one item early" or "Result built as
+a string". Lead with the mistake, not the exception it raises. Put Python names
+and operators in backticks, and don't start with "The code", "Attempts to" or a
+verb ending in -ing.
+
+{causes}
+"""
+LOAD_TITLE = "Does not load"
+
+
+class Names(BaseModel):
+    titles: list[str]
+
+
 class PatternReply(BaseModel):
     likely_cause: str
     evidence_test: str
@@ -152,6 +173,26 @@ def summarize(
     return table.reset_index(drop=True)
 
 
+def name(table: pd.DataFrame, description: str, model: str = MODEL) -> pd.DataFrame:
+    """Adds a short title to every group with a drafted cause. All of an
+    assignment's causes go in one call, so its titles can be told apart; if
+    the reply doesn't give one title per cause, the groups keep none."""
+    table = table.copy()
+    causes = table.get("likely_cause", pd.Series(index=table.index, dtype=object))
+    table.loc[causes == NOT_LOADING, "title"] = LOAD_TITLE
+    drafted = causes[causes.notna() & (causes != NOT_LOADING)]
+    if drafted.empty:
+        return table
+    listed = "\n".join(f"{i}. {cause}" for i, cause in enumerate(drafted, 1))
+    try:
+        reply = ask(NAME_PROMPT.format(description=description, causes=listed), Names, model)
+    except LLMError:
+        return table
+    if len(reply.titles) == len(drafted):
+        table.loc[drafted.index, "title"] = [t.strip().rstrip(".") for t in reply.titles]
+    return table
+
+
 def summarize_run(
     question: Question,
     programs: pd.DataFrame,
@@ -183,6 +224,7 @@ def summarize_run(
         limit=limit,
         model=model,
     )
+    table = name(table, question.description, model)
     table["members"] = table.group.map(final.index.groupby(final)).map(list)
     table["model"] = model
     return table
