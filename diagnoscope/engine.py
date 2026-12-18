@@ -56,6 +56,7 @@ class Result:
     hypotheses: pd.DataFrame  # one row per hypothesis per group asked
     stop_reason: str = ""
     log: list = field(default_factory=list)
+    passing: list = field(default_factory=list)  # attempts in wrong/ that pass every test
 
 
 def _ask(question, results, size, sample):
@@ -68,17 +69,24 @@ def _ask(question, results, size, sample):
 def run(
     question: Question, buggy: pd.DataFrame, correct: pd.DataFrame, settings=Settings()
 ) -> Result:
-    sources = buggy.set_index("program_id").source
-    features = feature_matrix(sources)
     calls = [t.call for t in question.distinct_tests]
     expected = dict(
         zip(calls, run_program(question.prelude, question.reference, calls), strict=True)
     )
     keys = signatures(run_question(question, buggy, calls), calls)
 
+    # Some attempts filed as wrong in the dataset pass every original test here.
+    # No autograder would fail them, so they are left out and reported.
+    passing = [pid for pid, key in keys.items() if key == tuple(expected[c] for c in calls)]
+    keys = keys.drop(passing)
+    buggy = buggy[buggy.program_id.isin(keys.index)]
+    sources = buggy.set_index("program_id").source
+    features = feature_matrix(sources)
+
     pool = pd.DataFrame(index=keys.index)  # buggy programs x usable candidates
     origin = {}  # usable call -> its candidate row
-    candidates, picks, snapshots, hyps, log = [], [], [], [], []
+    candidates, picks, snapshots, hyps = [], [], [], []
+    log = [f"{len(passing)} attempts pass every original test and are left out"]
     # Group key -> True/False once the LLM has said whether it sees more than
     # one cause, None when it was asked and failed (or wasn't asked at all).
     mixed = {}
@@ -189,4 +197,5 @@ def run(
         hypotheses=pd.DataFrame(hyps),
         stop_reason=stop,
         log=log,
+        passing=passing,
     )

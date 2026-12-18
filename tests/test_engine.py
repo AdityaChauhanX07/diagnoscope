@@ -114,3 +114,10 @@ def test_runs_without_the_llm(monkeypatch):
     result = engine.run(QUESTION, BUGGY, CORRECT, settings)
     assert set(result.candidates.source) <= {"random", "mutation"}
     assert result.hypotheses.empty
+
+
+def test_attempts_that_pass_every_test_are_left_out():
+    extra = pd.DataFrame([("wrong_ok", REFERENCE)], columns=["program_id", "source"])
+    result = engine.run(QUESTION, pd.concat([BUGGY, extra]), CORRECT, SETTINGS)
+    assert result.passing == ["wrong_ok"]
+    assert "wrong_ok" not in set(result.groups.program_id)
