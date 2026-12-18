@@ -22,7 +22,6 @@ from diagnoscope.candidates import Candidate
 from diagnoscope.dataset import Question
 from diagnoscope.parse import CallError, format_call, parse_call
 from diagnoscope.runner import run_program, run_question
-from diagnoscope.validators import in_spec
 
 AMBIGUOUS_SHARE = 0.05
 ACCEPTED = ("ok", "flagged")
@@ -51,7 +50,7 @@ def validate(
             row.update(status="parse", detail=str(exc))
             continue
         row["call"] = format_call(name, args)
-        if not in_spec(question.number, args):
+        if not question.accepts(args):
             row.update(status="spec")
         elif row["call"] in seen:
             row.update(status="duplicate")

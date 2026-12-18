@@ -96,7 +96,7 @@ def run_batch_in_sandbox(prelude: str, jobs, limits=Limits()) -> list[list[str]]
 def _cache_path(question: Question, limits: Limits) -> Path:
     # Any change to the harness or the limits gets a fresh cache file.
     key = hashlib.sha1(HARNESS.read_bytes() + repr(limits).encode()).hexdigest()[:10]
-    return CACHE_DIR / f"runs_q{question.number}_{key}.parquet"
+    return CACHE_DIR / f"runs_{question.cache_key}_{key}.parquet"
 
 
 def run_question(

@@ -14,7 +14,6 @@ from pydantic import BaseModel, Field
 from diagnoscope.candidates import Candidate
 from diagnoscope.dataset import Question
 from diagnoscope.llm import ask
-from diagnoscope.validators import RULES
 
 
 class Hypothesis(BaseModel):
@@ -117,7 +116,7 @@ def build_prompt(question: Question, results, size: int, sources: list[str]) -> 
         results=lines,
         programs=programs,
         function=question.functions[0],
-        rule=RULES[question.number],
+        rule=question.input_rule,
     )
 
 

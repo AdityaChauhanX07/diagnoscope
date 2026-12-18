@@ -1,7 +1,10 @@
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
 import pandas as pd
+
+from diagnoscope.validators import RULES, VALIDATORS
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 
@@ -16,6 +19,11 @@ FUNCTIONS = {
 }
 
 PROGRAM_KINDS = ("reference", "correct", "wrong")
+
+# The input rule for an assignment nobody wrote one for: the LLM is asked for
+# inputs like the tests, and validation runs them on the reference and on the
+# attempts that pass.
+SHAPE_RULE = "every argument has the same type and shape as in the instructor's tests"
 
 # description.txt for question 1 holds only the title. This wording follows
 # the reference solution and the tests.
@@ -41,6 +49,29 @@ class Question:
     reference: str
     prelude: str  # code/global.py, prepended to every program before it runs
     tests: tuple[Test, ...]
+    # Which generated inputs are allowed, as a predicate over the arguments and
+    # in words for the LLM. Unset, the hand-written rules for the dataset's
+    # assignments apply, and any input for other assignments.
+    spec: Callable[..., bool] | None = None
+    rules: str = ""
+    key: str = ""  # names the cached runs; unset, q<number>
+
+    @property
+    def cache_key(self) -> str:
+        return self.key or f"q{self.number}"
+
+    @property
+    def input_rule(self) -> str:
+        return self.rules or RULES.get(self.number, SHAPE_RULE)
+
+    def accepts(self, args) -> bool:
+        spec = self.spec or VALIDATORS.get(self.number)
+        if spec is None:
+            return True
+        try:
+            return bool(spec(*args))
+        except TypeError:  # wrong number of arguments
+            return False
 
     @property
     def distinct_tests(self) -> tuple[Test, ...]:
