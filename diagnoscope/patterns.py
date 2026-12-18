@@ -36,13 +36,14 @@ including diagnostic tests added to tell groups of programs apart:
 Three of them, each followed by the lines an automatic repair tool changed:
 {samples}
 
-1. In one plain sentence, give the most likely cause. Say what the code does,
-   not what the student believes.
+1. In one plain sentence starting with "The code", give the most likely cause.
+   Describe what the code does, not what the students intend or believe.
 2. Name the test call above that best shows it, and rate your confidence as
    high, medium or low.
 3. Draft a hint for these students: 2 to 4 friendly sentences, no corrected
    code, no blame. Tell them which call to try and what the task expects it to
-   return, and end with one question that helps them find the bug.
+   return. Give that call on its own as try_this, and end with one question
+   that helps them find the bug without naming it.
 """
 
 
@@ -130,6 +131,11 @@ def summarize(
             continue
         for field, value in reply.model_dump().items():
             table.loc[i, field] = value
-        # The evidence must be a test these programs actually ran.
+        # Calls the reply points to count as evidence only if these programs
+        # actually ran them; anything else has no verified expected output.
         table.loc[i, "evidence_checked"] = reply.evidence_test in calls
+        table.loc[i, "try_checked"] = reply.try_this in calls
+    for flag in ("evidence_checked", "try_checked"):
+        if flag in table:
+            table[flag] = table[flag].astype("boolean")
     return table.reset_index(drop=True)

@@ -90,10 +90,12 @@ def test_prompt_shows_three_samples_with_their_repairs(asked):
     assert f"- {CALLS[0]}: expected returns [1], but returns [1, 1]" in prompt
 
 
-def test_evidence_outside_the_tests_is_marked(monkeypatch):
+def test_calls_outside_the_tests_are_marked(monkeypatch):
     wrong = REPLY.model_copy(update={"evidence_test": "remove_extras([9])"})
     monkeypatch.setattr(patterns, "ask", lambda *a: wrong)
-    assert not run(limit=1).loc["a", "evidence_checked"]
+    row = run(limit=1).loc["a"]
+    assert not row.evidence_checked
+    assert row.try_checked
 
 
 def test_hints_with_code_are_refused():
