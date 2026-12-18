@@ -1,0 +1,38 @@
+[
+ {
+  "round":1,
+  "group":0,
+  "size":9,
+  "id":"H1",
+  "description":"Calling an undefined external function (sort_list).",
+  "program_ids":[
+   "wrong_5_052"
+  ],
+  "evidence":"P2 calls sort_list(lst), which is not defined in Python or the program scope."
+ },
+ {
+  "round":1,
+  "group":0,
+  "size":9,
+  "id":"H2",
+  "description":"Misusing 'while' with 'in range(...)' syntax, attempting to use an uninitialized loop variable in the condition.",
+  "program_ids":[
+   "wrong_5_067"
+  ],
+  "evidence":"P3 writes 'while i in range(k-1):', which evaluates 'i' before it is ever defined."
+ },
+ {
+  "round":1,
+  "group":0,
+  "size":9,
+  "id":"H3",
+  "description":"Typographical errors or mismatched variable names in loop headers, iteration variables, or accumulator lists.",
+  "program_ids":[
+   "wrong_5_004",
+   "wrong_5_012",
+   "wrong_5_046",
+   "wrong_5_044"
+  ],
+  "evidence":"P1 uses undefined 'ele' instead of 'element'; P4 uses undefined 'x' instead of 'e'; P5 references 'new_lst' instead of 'new_list'; P6 loops over undefined 'a' instead of 'lst'."
+ }
+]
