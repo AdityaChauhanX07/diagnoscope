@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router";
 import { Behavior, Check, Warn } from "../components/Behavior";
 import { Code } from "../components/Code";
 import { headline, plural, truncate } from "../format";
-import { paths } from "../paths";
+import { assignmentLabel, paths } from "../paths";
 import { groupSize, useReview, type Drafts } from "../review";
 import type { Pattern, QuestionData } from "../types";
 import { useData } from "./QuestionLayout";
@@ -29,20 +29,32 @@ export function Mistakes() {
   );
   const targets = review.mistakes.map((p) => ({ group: p.group, cause: p.likely_cause }));
   const sizes = review.smaller.map((p) => p.size);
+  const drafted = total > 0;
 
   return (
     <div className="page">
       <header className="page-head">
         <p className="eyebrow">
-          Question {data.question} · <span className="mono">{data.function}()</span>
+          {assignmentLabel(data.question)} · <span className="mono">{data.function}()</span>
         </p>
         <h1>{data.title}</h1>
-        <p className="lede">
-          {counts.grouped.toLocaleString()} submissions fail the course's{" "}
-          {plural(counts.originalTests, "test")}. Diagnoscope found {plural(total, "mistake")}{" "}
-          shared by enough students to answer with one message. Each comes with a test that proves
-          it and a drafted message; nothing reaches students until you approve it.
-        </p>
+        {drafted ? (
+          <p className="lede">
+            {counts.grouped.toLocaleString()} submissions fail the course's{" "}
+            {plural(counts.originalTests, "test")}. Diagnoscope found {plural(total, "mistake")}{" "}
+            shared by enough students to answer with one message. Each comes with a test that proves
+            it and a drafted message; nothing reaches students until you approve it.
+          </p>
+        ) : (
+          <p className="lede">
+            {counts.grouped.toLocaleString()} submissions fail the course's{" "}
+            {plural(counts.originalTests, "test")}. Diagnoscope sorted them into{" "}
+            {plural(counts.finalGroups, "group")} that fail in exactly the same way.{" "}
+            {data.model
+              ? "No group got a drafted message on this run."
+              : "This run didn't use a model, so no group has a drafted cause or message."}
+          </p>
+        )}
         <details className="disclosure">
           <summary>The task and its reference solution</summary>
           <div className="task">
@@ -52,82 +64,93 @@ export function Mistakes() {
         </details>
       </header>
 
-      <section className="card review-bar" aria-label="Review progress">
-        <div className="review-progress">
-          <p>
-            <strong>
-              {done} of {total}
-            </strong>{" "}
-            messages approved
-          </p>
-          <div
-            className="meter"
-            role="progressbar"
-            aria-label="Messages approved"
-            aria-valuemin={0}
-            aria-valuemax={total}
-            aria-valuenow={done}
-          >
-            <span style={{ width: `${total ? (100 * done) / total : 0}%` }} />
-          </div>
-          <p className="small muted">Saved in this browser only.</p>
-        </div>
-        <button className="button primary" disabled={!done} onClick={review.exportCsv}>
-          Export {done ? plural(done, "message") : "messages"} as CSV
-        </button>
-      </section>
-
-      <div className="toolbar">
-        <div className="segmented" role="group" aria-label="Show">
-          {(
-            [
-              ["all", `All ${total}`],
-              ["open", `To review ${total - done}`],
-              ["approved", `Approved ${done}`],
-            ] as const
-          ).map(([value, label]) => (
-            <button key={value} aria-pressed={filter === value} onClick={() => setFilter(value)}>
-              {label}
+      {drafted && (
+        <>
+          <section className="card review-bar" aria-label="Review progress">
+            <div className="review-progress">
+              <p>
+                <strong>
+                  {done} of {total}
+                </strong>{" "}
+                messages approved
+              </p>
+              <div
+                className="meter"
+                role="progressbar"
+                aria-label="Messages approved"
+                aria-valuemin={0}
+                aria-valuemax={total}
+                aria-valuenow={done}
+              >
+                <span style={{ width: `${total ? (100 * done) / total : 0}%` }} />
+              </div>
+              <p className="small muted">Saved in this browser only.</p>
+            </div>
+            <button className="button primary" disabled={!done} onClick={review.exportCsv}>
+              Export {done ? plural(done, "message") : "messages"} as CSV
             </button>
-          ))}
-        </div>
-        <span className="small muted">Largest first</span>
-      </div>
+          </section>
 
-      {shown.length > 0 ? (
-        <ol className="mistake-list">
-          {shown.map((p) => (
-            <MistakeRow
-              key={p.group}
-              pattern={p}
-              data={data}
-              approved={isApproved(p)}
-              size={p.size + groupSize(review.parts(p))}
-            />
-          ))}
-        </ol>
-      ) : (
-        <p className="empty">
-          {filter === "approved" ? "No messages approved yet." : "Every mistake has been reviewed."}
-        </p>
+          <div className="toolbar">
+            <div className="segmented" role="group" aria-label="Show">
+              {(
+                [
+                  ["all", `All ${total}`],
+                  ["open", `To review ${total - done}`],
+                  ["approved", `Approved ${done}`],
+                ] as const
+              ).map(([value, label]) => (
+                <button
+                  key={value}
+                  aria-pressed={filter === value}
+                  onClick={() => setFilter(value)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <span className="small muted">Largest first</span>
+          </div>
+
+          {shown.length > 0 ? (
+            <ol className="mistake-list">
+              {shown.map((p) => (
+                <MistakeRow
+                  key={p.group}
+                  pattern={p}
+                  data={data}
+                  approved={isApproved(p)}
+                  size={p.size + groupSize(review.parts(p))}
+                />
+              ))}
+            </ol>
+          ) : (
+            <p className="empty">
+              {filter === "approved"
+                ? "No messages approved yet."
+                : "Every mistake has been reviewed."}
+            </p>
+          )}
+        </>
       )}
 
       {review.smaller.length > 0 && (
         <section className="card" aria-labelledby="smaller">
           <div className="card-head">
             <div>
-              <h2 id="smaller">Smaller groups</h2>
+              <h2 id="smaller">{drafted ? "Smaller groups" : "Groups"}</h2>
               <p className="muted small">
                 {plural(groupSize(review.smaller), "submission")} in{" "}
                 {plural(review.smaller.length, "group")} of {Math.min(...sizes)} to{" "}
-                {Math.max(...sizes)}. Each group fails in exactly the same way, but only the larger
-                ones get a drafted message, to keep model calls few. Add a group to a mistake above
-                when the same message fits.
+                {Math.max(...sizes)}. Each group fails in exactly the same way
+                {drafted
+                  ? ", but only the larger ones get a drafted message, to keep model calls few. Add a group to a mistake above when the same message fits."
+                  : "."}
               </p>
             </div>
           </div>
-          <details className="disclosure">
-            <summary>Show the smaller groups</summary>
+          <details className="disclosure" open={!drafted}>
+            <summary>Show the {drafted ? "smaller groups" : "groups"}</summary>
             <GroupList
               patterns={review.smaller}
               data={data}

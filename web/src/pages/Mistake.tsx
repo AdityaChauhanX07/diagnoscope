@@ -234,11 +234,13 @@ function Samples({ pattern: p, members }: { pattern: Pattern; members: string[] 
               </span>
             </p>
           )}
-          <details className="disclosure">
-            <summary>Show the full repair</summary>
-            <p className="small muted">For checking the cause, not for showing students.</p>
-            <RepairDiff diff={sample.repair} />
-          </details>
+          {sample.repair && (
+            <details className="disclosure">
+              <summary>Show the full repair</summary>
+              <p className="small muted">For checking the cause, not for showing students.</p>
+              <RepairDiff diff={sample.repair} />
+            </details>
+          )}
         </>
       ) : (
         <p className="muted small">No sample: none of these submissions load.</p>

@@ -18,7 +18,10 @@ export function EvidenceLayout() {
         ]
       : []),
     { to: paths.compare(q), label: "Compare", active: pathname === paths.compare(q) },
-    { to: paths.accuracy(q), label: "Accuracy", active: pathname === paths.accuracy(q) },
+    // A teacher's own class has no hand labels, ratings or cost study.
+    ...(data.evaluation || data.hintRatings || data.cost
+      ? [{ to: paths.accuracy(q), label: "Accuracy", active: pathname === paths.accuracy(q) }]
+      : []),
   ];
 
   return (

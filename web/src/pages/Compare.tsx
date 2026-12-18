@@ -5,7 +5,7 @@ import { Behavior, Verdict } from "../components/Behavior";
 import { Code } from "../components/Code";
 import { plural } from "../format";
 import type { Pattern, QuestionData } from "../types";
-import { paths } from "../paths";
+import { assignmentLabel, paths } from "../paths";
 import { useData } from "./QuestionLayout";
 
 export function Compare() {
@@ -32,7 +32,7 @@ export function Compare() {
   return (
     <div className="page">
       <header className="page-head">
-        <p className="eyebrow">Question {data.question} · Compare</p>
+        <p className="eyebrow">{assignmentLabel(data.question)} · Compare</p>
         <h1>Same failed tests, different mistakes</h1>
         <p className="lede">
           Pick two attempts to see what each returns on every test. Attempts that fail the course's

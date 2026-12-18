@@ -5,7 +5,7 @@ import { Icicle } from "../components/Icicle";
 import { plural, SOURCE_NAMES } from "../format";
 import { layoutSplits, type Segment } from "../layout";
 import type { QuestionData } from "../types";
-import { paths } from "../paths";
+import { assignmentLabel, paths } from "../paths";
 import { useData } from "./QuestionLayout";
 
 const REPLAY_STEP_MS = 1100;
@@ -50,7 +50,7 @@ export function SplitView() {
   return (
     <div className="page">
       <header className="page-head">
-        <p className="eyebrow">Question {data.question} · Split view</p>
+        <p className="eyebrow">{assignmentLabel(data.question)} · Split view</p>
         <h1>How the added tests split the class</h1>
         <p className="lede">
           The course's {plural(counts.originalTests, "test")} put {counts.grouped.toLocaleString()}{" "}

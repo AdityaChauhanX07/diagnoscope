@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Behavior, Warn } from "../components/Behavior";
 import { Code } from "../components/Code";
 import { plural } from "../format";
+import { assignmentLabel } from "../paths";
 import type { Banned, BannedUse, Flag } from "../types";
 import { useData } from "./QuestionLayout";
 
@@ -21,7 +22,7 @@ export function Flags() {
   return (
     <div className="page">
       <header className="page-head">
-        <p className="eyebrow">Question {data.question} · Needs a look</p>
+        <p className="eyebrow">{assignmentLabel(data.question)} · Needs a look</p>
         <h1>Passing submissions that may still be wrong</h1>
         <p className="lede">
           These submissions pass every test the course ran, so they were marked correct. On inputs
