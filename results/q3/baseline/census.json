@@ -4,8 +4,16 @@
  "buggy": 306,
  "groups": 69,
  "large_groups": 11,
- "mixed_large_groups": 1,
- "gate_1": false,
+ "gate_1": {
+  "pass": false,
+  "large": 11,
+  "mixed": 1
+ },
+ "gate_1_causes": {
+  "pass": true,
+  "large": 11,
+  "mixed": 3
+ },
  "correct_disagreeing": [],
  "wrong_but_passing": [
   "wrong_3_268",
@@ -19,7 +27,11 @@
    "patterns": {
     "crash": 10
    },
-   "mixed": false,
+   "causes": {
+    "element-as-list": 8,
+    "mutator-result": 1,
+    "method-syntax": 1
+   },
    "signature": [
     "E:TypeError",
     "E:TypeError",
@@ -34,7 +46,10 @@
    "patterns": {
     "order-lost": 5
    },
-   "mixed": false,
+   "causes": {
+    "order-set": 4,
+    "order-sorted": 1
+   },
    "signature": [
     "V:[1, 2, 3]",
     "V:[1, 2, 3, 5]",
@@ -49,7 +64,9 @@
    "patterns": {
     "crash": 3
    },
-   "mixed": false,
+   "causes": {
+    "undefined-name": 3
+   },
    "signature": [
     "E:NameError",
     "E:NameError",
@@ -64,7 +81,9 @@
    "patterns": {
     "crash": 3
    },
-   "mixed": false,
+   "causes": {
+    "wrong-iterable": 3
+   },
    "signature": [
     "E:TypeError",
     "E:TypeError",
@@ -79,7 +98,9 @@
    "patterns": {
     "keeps-last": 1
    },
-   "mixed": false,
+   "causes": {
+    "keeps-last": 1
+   },
    "signature": [
     "V:[1, 2, 3]",
     "V:[5, 1, 3, 2]",
@@ -94,7 +115,9 @@
    "patterns": {
     "other": 1
    },
-   "mixed": false,
+   "causes": {
+    "other": 1
+   },
    "signature": [
     "V:[]",
     "V:[]",
@@ -109,7 +132,9 @@
    "patterns": {
     "partial-dedup": 1
    },
-   "mixed": false,
+   "causes": {
+    "partial-dedup": 1
+   },
    "signature": [
     "V:[1, 2, 3]",
     "V:[1, 5, 3, 2]",
@@ -124,7 +149,9 @@
    "patterns": {
     "crash": 2
    },
-   "mixed": false,
+   "causes": {
+    "mutate-while-iterating": 2
+   },
    "signature": [
     "E:IndexError",
     "E:IndexError",
@@ -139,7 +166,9 @@
    "patterns": {
     "crash": 2
    },
-   "mixed": false,
+   "causes": {
+    "undefined-name": 2
+   },
    "signature": [
     "E:NameError",
     "E:NameError",
@@ -154,7 +183,9 @@
    "patterns": {
     "lost-result": 1
    },
-   "mixed": false,
+   "causes": {
+    "lost-result": 1
+   },
    "signature": [
     "V:None",
     "V:None",
@@ -170,7 +201,10 @@
     "lost-result": 1,
     "partial-dedup": 1
    },
-   "mixed": true,
+   "causes": {
+    "lost-result": 1,
+    "partial-dedup": 1
+   },
    "signature": [
     "V:[1, 1, 1, 2, 3]",
     "V:[1, 5, 1, 1, 3, 2]",
@@ -185,7 +219,10 @@
    "patterns": {
     "crash": 3
    },
-   "mixed": false,
+   "causes": {
+    "bad-accumulator": 2,
+    "method-syntax": 1
+   },
    "signature": [
     "E:TypeError",
     "E:TypeError",
@@ -200,7 +237,9 @@
    "patterns": {
     "other": 1
    },
-   "mixed": false,
+   "causes": {
+    "other": 1
+   },
    "signature": [
     "V:(1, 2, 3)",
     "V:(1, 5, 3, 2)",
@@ -213,7 +252,7 @@
    "size": 6,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "TIMEOUT",
     "TIMEOUT",
@@ -228,7 +267,9 @@
    "patterns": {
     "crash": 1
    },
-   "mixed": false,
+   "causes": {
+    "method-syntax": 1
+   },
    "signature": [
     "E:AttributeError",
     "E:AttributeError",
@@ -243,7 +284,9 @@
    "patterns": {
     "crash": 1
    },
-   "mixed": false,
+   "causes": {
+    "mutator-result": 1
+   },
    "signature": [
     "E:TypeError",
     "E:TypeError",
@@ -256,7 +299,7 @@
    "size": 4,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "E:IndexError",
     "E:IndexError",
@@ -269,7 +312,7 @@
    "size": 4,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "E:TypeError",
     "E:TypeError",
@@ -284,7 +327,9 @@
    "patterns": {
     "order-lost": 1
    },
-   "mixed": false,
+   "causes": {
+    "method-syntax": 1
+   },
    "signature": [
     "V:[3, 2, 1]",
     "V:[2, 3, 5, 1]",
@@ -299,7 +344,9 @@
    "patterns": {
     "order-lost": 2
    },
-   "mixed": false,
+   "causes": {
+    "order-set": 2
+   },
    "signature": [
     "V:{1, 2, 3}",
     "V:{1, 2, 3, 5}",
@@ -312,7 +359,7 @@
    "size": 3,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[1, 1, 1, 2, 3]",
     "V:[1, 5, 1, 1, 3, 2]",
@@ -325,7 +372,7 @@
    "size": 3,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[1, 1, 1, 2, 3]",
     "V:[1, 5, 1, 1, 3, 2]",
@@ -338,7 +385,7 @@
    "size": 3,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[1, 2, 3]",
     "V:[1, 5, 3, 2]",
@@ -351,7 +398,7 @@
    "size": 3,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[1, 2, 3]",
     "V:[5, 1, 3, 2]",
@@ -364,7 +411,7 @@
    "size": 2,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "E:AttributeError",
     "E:AttributeError",
@@ -377,7 +424,7 @@
    "size": 2,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "E:IndexError",
     "E:IndexError",
@@ -392,7 +439,9 @@
    "patterns": {
     "crash": 1
    },
-   "mixed": false,
+   "causes": {
+    "undefined-name": 1
+   },
    "signature": [
     "E:UnboundLocalError",
     "E:UnboundLocalError",
@@ -407,7 +456,9 @@
    "patterns": {
     "other": 1
    },
-   "mixed": false,
+   "causes": {
+    "other": 1
+   },
    "signature": [
     "TIMEOUT",
     "TIMEOUT",
@@ -420,7 +471,7 @@
    "size": 2,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:(1, 2, 3)",
     "V:(1, 5, 3, 2)",
@@ -433,7 +484,7 @@
    "size": 2,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:3",
     "V:2",
@@ -446,7 +497,7 @@
    "size": 2,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[1, 1, 2, 3]",
     "V:[1, 5, 1, 3, 2]",
@@ -459,7 +510,7 @@
    "size": 2,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[1, 2, 3]",
     "V:[5, 1, 3, 2]",
@@ -472,7 +523,7 @@
    "size": 2,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[1, 3]",
     "V:[1, 5, 3, 2]",
@@ -485,7 +536,7 @@
    "size": 2,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[2, 3]",
     "V:[5, 3, 2]",
@@ -500,7 +551,9 @@
    "patterns": {
     "crash": 1
    },
-   "mixed": false,
+   "causes": {
+    "bad-accumulator": 1
+   },
    "signature": [
     "E:AttributeError",
     "E:AttributeError",
@@ -515,7 +568,9 @@
    "patterns": {
     "crash": 1
    },
-   "mixed": false,
+   "causes": {
+    "mutator-result": 1
+   },
    "signature": [
     "E:AttributeError",
     "E:TypeError",
@@ -528,7 +583,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "E:IndexError",
     "E:IndexError",
@@ -541,7 +596,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "E:NameError",
     "E:NameError",
@@ -554,7 +609,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "E:NameError",
     "E:NameError",
@@ -567,7 +622,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "TIMEOUT",
     "TIMEOUT",
@@ -582,7 +637,9 @@
    "patterns": {
     "crash": 1
    },
-   "mixed": false,
+   "causes": {
+    "other": 1
+   },
    "signature": [
     "V:(1, 1, 2)",
     "V:(1, 2, 1)",
@@ -595,7 +652,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:1",
     "V:1",
@@ -610,7 +667,9 @@
    "patterns": {
     "lost-result": 1
    },
-   "mixed": false,
+   "causes": {
+    "lost-result": 1
+   },
    "signature": [
     "V:None",
     "V:None",
@@ -625,7 +684,9 @@
    "patterns": {
     "other": 1
    },
-   "mixed": false,
+   "causes": {
+    "other": 1
+   },
    "signature": [
     "V:OrderedDict({1: None, 2: None, 3: None})",
     "V:OrderedDict({1: None, 5: None, 3: None, 2: None})",
@@ -638,7 +699,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[0, 1, 2, 3, 4, 5]",
     "V:[0, 1, 2, 3, 4, 5, 6]",
@@ -651,7 +712,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[1, 1, 1, 1, 2, 3]",
     "V:[1, 1, 5, 1, 1, 3, 2]",
@@ -664,7 +725,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[1, 1, 1, 2, 3]",
     "V:[1, 5, 1, 1, 3, 2]",
@@ -677,7 +738,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[1, 1, 2, 1, 1, 2, 3]",
     "V:[1, 1, 5, 1, 1, 5, 3, 1, 1, 5, 1, 1, 5, 3, 2]",
@@ -690,7 +751,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[1, 1, 2, 3]",
     "E:IndexError",
@@ -705,7 +766,9 @@
    "patterns": {
     "mutate-while-iterating": 1
    },
-   "mixed": false,
+   "causes": {
+    "mutate-while-iterating": 1
+   },
    "signature": [
     "V:[1, 1, 2, 3]",
     "V:[1, 5, 1, 3, 2]",
@@ -718,7 +781,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[1, 1, 2, 3]",
     "V:[5, 1, 3, 2]",
@@ -731,7 +794,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[1, 2, 3]",
     "V:[1, 1, 3, 2]",
@@ -744,7 +807,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[1, 2, 3]",
     "V:[1, 2, 3, 5]",
@@ -757,7 +820,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[1, 2, 3]",
     "V:[1, 5, 3, 2]",
@@ -772,7 +835,9 @@
    "patterns": {
     "crash": 1
    },
-   "mixed": false,
+   "causes": {
+    "other": 1
+   },
    "signature": [
     "V:[1, 2, 3]",
     "V:[1, 5, 3, 2]",
@@ -785,7 +850,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[1, 2, 3]",
     "V:[1, 5, 3, 2]",
@@ -798,7 +863,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[1, 2, 3]",
     "V:[5, 1, 1, 3, 2]",
@@ -811,7 +876,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[1, 2]",
     "V:[1, 3]",
@@ -824,7 +889,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[1, 2]",
     "V:[5, 1, 2]",
@@ -837,7 +902,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[1]",
     "V:[1, 5]",
@@ -850,7 +915,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[1]",
     "V:[1, 5]",
@@ -863,7 +928,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[1]",
     "V:[1]",
@@ -876,7 +941,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[2, 3]",
     "V:[3, 2]",
@@ -889,7 +954,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[2]",
     "E:IndexError",
@@ -902,7 +967,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[None, None, None]",
     "V:[None, None, None]",
@@ -915,7 +980,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[]",
     "E:IndexError",
@@ -930,7 +995,9 @@
    "patterns": {
     "crash": 1
    },
-   "mixed": false,
+   "causes": {
+    "mutator-result": 1
+   },
    "signature": [
     "V:[]",
     "V:None",
@@ -943,7 +1010,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[]",
     "V:[]",
@@ -956,7 +1023,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[list[0], 1, 2, 3]",
     "V:[list[0], 1, 5, 3, 2]",

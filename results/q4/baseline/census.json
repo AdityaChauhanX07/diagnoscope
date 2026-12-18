@@ -4,8 +4,12 @@
  "buggy": 298,
  "groups": 104,
  "large_groups": 8,
- "mixed_large_groups": 0,
- "gate_1": false,
+ "gate_1": {
+  "pass": false,
+  "large": 8,
+  "mixed": 0
+ },
+ "gate_1_causes": null,
  "correct_disagreeing": [],
  "wrong_but_passing": [
   "wrong_4_014",
@@ -74,7 +78,7 @@
    "size": 49,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:None",
     "V:None",
@@ -89,7 +93,7 @@
    "size": 20,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('M', 17), ('F', 18), ('F', 19), ('M', 23), ('M', 30), ('M', 35)]",
@@ -104,7 +108,7 @@
    "size": 15,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('M', 35), ('M', 30), ('M', 23), ('M', 17), ('F', 19), ('F', 18)]",
@@ -119,7 +123,7 @@
    "size": 14,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "E:NameError",
     "E:NameError",
@@ -134,7 +138,7 @@
    "size": 12,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('M', 17), ('M', 30), ('F', 19), ('M', 23), ('F', 18), ('M', 35)]",
@@ -149,7 +153,7 @@
    "size": 12,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "E:TypeError",
@@ -164,7 +168,7 @@
    "size": 10,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "E:NameError",
     "E:NameError",
@@ -179,7 +183,7 @@
    "size": 9,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "E:NameError",
     "E:NameError",
@@ -194,7 +198,7 @@
    "size": 7,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('M', 35), ('M', 30), ('M', 23), ('F', 19), ('F', 18), ('M', 17)]",
@@ -209,7 +213,7 @@
    "size": 7,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "E:TypeError",
     "E:TypeError",
@@ -224,7 +228,7 @@
    "size": 6,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "E:IndexError",
     "E:IndexError",
@@ -239,7 +243,7 @@
    "size": 6,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "E:TypeError",
     "E:TypeError",
@@ -254,7 +258,7 @@
    "size": 5,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "TIMEOUT",
     "TIMEOUT",
@@ -269,7 +273,7 @@
    "size": 4,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "E:NameError",
@@ -284,7 +288,7 @@
    "size": 4,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "E:ValueError",
     "E:ValueError",
@@ -299,7 +303,7 @@
    "size": 3,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('M', 35), ('F', 18), ('M', 23), ('F', 19), ('M', 30), ('M', 17)]",
@@ -314,7 +318,7 @@
    "size": 3,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('M', 35), ('M', 23), ('F', 18), ('M', 30), ('F', 19), ('M', 17)]",
@@ -329,7 +333,7 @@
    "size": 3,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('M', 35), ('M', 30), ('M', 30), ('M', 30), ('M', 30), ('M', 17)]",
@@ -344,7 +348,7 @@
    "size": 3,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('M', 35)]",
@@ -359,7 +363,7 @@
    "size": 3,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "E:ValueError",
@@ -374,7 +378,7 @@
    "size": 3,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "E:NameError",
     "E:NameError",
@@ -389,7 +393,7 @@
    "size": 3,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "TIMEOUT",
     "TIMEOUT",
@@ -404,7 +408,7 @@
    "size": 2,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:('F', 19)",
     "V:('M', 35)",
@@ -419,7 +423,7 @@
    "size": 2,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('F', 18), ('F', 19), ('M', 17), ('M', 23), ('M', 30), ('M', 35)]",
@@ -434,7 +438,7 @@
    "size": 2,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('M', 17)]",
@@ -449,7 +453,7 @@
    "size": 2,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('M', 35), ('M', 23), ('F', 18), ('M', 17), ('F', 19), ('M', 30)]",
@@ -464,7 +468,7 @@
    "size": 2,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('M', 35), ('M', 23), ('M', 30), ('F', 19), ('F', 18), ('M', 17)]",
@@ -479,7 +483,7 @@
    "size": 2,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('M', 35)]",
@@ -494,7 +498,7 @@
    "size": 2,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "E:IndexError",
@@ -509,7 +513,7 @@
    "size": 2,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "E:TypeError",
@@ -524,7 +528,7 @@
    "size": 2,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "E:AttributeError",
     "E:AttributeError",
@@ -539,7 +543,7 @@
    "size": 2,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "E:ValueError",
     "E:ValueError",
@@ -554,7 +558,7 @@
    "size": 2,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "E:ValueError",
     "E:ValueError",
@@ -569,7 +573,7 @@
    "size": 2,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:None",
     "E:AttributeError",
@@ -584,7 +588,7 @@
    "size": 2,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:None",
     "V:None",
@@ -599,7 +603,7 @@
    "size": 2,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[]",
     "V:[]",
@@ -614,7 +618,7 @@
    "size": 2,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[]",
     "V:[]",
@@ -629,7 +633,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:('F', 19)",
     "V:('M', 17)",
@@ -644,7 +648,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:('F', 19)",
     "V:('M', 17, 'M', 30, 'F', 19, 'M', 23, 'F', 18, 'M', 35)",
@@ -659,7 +663,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:(('F', 19),)",
     "V:(('M', 17), ('M', 30), ('F', 19), ('M', 23), ('F', 18), ('M', 35))",
@@ -674,7 +678,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:(('F', 19),)",
     "V:(('M', 35), ('F', 18), ('M', 23), ('F', 19), ('M', 30), ('M', 17))",
@@ -689,7 +693,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:['F', 19]",
     "V:['M', 17, 'F', 18, 'F', 19, 'M', 23, 'M', 30, 'M', 35]",
@@ -704,7 +708,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:['F', 19]",
     "V:['M', 17, 'M', 30, 'F', 19, 'M', 23, 'F', 18, 'M', 35]",
@@ -719,7 +723,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:['F', 19]",
     "V:['M', 17]",
@@ -734,7 +738,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19), ('F', 19)]",
     "V:[('M', 35), ('M', 30), ('M', 23), ('F', 19), ('F', 18), ('M', 17), ('M', 17)]",
@@ -749,7 +753,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('F', 18), ('M', 23), ('F', 19), ('M', 30), ('M', 17), ('M', 35)]",
@@ -764,7 +768,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('F', 18), ('M', 23), ('M', 35), ('M', 17), ('M', 30), ('F', 19)]",
@@ -779,7 +783,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('F', 19), ('F', 18), ('M', 17), ('M', 30), ('M', 23), ('M', 35)]",
@@ -794,7 +798,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('M', 17), ('F', 18), ('F', 19), ('M', 23), ('M', 30), ('M', 35)]",
@@ -809,7 +813,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('M', 17), ('F', 18), ('M', 35), ('M', 23), ('F', 19), ('M', 30)]",
@@ -824,7 +828,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('M', 17), ('M', 30), ('F', 19), ('M', 35), ('F', 18), ('M', 23)]",
@@ -839,7 +843,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('M', 17, 'M', 30, 'F', 19, 'M', 23, 'F', 18, 'M', 35)]",
@@ -854,7 +858,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('M', 30), ('M', 23), ('F', 19), ('M', 35), ('F', 18), ('M', 17)]",
@@ -869,7 +873,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('M', 30), ('M', 30), ('M', 30), ('M', 30), ('M', 30), ('M', 30), ('M', 30), ('M', 30), ('M', 23), ('M', 23), ('F', 19), ('F', 19), ('F', 18), ('F', 19), ('F', 19), ('M', 17), ('M', 17), ('M', 17), ('M', 17), ('M', 17), ('M', 17), ('M', 17), ('M', 17), ('M', 17), ('M', 17), ('M', 17), ('M', 17), ('M', 17), ('M', 17), ('M', 17), ('M', 35)]",
@@ -884,7 +888,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('M', 35), ('F', 18), ('M', 23), ('F', 19), ('M', 30), ('M', 17)]",
@@ -899,7 +903,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('M', 35), ('F', 18), ('M', 23), ('F', 19), ('M', 30), ('M', 17)]",
@@ -914,7 +918,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('M', 35), ('F', 18), ('M', 23), ('F', 19), ('M', 30), ('M', 17)]",
@@ -929,7 +933,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('M', 35), ('F', 18), ('M', 23), ('F', 19), ('M', 30), ('M', 17)]",
@@ -944,7 +948,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('M', 35), ('F', 18), ('M', 23), ('F', 19), ('M', 30), ('M', 17)]",
@@ -959,7 +963,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('M', 35), ('F', 18), ('M', 23), ('F', 19), ('M', 30), ('M', 17)]",
@@ -974,7 +978,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('M', 35), ('F', 18), ('M', 23), ('F', 19), ('M', 30), ('M', 17)]",
@@ -989,7 +993,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('M', 35), ('F', 18), ('M', 23), ('M', 30), ('M', 17), ('F', 19)]",
@@ -1004,7 +1008,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('M', 35), ('M', 23), ('F', 19), ('M', 30), ('F', 18), ('M', 17)]",
@@ -1019,7 +1023,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('M', 35), ('M', 23), ('M', 30), ('F', 18), ('F', 19), ('M', 17)]",
@@ -1034,7 +1038,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('M', 35), ('M', 30), ('M', 23), ('F', 18), ('M', 17)]",
@@ -1049,7 +1053,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('M', 35), ('M', 30), ('M', 23), ('F', 19), ('F', 18), ('M', 17)]",
@@ -1064,7 +1068,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('M', 35), ('M', 30), ('M', 23), ('F', 19), ('F', 18), ('M', 17)]",
@@ -1079,7 +1083,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('M', 35), ('M', 30), ('M', 23), ('M', 17), ('F', 19), ('F', 18)]",
@@ -1094,7 +1098,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('M', 35), ('M', 30), ('M', 23)]",
@@ -1109,7 +1113,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('M', 35), ('M', 30)]",
@@ -1124,7 +1128,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('M', 35), ('M', 35), ('M', 35), ('M', 35), ('M', 35), ('M', 35)]",
@@ -1139,7 +1143,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('M', 35), ('M', 35), ('M', 35), ('M', 35), ('M', 35), ('M', 35)]",
@@ -1154,7 +1158,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('M', 35), ('M', 35), ('M', 35), ('M', 35), ('M', 35), ('M', 35)]",
@@ -1169,7 +1173,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('M', 35), [('M', 30), [('M', 30), [('M', 30), [('M', 30), [('M', 17)]]]]]]",
@@ -1184,7 +1188,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "V:[('M', 35)]",
@@ -1199,7 +1203,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "E:IndexError",
@@ -1214,7 +1218,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "E:IndexError",
@@ -1229,7 +1233,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "E:TypeError",
@@ -1244,7 +1248,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[('F', 19)]",
     "E:ValueError",
@@ -1259,7 +1263,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[[('F', 19)]]",
     "V:[[('F', 19), ('M', 30), ('F', 18), ('M', 17), ('M', 23), ('M', 35)]]",
@@ -1274,7 +1278,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "E:AttributeError",
     "E:AttributeError",
@@ -1289,7 +1293,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "E:IndexError",
     "E:IndexError",
@@ -1304,7 +1308,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "E:IndexError",
     "E:IndexError",
@@ -1319,7 +1323,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "E:RecursionError",
     "E:RecursionError",
@@ -1334,7 +1338,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "E:TypeError",
     "E:TypeError",
@@ -1349,7 +1353,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "E:TypeError",
     "E:TypeError",
@@ -1364,7 +1368,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "E:UnboundLocalError",
     "E:UnboundLocalError",
@@ -1379,7 +1383,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "E:ValueError",
     "E:TypeError",
@@ -1394,7 +1398,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "E:ValueError",
     "E:TypeError",
@@ -1409,7 +1413,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "E:ValueError",
     "E:ValueError",
@@ -1424,7 +1428,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "E:ValueError",
     "E:ValueError",
@@ -1439,7 +1443,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "E:ValueError",
     "E:ValueError",
@@ -1454,7 +1458,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "LOADERR",
     "LOADERR",
@@ -1469,7 +1473,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:()",
     "V:()",
@@ -1484,7 +1488,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:<built-in method reverse of list object at 0x7f7a82603b40>",
     "V:<built-in method reverse of list object at 0x7f7a8265d780>",
@@ -1499,7 +1503,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:<built-in method reverse of list object at 0x7f96b6eefb40>",
     "V:<built-in method reverse of list object at 0x7f96b6f45780>",
@@ -1514,7 +1518,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:<built-in method reverse of list object at 0x7fc80ab73b40>",
     "V:<built-in method reverse of list object at 0x7fc80abcd780>",
@@ -1529,7 +1533,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:None",
     "E:IndexError",
@@ -1544,7 +1548,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:None",
     "E:TypeError",
@@ -1559,7 +1563,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[]",
     "V:(('M', 17), ('M', 35))",
@@ -1574,7 +1578,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[]",
     "V:[('F', 18), ('F', 18), ('F', 18), ('F', 18), ('F', 18)]",
@@ -1589,7 +1593,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[]",
     "V:[('F', 18), ('F', 18), ('F', 18), ('F', 18), ('M', 17)]",
@@ -1604,7 +1608,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[]",
     "V:(17, 35)",
@@ -1619,7 +1623,7 @@
    "size": 1,
    "labeled": 0,
    "patterns": {},
-   "mixed": false,
+   "causes": {},
    "signature": [
     "V:[]",
     "V:[]",
