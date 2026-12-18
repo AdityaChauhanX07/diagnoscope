@@ -9,7 +9,11 @@
   "large": 1,
   "mixed": 0
  },
- "gate_1_causes": null,
+ "gate_1_causes": {
+  "pass": false,
+  "large": 1,
+  "mixed": 0
+ },
  "correct_disagreeing": [],
  "wrong_but_passing": [],
  "summary": [
@@ -20,7 +24,9 @@
    "patterns": {
     "crash": 3
    },
-   "causes": {},
+   "causes": {
+    "undefined-name": 3
+   },
    "signature": [
     "E:NameError",
     "E:NameError",
@@ -36,7 +42,9 @@
    "patterns": {
     "off-by-one-k": 3
    },
-   "causes": {},
+   "causes": {
+    "off-by-one-k": 3
+   },
    "signature": [
     "V:[9, 9, 9, 9, 7, 6]",
     "V:[9, 8, 7, 6, 5, 4]",
@@ -52,7 +60,10 @@
    "patterns": {
     "crash": 2
    },
-   "causes": {},
+   "causes": {
+    "element-as-list": 1,
+    "other": 1
+   },
    "signature": [
     "E:TypeError",
     "E:TypeError",
@@ -68,7 +79,10 @@
    "patterns": {
     "crash": 2
    },
-   "causes": {},
+   "causes": {
+    "method-syntax": 1,
+    "element-as-list": 1
+   },
    "signature": [
     "E:TypeError",
     "E:TypeError",
@@ -84,7 +98,9 @@
    "patterns": {
     "no-termination": 2
    },
-   "causes": {},
+   "causes": {
+    "loop-never-stops": 2
+   },
    "signature": [
     "TIMEOUT",
     "TIMEOUT",
@@ -128,7 +144,9 @@
    "patterns": {
     "other": 1
    },
-   "causes": {},
+   "causes": {
+    "other": 1
+   },
    "signature": [
     "V:[9, 9, 9, 9, 7]",
     "V:[9, 8, 7, 6, 5]",
@@ -145,7 +163,10 @@
     "lost-result": 1,
     "ignores-k": 1
    },
-   "causes": {},
+   "causes": {
+    "lost-result": 1,
+    "ignores-k": 1
+   },
    "signature": [
     "V:[]",
     "V:[]",
@@ -175,7 +196,9 @@
    "patterns": {
     "off-by-one-k": 2
    },
-   "causes": {},
+   "causes": {
+    "off-by-one-k": 2
+   },
    "signature": [
     "V:[9, 9, 9, 9, 7, 6]",
     "V:[9, 8, 7, 6, 5, 4]",
@@ -191,7 +214,9 @@
    "patterns": {
     "ignores-k": 2
    },
-   "causes": {},
+   "causes": {
+    "ignores-k": 2
+   },
    "signature": [
     "V:[9, 9, 9]",
     "V:[9, 8, 7]",
@@ -221,7 +246,9 @@
    "patterns": {
     "crash": 1
    },
-   "causes": {},
+   "causes": {
+    "loop-never-stops": 1
+   },
    "signature": [
     "E:ValueError",
     "E:ValueError",
@@ -237,7 +264,9 @@
    "patterns": {
     "crash": 2
    },
-   "causes": {},
+   "causes": {
+    "loop-never-stops": 2
+   },
    "signature": [
     "E:ValueError",
     "E:ValueError",
@@ -253,7 +282,9 @@
    "patterns": {
     "duplicates": 2
    },
-   "causes": {},
+   "causes": {
+    "duplicates": 2
+   },
    "signature": [
     "V:[6, 1, 1, 1, 1]",
     "V:[6, 1, 1, 1, 1]",
@@ -269,7 +300,9 @@
    "patterns": {
     "max-search": 1
    },
-   "causes": {},
+   "causes": {
+    "max-search": 1
+   },
    "signature": [
     "V:[9, 9, 9, 7, 6]",
     "V:[8, 7, 6, 5, 4]",
@@ -299,7 +332,9 @@
    "patterns": {
     "off-by-one-k": 1
    },
-   "causes": {},
+   "causes": {
+    "off-by-one-k": 1
+   },
    "signature": [
     "V:[9, 9, 9, 9, 7, 6]",
     "V:[9, 8, 7, 6, 5]",
@@ -315,7 +350,9 @@
    "patterns": {
     "no-termination": 1
    },
-   "causes": {},
+   "causes": {
+    "max-search": 1
+   },
    "signature": [
     "V:[9, 9, 9, 9, 7]",
     "TIMEOUT",
@@ -331,7 +368,9 @@
    "patterns": {
     "duplicates": 2
    },
-   "causes": {},
+   "causes": {
+    "duplicates": 2
+   },
    "signature": [
     "V:[9, 9, 9, 9, 9]",
     "V:[9, 9, 9, 9, 9]",
@@ -459,7 +498,9 @@
    "patterns": {
     "lost-result": 1
    },
-   "causes": {},
+   "causes": {
+    "lost-result": 1
+   },
    "signature": [
     "V:None",
     "V:None",
@@ -489,7 +530,9 @@
    "patterns": {
     "off-by-one-k": 1
    },
-   "causes": {},
+   "causes": {
+    "off-by-one-k": 1
+   },
    "signature": [
     "V:[1, 3, 4, 6]",
     "V:[1, 2, 3, 4]",
@@ -533,7 +576,9 @@
    "patterns": {
     "max-search": 1
    },
-   "causes": {},
+   "causes": {
+    "max-search": 1
+   },
    "signature": [
     "V:[6, 1, 3, 9, 9]",
     "V:[6, 1, 3, 2, 7]",
@@ -549,7 +594,9 @@
    "patterns": {
     "max-search": 1
    },
-   "causes": {},
+   "causes": {
+    "max-search": 1
+   },
    "signature": [
     "V:[6, 1, 3, 9, 9]",
     "V:[6, 1, 3, 2, 7]",
@@ -607,7 +654,9 @@
    "patterns": {
     "max-search": 1
    },
-   "causes": {},
+   "causes": {
+    "max-search": 1
+   },
    "signature": [
     "V:[9, 9, 9, 7, 9]",
     "V:[9, 8, 5, 7, 4]",
@@ -623,7 +672,9 @@
    "patterns": {
     "max-search": 1
    },
-   "causes": {},
+   "causes": {
+    "max-search": 1
+   },
    "signature": [
     "V:[9, 9, 9, 9, 4]",
     "V:[9, 8, 4, 5, 7]",
@@ -639,7 +690,9 @@
    "patterns": {
     "max-search": 1
    },
-   "causes": {},
+   "causes": {
+    "max-search": 1
+   },
    "signature": [
     "V:[9, 9, 9, 9, 6]",
     "V:[9, 6, 1, 3, 2]",
@@ -683,7 +736,9 @@
    "patterns": {
     "crash": 1
    },
-   "causes": {},
+   "causes": {
+    "other": 1
+   },
    "signature": [
     "V:[9, 9, 9, 9, 7]",
     "V:[9, 8, 7, 6, 5]",
@@ -713,7 +768,9 @@
    "patterns": {
     "other": 1
    },
-   "causes": {},
+   "causes": {
+    "other": 1
+   },
    "signature": [
     "V:[9, 9, 9, 9, 7]",
     "V:[9, 8, 7, 6, 5]",
@@ -757,7 +814,9 @@
    "patterns": {
     "max-search": 1
    },
-   "causes": {},
+   "causes": {
+    "max-search": 1
+   },
    "signature": [
     "V:[9, 9, 9, 9, 9]",
     "V:[9, 9, 9, 9, 9]",
@@ -815,7 +874,9 @@
    "patterns": {
     "ignores-k": 1
    },
-   "causes": {},
+   "causes": {
+    "ignores-k": 1
+   },
    "signature": [
     "V:[9]",
     "V:[9]",
