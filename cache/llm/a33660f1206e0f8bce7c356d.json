@@ -1,0 +1,5 @@
+{
+ "model": "gemini-3.5-flash",
+ "schema": "HypothesisReply",
+ "reply": "{\n  \"hypotheses\": [\n    {\n      \"id\": \"sorting-first\",\n      \"description\": \"Sorts the input list prior to deduplication, which destroys the original sequence order of first occurrences.\",\n      \"program_ids\": [\"P1\", \"P3\", \"P4\", \"P5\", \"P6\"],\n      \"evidence\": \"All five programs explicitly invoke lst.sort() at the beginning of the function.\"\n    },\n    {\n      \"id\": \"set-conversion\",\n      \"description\": \"Converts the list to a set to remove duplicates, which does not guarantee preserving the original insertion order.\",\n      \"program_ids\": [\"P2\"],\n      \"evidence\": \"P2 uses list(set(lst)) to construct the return value.\"\n    }\n  ],\n  \"candidates\": [\n    {\n      \"call\": \"remove_extras([0, -1])\",\n      \"separates\": [\"P2\", \"P1\"],\n      \"rationale\": \"P1 sorts the list to produce [-1, 0], whereas P2 returns [0, -1] based on set bucket iteration order in Python.\"\n    }\n  ]\n}"
+}
