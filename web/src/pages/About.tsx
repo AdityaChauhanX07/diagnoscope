@@ -94,7 +94,7 @@ export function About() {
               The model proposes inputs <span className="who ai">AI</span>
             </h3>
             <p>
-              Gemini reads the task, the reference solution and up to three submissions from each
+              Gemini reads the task, the reference solution and up to six submissions from each
               large group, with comments removed, and suggests inputs that might tell them apart.
               Random and mutated inputs join the pool. Over the whole run that came to 215
               candidates: 24 from the model, 21 mutated and 170 random.
@@ -188,7 +188,8 @@ export function About() {
         <h2 id="results">How well it works</h2>
         <p>
           Two assignments were labeled by hand, without seeing any grouping, and each set of groups
-          is scored against those labels with pairwise F1.
+          is scored against those labels with pairwise F1. The figures below use the cause codes,
+          which split a catch-all <code>crash</code> label by what goes wrong in the code.
         </p>
         <ul>
           <li>
@@ -198,6 +199,10 @@ export function About() {
           <li>
             <Link to={paths.accuracy(5)}>Question 5</Link>: F1 falls from 0.26 to 0.19. The added
             tests split some submissions the labels count as one mistake.
+          </li>
+          <li>
+            Against the original labels, adding tests lowers F1 on both, and random inputs alone
+            score as well as the full engine. The evaluation pages show both.
           </li>
           <li>
             Of 30 drafted hints across three questions, rated by hand, 21 were correct and 9 partly

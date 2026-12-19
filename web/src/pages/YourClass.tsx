@@ -12,7 +12,7 @@ import {
 import { paths, YOUR_CLASS } from "../paths";
 import type { QuestionData } from "../types";
 
-const REPO = "https://github.com/AdityaChauhanX07/slay_hacks26";
+const REPO = "https://github.com/AdityaChauhanX07/diagnoscope";
 
 const INSTALL = `git clone ${REPO} diagnoscope
 cd diagnoscope
@@ -154,7 +154,7 @@ export function YourClass() {
           </li>
           <li>
             <strong>Gemini sees a few samples.</strong> Proposing tests and drafting feedback sends
-            the task, the reference solution, the test results and up to three submissions from each
+            the task, the reference solution, the test results and up to six submissions from each
             large group, with comments removed, to Google's Gemini API. With{" "}
             <span className="mono">--no-llm</span> nothing is sent: submissions are still grouped
             and split, but get no likely cause or drafted feedback.
