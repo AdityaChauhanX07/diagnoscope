@@ -13,8 +13,8 @@ The folder holds one assignment:
       rules.py         optional: valid(*args) returns whether an input is fair to
                        test with, and the module docstring says the same in words
 
-Results go to my-class/diagnoscope.json. Open the app, choose "Open results"
-under Your class, and pick that file; it stays in your browser.
+Results go to my-class/diagnoscope.json. Open the site, go to Your assignment
+and open that file; it stays in your browser.
 
 Student code runs in the sandbox container (see scripts/sandbox.sh) unless
 --local is given. Gemini needs GEMINI_API_KEY and sees the task, the reference,
@@ -92,4 +92,4 @@ print(
     f"{counts['finalGroups']} groups ({counts['mistakes']} with a drafted message), "
     f"{len(data['added'])} tests added, {counts['flagged']} passing submissions flagged"
 )
-print(f"Wrote {out}. Open it in the app with Open results.")
+print(f"Wrote {out}. Open it on the site under Your assignment.")
