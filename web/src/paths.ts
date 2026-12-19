@@ -1,12 +1,12 @@
 export const paths = {
   mistakes: (q: number) => `/q/${q}`,
   mistake: (q: number, group: number) => `/q/${q}/mistakes/${group}`,
-  check: (q: number) => `/q/${q}/check`,
+  flagged: (q: number) => `/q/${q}/flagged`,
   remaining: (q: number) => `/q/${q}/remaining`,
   evidence: (q: number) => `/q/${q}/evidence`,
   test: (q: number, round: number) => `/q/${q}/evidence/tests/${round}`,
   compare: (q: number) => `/q/${q}/evidence/compare`,
-  accuracy: (q: number) => `/q/${q}/evidence/accuracy`,
+  evaluation: (q: number) => `/q/${q}/evidence/evaluation`,
 };
 
 // The class a teacher opens from their own results file takes the number no

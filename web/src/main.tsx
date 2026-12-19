@@ -9,7 +9,7 @@ import "./styles.css";
 
 import { lazy, StrictMode, type ComponentType } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Route, Routes } from "react-router";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router";
 import { Shell } from "./components/Shell";
 import { EvidenceLayout } from "./pages/EvidenceLayout";
 import { Home } from "./pages/Home";
@@ -43,12 +43,14 @@ createRoot(document.getElementById("root")!).render(
             <Route index element={<Mistakes />} />
             <Route path="mistakes/:group" element={<Mistake />} />
             <Route path="remaining" element={<Remaining />} />
-            <Route path="check" element={<Flags />} />
+            <Route path="flagged" element={<Flags />} />
+            <Route path="check" element={<Navigate to="../flagged" replace />} />
             <Route path="evidence" element={<EvidenceLayout />}>
               <Route index element={<SplitView />} />
               <Route path="tests/:round" element={<TestCard />} />
               <Route path="compare" element={<Compare />} />
-              <Route path="accuracy" element={<Evaluation />} />
+              <Route path="evaluation" element={<Evaluation />} />
+              <Route path="accuracy" element={<Navigate to="../evaluation" replace />} />
             </Route>
           </Route>
           <Route path="assignments" element={<Assignments />} />

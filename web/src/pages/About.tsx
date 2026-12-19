@@ -109,7 +109,7 @@ export function About() {
               and on all 546 submissions marked correct, in a sandbox with no network. 30 were
               duplicates and 17 split nothing. 70 made a few correct submissions disagree with the
               reference: those inputs stay usable, and the submissions are{" "}
-              <Link to={paths.check(3)}>flagged for the teacher</Link>.
+              <Link to={paths.flagged(3)}>flagged for the teacher</Link>.
             </p>
           </li>
           <li>
@@ -193,11 +193,11 @@ export function About() {
         </p>
         <ul>
           <li>
-            <Link to={paths.accuracy(3)}>Question 3</Link>: F1 rises from 0.58 with the course's
+            <Link to={paths.evaluation(3)}>Question 3</Link>: F1 rises from 0.58 with the course's
             tests to 0.63, mostly because groups that held different mistakes get split.
           </li>
           <li>
-            <Link to={paths.accuracy(5)}>Question 5</Link>: F1 falls from 0.26 to 0.19. The added
+            <Link to={paths.evaluation(5)}>Question 5</Link>: F1 falls from 0.26 to 0.19. The added
             tests split some submissions the labels count as one mistake.
           </li>
           <li>

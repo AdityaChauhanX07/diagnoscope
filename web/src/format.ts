@@ -62,8 +62,6 @@ export const SOURCE_NAMES: Record<Source, string> = {
 export const plural = (n: number, one: string, many = `${one}s`) =>
   `${n.toLocaleString()} ${n === 1 ? one : many}`;
 
-export const pct = (x: number) => `${Math.round(x * 100)}%`;
-
 export const score = (x: number) => (Number.isFinite(x) ? x.toFixed(2) : "n/a");
 
 export const truncate = (text = "", max = 70) =>

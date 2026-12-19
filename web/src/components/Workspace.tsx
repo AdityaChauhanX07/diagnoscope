@@ -48,11 +48,11 @@ export function Workspace({ data }: { data: QuestionData }) {
         ]
       : []),
     {
-      to: paths.check(q),
+      to: paths.flagged(q),
       label: "Flagged submissions",
       icon: <FlagIcon />,
       count: data.counts.flagged,
-      active: rest === "/check",
+      active: rest === "/flagged",
     },
   ];
   const evidenceLinks: Item[] = [
@@ -83,10 +83,10 @@ export function Workspace({ data }: { data: QuestionData }) {
     ...(data.evaluation || data.hintRatings || data.cost
       ? [
           {
-            to: paths.accuracy(q),
+            to: paths.evaluation(q),
             label: "Evaluation",
             icon: <TargetIcon />,
-            active: rest === "/evidence/accuracy",
+            active: rest === "/evidence/evaluation",
           },
         ]
       : []),

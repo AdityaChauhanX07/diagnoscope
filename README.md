@@ -118,8 +118,8 @@ What this shows, plainly:
 
 The labels and ratings come from one person, so treat differences of a few
 hundredths as noise. The site's Evaluation page for
-[Q3](https://diagnoscope-slay.vercel.app/q/3/evidence/accuracy) and
-[Q5](https://diagnoscope-slay.vercel.app/q/5/evidence/accuracy) has every score,
+[Q3](https://diagnoscope-slay.vercel.app/q/3/evidence/evaluation) and
+[Q5](https://diagnoscope-slay.vercel.app/q/5/evidence/evaluation) has every score,
 including precision, recall and adjusted Rand index.
 
 **Cost.** Run with nothing cached, from tests to drafted feedback, Q4 cost

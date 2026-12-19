@@ -95,7 +95,7 @@ export function TestCard() {
             <>
               {" "}
               {plural(test.disagree ?? 0, "submission")} marked correct also disagree with the
-              reference here, and are <Link to={paths.check(q)}>flagged for a look</Link>.
+              reference here, and are <Link to={paths.flagged(q)}>flagged for a look</Link>.
             </>
           )}
         </p>
@@ -230,7 +230,7 @@ export function TestCard() {
               <span>
                 {test.disagree} of {data.counts.correct.toLocaleString()} submissions marked correct
                 disagree with the reference. The test is kept, and those submissions are{" "}
-                <Link to={paths.check(q)}>flagged</Link>.
+                <Link to={paths.flagged(q)}>flagged</Link>.
               </span>
             </li>
           )}
