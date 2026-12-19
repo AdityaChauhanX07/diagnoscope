@@ -1,5 +1,0 @@
-{
- "model": "gemini-3.5-flash",
- "schema": "HypothesisReply",
- "reply": "{\"hypotheses\":[{\"id\":\"sort_ascending_instead_of_descending\",\"description\":\"The student sorted the tuples by age in ascending order (youngest to oldest) rather than descending order (oldest to youngest).\",\"program_ids\":[\"P1\",\"P2\",\"P3\",\"P4\",\"P5\",\"P6\"],\"evidence\":\"All six programs output the list sorted from smallest age to largest age. For example, given [('M', 23), ('F', 19), ('M', 30)], all programs return [('F', 19), ('M', 23), ('M', 30)] instead of [('M', 30), ('M', 23), ('F', 19)].\"}],\"candidates\":[]}"
-}

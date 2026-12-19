@@ -25,6 +25,7 @@
   "question":"Are all the variable names used inside your function spelled exactly the same way as the parameters?",
   "evidence_checked":true,
   "try_checked":true,
+  "title":"Undefined variable reference",
   "members":[
    "wrong_5_002",
    "wrong_5_004",
@@ -33,8 +34,7 @@
    "wrong_5_017",
    "wrong_5_044"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":"Undefined variable reference"
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":1,
@@ -62,6 +62,7 @@
   "question":"Does your loop properly shrink the list until it becomes empty, or do certain elements cause it to run indefinitely?",
   "evidence_checked":true,
   "try_checked":true,
+  "title":"Infinite loop or failed list reduction",
   "members":[
    "wrong_5_027",
    "wrong_5_028",
@@ -69,8 +70,7 @@
    "wrong_5_051",
    "wrong_5_078"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":"Infinite loop or failed list reduction"
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":2,
@@ -98,14 +98,14 @@
   "question":"What kind of data structure does your code expect each element in the input list to be, and what is it actually receiving?",
   "evidence_checked":true,
   "try_checked":true,
+  "title":"Invalid subscripting on simple integers",
   "members":[
    "wrong_5_011",
    "wrong_5_026",
    "wrong_5_066",
    "wrong_5_088"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":"Invalid subscripting on simple integers"
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":3,
@@ -133,14 +133,14 @@
   "question":"What should your function return if k is zero, and does your code check for this condition before starting its loop?",
   "evidence_checked":true,
   "try_checked":true,
+  "title":"Missing check for zero `k`",
   "members":[
    "wrong_5_006",
    "wrong_5_030",
    "wrong_5_034",
    "wrong_5_035"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":"Missing check for zero `k`"
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":4,
@@ -168,14 +168,14 @@
   "question":"Where are the elements stored as you find them, and what does the original list look like by the time the function reaches the return statement?",
   "evidence_checked":true,
   "try_checked":true,
+  "title":"Empty list returned from emptied source",
   "members":[
    "wrong_5_077",
    "wrong_5_083",
    "wrong_5_087",
    "wrong_5_090"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":"Empty list returned from emptied source"
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":5,
@@ -203,13 +203,13 @@
   "question":"How does modifying the length of the input list inside your loop affect the termination condition you are using?",
   "evidence_checked":true,
   "try_checked":true,
+  "title":"Index error from shrinking list length",
   "members":[
    "wrong_5_037",
    "wrong_5_069",
    "wrong_5_085"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":"Index error from shrinking list length"
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":6,
@@ -237,13 +237,13 @@
   "question":"Are all the variables and helper functions you used actually defined and spelled correctly in your code?",
   "evidence_checked":true,
   "try_checked":true,
+  "title":"Undefined variable names or functions",
   "members":[
    "wrong_5_046",
    "wrong_5_052",
    "wrong_5_067"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":"Undefined variable names or functions"
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":7,
@@ -271,13 +271,13 @@
   "question":"Are you using square brackets or parentheses when calling your list methods?",
   "evidence_checked":true,
   "try_checked":true,
+  "title":"Incorrect square bracket usage",
   "members":[
    "wrong_5_021",
    "wrong_5_023",
    "wrong_5_024"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":"Incorrect square bracket usage"
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":8,
@@ -305,13 +305,13 @@
   "question":"How many items are added to your result list by the time your loop finishes?",
   "evidence_checked":true,
   "try_checked":true,
+  "title":"Extra iteration in selection process",
   "members":[
    "wrong_5_001",
    "wrong_5_080",
    "wrong_5_107"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":"Extra iteration in selection process"
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":9,
@@ -339,13 +339,13 @@
   "question":"How many elements does your function return when you only ask for 1 top value?",
   "evidence_checked":true,
   "try_checked":true,
+  "title":"Off-by-one error in slice index",
   "members":[
    "wrong_5_008",
    "wrong_5_018",
    "wrong_5_097"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":"Off-by-one error in slice index"
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":10,
@@ -373,13 +373,13 @@
   "question":"Which variable determines how many items should be included in the final returned list?",
   "evidence_checked":true,
   "try_checked":true,
+  "title":"Hardcoded slice limit of three",
   "members":[
    "wrong_5_062",
    "wrong_5_093",
    "wrong_5_105"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":"Hardcoded slice limit of three"
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":11,
@@ -403,12 +403,12 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_042",
    "wrong_5_092"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":12,
@@ -432,12 +432,12 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_031",
    "wrong_5_049"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":13,
@@ -461,12 +461,12 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_063",
    "wrong_5_086"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":14,
@@ -490,12 +490,12 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_071",
    "wrong_5_075"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":15,
@@ -519,12 +519,12 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_102",
    "wrong_5_103"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":16,
@@ -548,12 +548,12 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_070",
    "wrong_5_076"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":17,
@@ -577,12 +577,12 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_094",
    "wrong_5_095"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":18,
@@ -606,12 +606,12 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_019",
    "wrong_5_020"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":19,
@@ -635,12 +635,12 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_045",
    "wrong_5_108"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":20,
@@ -664,12 +664,12 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_081",
    "wrong_5_082"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":21,
@@ -693,12 +693,12 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_073",
    "wrong_5_074"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":22,
@@ -722,12 +722,12 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_064",
    "wrong_5_072"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":23,
@@ -751,12 +751,12 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_038",
    "wrong_5_039"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":24,
@@ -780,11 +780,11 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_068"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":25,
@@ -808,11 +808,11 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_048"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":26,
@@ -836,11 +836,11 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_009"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":27,
@@ -864,11 +864,11 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_022"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":28,
@@ -892,11 +892,11 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_029"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":29,
@@ -920,11 +920,11 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_084"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":30,
@@ -948,11 +948,11 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_053"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":31,
@@ -976,11 +976,11 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_065"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":32,
@@ -1004,11 +1004,11 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_101"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":33,
@@ -1032,11 +1032,11 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_033"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":34,
@@ -1060,11 +1060,11 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_007"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":35,
@@ -1088,11 +1088,11 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_047"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":36,
@@ -1116,11 +1116,11 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_104"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":37,
@@ -1144,11 +1144,11 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_079"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":38,
@@ -1172,11 +1172,11 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_106"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":39,
@@ -1200,11 +1200,11 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_098"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":40,
@@ -1228,11 +1228,11 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_060"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":41,
@@ -1256,11 +1256,11 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_005"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":42,
@@ -1284,11 +1284,11 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_032"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":43,
@@ -1312,11 +1312,11 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_025"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":44,
@@ -1340,11 +1340,11 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_056"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":45,
@@ -1368,11 +1368,11 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_061"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":46,
@@ -1396,11 +1396,11 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_096"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":47,
@@ -1424,11 +1424,11 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_014"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":48,
@@ -1452,11 +1452,11 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_015"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":49,
@@ -1480,11 +1480,11 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_016"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":50,
@@ -1508,11 +1508,11 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_100"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":51,
@@ -1536,11 +1536,11 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_040"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":52,
@@ -1564,11 +1564,11 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_055"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":53,
@@ -1592,11 +1592,11 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_057"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":54,
@@ -1620,11 +1620,11 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_036"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":55,
@@ -1648,11 +1648,11 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_003"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":56,
@@ -1676,11 +1676,11 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_041"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":57,
@@ -1704,11 +1704,11 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_091"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":58,
@@ -1732,11 +1732,11 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_050"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":59,
@@ -1760,11 +1760,11 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_054"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":60,
@@ -1788,11 +1788,11 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_058"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":61,
@@ -1816,11 +1816,11 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_010"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":62,
@@ -1844,11 +1844,11 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_099"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":63,
@@ -1872,11 +1872,11 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_089"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  },
  {
   "group":64,
@@ -1900,10 +1900,10 @@
   "question":null,
   "evidence_checked":null,
   "try_checked":null,
+  "title":null,
   "members":[
    "wrong_5_059"
   ],
-  "model":"gemini-3.5-flash-lite",
-  "title":null
+  "model":"gemini-3.5-flash-lite"
  }
 ]
