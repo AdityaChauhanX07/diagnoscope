@@ -1,10 +1,12 @@
-"""Baseline and ambiguity census (Gate 1).
+"""Group the buggy attempts by the original tests alone, and check whether
+those groups hide different mistakes.
 
 Runs every attempt on the original tests, groups the buggy ones by behavior,
 and, where hand labels exist, shows which labeled mistakes share each group.
-Gate 1 passes for a question if at least 3 groups hold 8+ attempts and at
-least 2 of those mix labeled attempts from 2+ different patterns. Where
-eval/causes.csv recodes the labels by cause, the gate is shown on both.
+The ambiguity check passes for a question if at least 3 groups hold 8+
+attempts and at least 2 of those mix labeled attempts from 2+ different
+patterns, so that added tests have something to separate. Where
+eval/causes.csv recodes the labels by cause, the check is shown on both.
 
     python scripts/run_baseline.py 3 5
 """
@@ -42,14 +44,14 @@ def read_codes(name, column):
     return codes.loc[codes[column] != "unsure", ["program_id", column]]
 
 
-# Gate 1 is judged on the original labels. Cause codes (eval/causes.csv) were
-# written later and are reported alongside, never in place of them.
+# The check is judged on the original labels. Cause codes (eval/causes.csv)
+# were written later and are reported alongside, never in place of them.
 codes = read_codes("labels.csv", "label").merge(
     read_codes("causes.csv", "cause"), on="program_id", how="left"
 )
 
 
-def gate(large, column):
+def ambiguity(large, column):
     mixed = sum(1 for s in large if len(s[column]) > 1)
     return {"pass": len(large) >= 3 and mixed >= 2, "large": len(large), "mixed": mixed}
 
@@ -86,8 +88,8 @@ for number in args.questions:
             }
         )
     large = [s for s in summary if s["size"] >= LARGE]
-    on_labels = gate(large, "patterns")
-    on_causes = gate(large, "causes") if has_causes else None
+    on_labels = ambiguity(large, "patterns")
+    on_causes = ambiguity(large, "causes") if has_causes else None
 
     out = ROOT / "results" / f"q{number}" / "baseline"
     out.mkdir(parents=True, exist_ok=True)
@@ -98,8 +100,8 @@ for number in args.questions:
         "buggy": len(groups),
         "groups": len(summary),
         "large_groups": len(large),
-        "gate_1": on_labels,
-        "gate_1_causes": on_causes,
+        "ambiguous": on_labels,
+        "ambiguous_causes": on_causes,
         "correct_disagreeing": off,
         "wrong_but_passing": passing,
         "summary": summary,
@@ -118,6 +120,5 @@ for number in args.questions:
     for name, result in [("labels", on_labels), ("causes", on_causes)]:
         if result:
             verdict = "pass" if result["pass"] else "fail"
-            print(
-                f"  Gate 1 on {name}: {verdict} ({result['large']} large, {result['mixed']} mixed)"
-            )
+            counts = f"{result['large']} large, {result['mixed']} mixed"
+            print(f"  ambiguity check on {name}: {verdict} ({counts})")

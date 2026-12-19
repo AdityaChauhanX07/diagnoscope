@@ -4,12 +4,12 @@
  "buggy": 298,
  "groups": 104,
  "large_groups": 8,
- "gate_1": {
+ "ambiguous": {
   "pass": false,
   "large": 8,
   "mixed": 0
  },
- "gate_1_causes": null,
+ "ambiguous_causes": null,
  "correct_disagreeing": [],
  "wrong_but_passing": [
   "wrong_4_014",
