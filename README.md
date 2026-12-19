@@ -10,6 +10,8 @@ before any student sees it.
 
 **Live demo:** https://diagnoscope-slay.vercel.app (no sign-in, no setup)
 
+**Demo video:** https://youtu.be/SGFOOFKLJ-E (2 min 50 s)
+
 Built for SLAY HACKS 2026.
 
 ![Reviewing one mistake: its verified behaviour, likely cause and draft feedback](docs/mistake.png)
